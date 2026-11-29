@@ -20,9 +20,7 @@ export const NAV_LINKS: HomeNavLink[] = [
   { label: "Home", href: "/" },
   { label: "Events", href: "/events" },
   { label: "Schedule", href: "/schedule" },
-  { label: "About", href: "/about" },
   { label: "Results", href: "/results" },
-  { label: "Contact", href: "/contact" },
 ];
 
 export const FEATURED_EVENT_SLUGS = ["code-rush", "bug-hunt", "tech-quiz-arena", "keyboard-ninjas"];

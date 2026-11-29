@@ -68,16 +68,27 @@ for (const copy of [
   "Turn creativity into an interface.",
   "Build an idea. Create a solution. Present your innovation.",
 ]) assert.ok(homeHtml.includes(copy), `homepage is missing: ${copy}`);
-for (const href of ["/register", "/events", "/schedule", "/about", "/results", "/contact", "/login"]) {
+for (const href of ["/register", "/events", "/schedule", "/results", "/login"]) {
   assert.ok(homeHtml.includes(`href="${href}"`), `homepage is missing link: ${href}`);
+}
+for (const href of ["/about", "/contact"]) {
+  assert.ok(!homeHtml.includes(`href="${href}"`), `homepage still links to ${href}`);
 }
 for (const slug of ["code-rush", "bug-hunt", "tech-quiz-arena", "keyboard-ninjas", "ui-battle", "lackathon"]) {
   assert.ok(homeHtml.includes(`href="/events/${slug}"`), `homepage is missing detail link: ${slug}`);
 }
 assert.deepEqual(
   await Promise.all(["/about", "/contact"].map((path) => fetch(`${base}${path}`).then((r) => r.status))),
-  [200, 200],
+  [404, 404],
 );
+
+const eventsRes = await fetch(`${base}/events`);
+assert.equal(eventsRes.status, 200);
+const eventsHtml = await eventsRes.text();
+assert.ok(eventsHtml.includes('data-page="events-index"'), "events page is missing its editorial index");
+for (const slug of ["code-rush", "bug-hunt", "tech-quiz-arena", "keyboard-ninjas", "ui-battle", "lackathon"]) {
+  assert.ok(eventsHtml.includes(`data-event-row="${slug}"`), `events page is missing row: ${slug}`);
+}
 
 const detailSlugs = ["code-rush", "bug-hunt", "tech-quiz-arena", "keyboard-ninjas", "ui-battle", "lackathon"];
 const detailEvents = await p.event.findMany({ where: { slug: { in: detailSlugs } } });

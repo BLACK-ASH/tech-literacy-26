@@ -26,7 +26,7 @@
 
 - [x] 5.1 Owner `opencode/big-pickle`; depends on 4.1; affected files `lib/event-page-data.ts`, `components/event-details/*`, `styles/event-details.css`, `app/layout.tsx`; build the shared server loader and six authored detail components with distinct hero, arrangement, artwork, typography, registration, rules, instructions, and announcements; verify each route renders database facts and registration state.
 - [x] 5.2 Owner `opencode/big-pickle`; depends on 5.1; affected files `app/events/[slug]/page.tsx`; dispatch confirmed slugs to their authored detail component with a minimal fallback; verify all six URLs return 200 and unknown slugs remain handled.
-- [x] 5.3 Owner `opencode/big-pickle`; depends on 5.2; affected files `tests/event-details.test.tsx`, `tests/e2e.mjs`; add assertions for distinct detail designs, database facts, registration entry points, and About/Contact continuity; verify tests and E2E pass.
+- [x] 5.3 Owner `opencode/big-pickle`; depends on 5.2; affected files `tests/event-details.test.tsx`, `tests/e2e.mjs`; add assertions for distinct detail designs, database facts, registration entry points, and later route removal; verify tests and E2E pass.
 
 ## 6. Visual verification and documentation
 
@@ -36,8 +36,8 @@
 
 ## 7. Events index and route removal
 
-- [ ] 7.1 Owner `opencode/big-pickle`; depends on 6.3; affected files `app/events/page.tsx`, `styles/events-index.css`, `app/layout.tsx`, `tests/events-index.test.ts`; redesign `/events` as an editorial program index with six canonical published-event rows, event accents, CSS/SVG art crops, database facts, and detail links; verify tests, lint, build, and 390px/reduced-motion browser checks.
-- [ ] 7.2 Owner `opencode/big-pickle`; depends on 7.1; affected files `app/about/page.tsx`, `app/contact/page.tsx`, `lib/home-content.ts`, `tests/home-content.test.ts`, `tests/e2e.mjs`, documentation; remove the About and Contact pages, links, assertions, and documentation promises; verify `/about` and `/contact` return 404, other public routes work, and full validation passes.
+- [x] 7.1 Owner `opencode/big-pickle`; depends on 6.3; affected files `app/events/page.tsx`, `styles/events-index.css`, `app/layout.tsx`, `tests/events-index.test.ts`; redesigned `/events` as an editorial program index with six canonical published-event rows, event accents, CSS/SVG art crops, database facts, and detail links; verified tests, lint, build, and 390px/reduced-motion browser checks.
+- [x] 7.2 Owner `opencode/big-pickle`; depends on 7.1; affected files `app/about/page.tsx`, `app/contact/page.tsx`, `lib/home-content.ts`, `tests/home-content.test.ts`, `tests/e2e.mjs`, documentation; removed the About and Contact pages, links, assertions, and documentation promises; verified `/about` and `/contact` return 404, other public routes work, and full validation passes.
 
 ## Workflow follow-up
 

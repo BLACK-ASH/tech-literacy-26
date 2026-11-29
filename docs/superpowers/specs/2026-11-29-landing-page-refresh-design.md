@@ -6,7 +6,7 @@ Replace the placeholder homepage with the approved TECH LITERACY DAY landing exp
 
 ## Approach
 
-Use database-backed `Event` records for the six confirmed events and code-backed editorial copy from `DESIGN.md` and `EVENTS_DETAILS.md`. Add GSAP/ScrollTrigger motion with desktop pinning, simplified mobile motion, and reduced-motion fallbacks. Keep About, Contact, auth, dashboard, admin, and Arena routes intact.
+Use database-backed `Event` records for the six confirmed events and code-backed editorial copy from `DESIGN.md` and `EVENTS_DETAILS.md`. Add GSAP/ScrollTrigger motion with desktop pinning, simplified mobile motion, and reduced-motion fallbacks. Keep auth, dashboard, admin, and Arena routes intact; About and Contact were subsequently removed by the events-index and route-removal change.
 
 Alternatives considered:
 

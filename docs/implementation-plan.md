@@ -475,7 +475,7 @@ Player editor → App server (auth + eligibility + idempotency + rate limit) →
 ## 15. Public Website (GSAP) & Dashboard
 
 ### 15.1 Public site (per DESIGN.md)
-- Routes: `/`, `/events`, `/events/:slug`, `/schedule`, `/about`, `/results`, `/contact`, `/login`, `/register`, `/verify-email`.
+- Routes: `/`, `/events`, `/events/:slug`, `/schedule`, `/results`, `/login`, `/register`, `/verify-email`.
 - Hero: full-screen, staggered typography + central 3D object, CTAs Register Now / Explore Events, scroll indicator.
 - Festival intro, featured showcases (pinned scroll on desktop), complete event grid, animated vertical timeline schedule, final CTA, footer.
 - Minimal navbar + full-screen animated menu.

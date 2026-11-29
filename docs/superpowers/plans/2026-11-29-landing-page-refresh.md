@@ -19,7 +19,7 @@
 - Tagline is exactly `EXPLORE. BUILD. COMPETE.`
 - Palette is `#0D0B12`, `#17131F`, `#7357FF`, `#A78BFA`, `#FFFFFF`, `#A9A2B8`.
 - Do not invent event times, venues, sponsors, statistics, testimonials, or imagery.
-- Keep `/about` and `/contact` and their navigation links.
+- About and Contact were removed later by the events-index and route-removal change; navigation no longer includes them.
 - Do not change auth, dashboard, admin, or Arena behavior.
 
 ## Review Focus
@@ -28,7 +28,7 @@
 - Unpublished event record → homepage query must exclude it; test the query filter in E2E.
 - Reduced-motion user → content must remain readable and non-essential motion disabled; browser check with emulated reduced motion.
 - Mobile viewport → no pinning or horizontal overflow; browser check at 390px width.
-- Overlay navigation → every link must resolve; E2E/HTML assertions for all navigation hrefs and About/Contact continuity.
+- Overlay navigation → every link must resolve; E2E/HTML assertions for all navigation hrefs and removal of About/Contact links.
 
 ---
 
@@ -97,7 +97,7 @@
 - Produces: `EVENT_DATE`, `INTRO_HEADLINE`, `FINAL_CTA_HEADLINE`, `TAGLINE`, `NAV_LINKS`, `FEATURED_EVENT_SLUGS`, `featuredEvents(events)`, `scheduleRows(events)`, `HomeReveal`, and `NavOverlay`.
 
 - [ ] **Step 1: Write failing content test**
-  Create `tests/home-content.test.ts` asserting exact date/headlines/tagline, six confirmed slugs, navigation hrefs including `/about` and `/contact`, featured digital slugs, and schedule rows derived only from name/duration/mode/participation type.
+  Create `tests/home-content.test.ts` asserting exact date/headlines/tagline, six confirmed slugs, navigation hrefs excluding the later-removed About/Contact pages, featured digital slugs, and schedule rows derived only from name/duration/mode/participation type.
 
 - [ ] **Step 2: Run it to verify it fails**
   Run `npm test -- tests/home-content.test.ts`; expect module-not-found.
@@ -115,7 +115,7 @@
   Replace the static links in `app/layout.tsx` with the minimal navbar and `NavOverlay`; retain skip link and `#main-content`.
 
 - [ ] **Step 7: Verify**
-  Run `npm test` and `npm run lint`; expect all tests green and no lint issues. Start the app and confirm overlay links are present in HTML and About/Contact still return 200.
+  Run `npm test` and `npm run lint`; expect all tests green and no lint issues. Start the app and confirm overlay links are present in HTML; About/Contact removal is verified by the later public-visual-redesign plan.
 
 - [ ] **Step 8: Commit**
   Commit `feat: add animated public navigation and content helpers`.
@@ -143,7 +143,7 @@
   Rewrite `app/page.tsx` to render `HomeHero`, `HomeIntro`, `HomeFeatured`, `HomeEventGrid`, `HomeSchedule`, `HomeFinalCta`, and `HomeFooter` in the required order.
 
 - [ ] **Step 5: Verify rendered content**
-  Start dev server and fetch `/`; expect date, both CTAs, exact headlines, six event names, `/events/<slug>` links, About/Contact links, and section order.
+  Start dev server and fetch `/`; expect date, both CTAs, exact headlines, six event names, `/events/<slug>` links, no About/Contact links, and section order.
 
 - [ ] **Step 6: Commit**
   Commit `feat: implement cinematic landing page`.

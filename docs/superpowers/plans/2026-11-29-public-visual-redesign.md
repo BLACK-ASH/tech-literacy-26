@@ -153,7 +153,7 @@
   Run `npm run test:e2e` against the running dev server; expected: section-order assertion failure.
 
 - [ ] **Step 3: Strengthen assertions**
-  In the same homepage block, assert all six event names, six `/events/<slug>` links, approved copy, and About/Contact 200. Remove any assertion tied to the old featured/grid arrangement.
+  In the same homepage block, assert all six event names, six `/events/<slug>` links, approved copy, and that no About/Contact links remain. Remove any assertion tied to the old featured/grid arrangement.
 
 - [ ] **Step 4: Verify**
   Restart the dev server and run `npm run test:e2e`; expected: `E2E passed: ...` with homepage included.
