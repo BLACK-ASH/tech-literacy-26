@@ -6,9 +6,9 @@
 - [x] 1.3 Configure Better Auth with email/password and custom fields; verify signup/login.
 
 ## 2. Public website
-- [ ] 2.1 Implement homepage GSAP/CSS animated hero and sections; verify responsive render.
-- [ ] 2.2 Implement event detail pages, schedule, about, contact; verify routes.
-- [ ] 2.3 Implement published results page; verify only published results shown.
+- [x] 2.1 Implement homepage GSAP/CSS animated hero and sections; verify responsive render.
+- [x] 2.2 Implement event detail pages, schedule, about, contact; verify routes.
+- [x] 2.3 Implement published results page; verify only published results shown.
 
 ## 3. Player platform
 - [ ] 3.1 Implement player dashboard and profile; verify navigation.
