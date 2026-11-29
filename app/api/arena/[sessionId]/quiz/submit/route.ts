@@ -2,13 +2,15 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { getCurrentPlayer } from "@/lib/player";
 import { scoreQuiz } from "@/lib/quiz";
+import { quizAnswersSchema, validationError } from "@/lib/validation";
 
 export async function POST(request: Request, { params }: { params: Promise<{ sessionId: string }> }) {
   const current = await getCurrentPlayer();
   if (!current) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   const { sessionId } = await params;
-  const body = await request.json().catch(() => ({}));
-  const answers = (body.answers && typeof body.answers === "object") ? body.answers : undefined;
+  const parsed = quizAnswersSchema.safeParse(await request.json().catch(() => ({})));
+  if (!parsed.success) return NextResponse.json(validationError(parsed.error), { status: 400 });
+  const answers = parsed.data.answers;
 
   const session = await prisma.session.findUnique({ where: { id: sessionId } });
   if (!session) return NextResponse.json({ error: "Session not found" }, { status: 404 });

@@ -2,16 +2,15 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { getCurrentPlayer } from "@/lib/player";
 import { executeCode } from "@/lib/judge0";
+import { codeSubmissionSchema, validationError } from "@/lib/validation";
 
 export async function POST(request: Request, { params }: { params: Promise<{ sessionId: string }> }) {
   const current = await getCurrentPlayer();
   if (!current) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   const { sessionId } = await params;
-  const body = await request.json().catch(() => ({}));
-  const challengeId = typeof body.challengeId === "string" ? body.challengeId : "";
-  const language = typeof body.language === "string" ? body.language : "javascript";
-  const code = typeof body.code === "string" ? body.code : "";
-  if (!challengeId || !code) return NextResponse.json({ error: "challengeId and code required" }, { status: 400 });
+  const parsed = codeSubmissionSchema.safeParse(await request.json().catch(() => ({})));
+  if (!parsed.success) return NextResponse.json(validationError(parsed.error), { status: 400 });
+  const { challengeId, language, code } = parsed.data;
 
   const session = await prisma.session.findUnique({ where: { id: sessionId } });
   if (!session) return NextResponse.json({ error: "Session not found" }, { status: 404 });

@@ -3,13 +3,15 @@ import { prisma } from "@/lib/db";
 import { getCurrentPlayer } from "@/lib/player";
 import { auditLog } from "@/lib/admin";
 import { finalizeParticipantQuiz } from "@/lib/quiz";
+import { incidentSchema, validationError } from "@/lib/validation";
 
 export async function POST(request: Request, { params }: { params: Promise<{ sessionId: string }> }) {
   const current = await getCurrentPlayer();
   if (!current) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   const { sessionId } = await params;
-  const body = await request.json().catch(() => ({}));
-  const type = typeof body.type === "string" ? body.type : "visibility";
+  const parsed = incidentSchema.safeParse(await request.json().catch(() => ({})));
+  if (!parsed.success) return NextResponse.json(validationError(parsed.error), { status: 400 });
+  const type = parsed.data.type;
   const participant = await prisma.sessionParticipant.findUnique({
     where: { sessionId_playerId: { sessionId, playerId: current.profile.id } },
   });

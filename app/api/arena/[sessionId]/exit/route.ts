@@ -3,6 +3,7 @@ import { prisma } from "@/lib/db";
 import { getCurrentPlayer } from "@/lib/player";
 import { auditLog } from "@/lib/admin";
 import { finalizeParticipantQuiz } from "@/lib/quiz";
+import { exitSchema, validationError } from "@/lib/validation";
 
 export async function POST(request: Request, { params }: { params: Promise<{ sessionId: string }> }) {
   const current = await getCurrentPlayer();
@@ -17,7 +18,9 @@ export async function POST(request: Request, { params }: { params: Promise<{ ses
   });
   if (!participant) return NextResponse.json({ error: "Not a participant" }, { status: 403 });
 
-  const drafts: { scope: string; data: unknown }[] = Array.isArray(body.drafts) ? body.drafts : [];
+  const parsed = exitSchema.safeParse(body);
+  if (!parsed.success) return NextResponse.json(validationError(parsed.error), { status: 400 });
+  const drafts = parsed.data.drafts || [];
   for (const draft of drafts) {
     if (typeof draft?.scope !== "string" || !draft.scope) continue;
     await prisma.participantDraft.upsert({

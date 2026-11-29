@@ -1,0 +1,60 @@
+# Operations runbook
+
+Self-hosted Linux host, no reverse proxy. App listens on `PORT` (default 3000) and is managed by systemd; PostgreSQL is native; Judge0 CE runs in Docker and is only reachable on `127.0.0.1:2358`.
+
+## First install
+
+1. Install pinned Node.js, PostgreSQL 16 and Docker.
+2. Clone the repo to `/opt/tech-literacy`; `npm ci`.
+3. Create `.env` from `.env.example` (`chmod 600 .env`), set a long `BETTER_AUTH_SECRET`, production URLs, `DATABASE_URL` and `JUDGE0_URL`.
+4. `npx prisma migrate deploy` and create the first admin via signup, then set `role="admin"` and `emailVerified=true` in the database.
+5. Copy `deploy/tech-literacy-day.service` to `/etc/systemd/system/`, adjust user/path, then:
+   `systemctl daemon-reload && systemctl enable --now tech-literacy-day`
+6. Judge0: copy `deploy/judge0/.env.example` to `deploy/judge0/.env`, set passwords/token, then `cd deploy/judge0 && docker compose up -d`. Workers pull and run judge0 images with privileges; keep port 2358 bound to localhost.
+7. Smoke test: `curl -s http://localhost:3000/api/health` — `db` must be `up`; `judge0` should be `up` when code arenas are used.
+
+## Health and logs
+
+- Health: `GET /api/health` returns `{status, db, judge0, time}`; 503 only when the database is down.
+- Logs: `journalctl -u tech-literacy-day -f`. No secrets in logs.
+- App restart: `systemctl restart tech-literacy-day`.
+
+## Backups and restore
+
+- Schedule `scripts/backup.sh` via cron or a systemd timer, e.g. daily at 02:00. It writes custom-format pg_dump files to `BACKUP_DIR`, keeps 14 days, and optionally rsyncs to `BACKUP_REMOTE_DIR` (NAS/USB).
+- Before the event: run a backup and one test restore into a scratch database:
+  `createdb restore_test && pg_restore --clean --if-exists --dbname=restore_test <latest.dump>`
+- Restore into production: stop the app, `pg_restore --clean --if-exists --dbname="$DATABASE_URL" <backup>`, run `npx prisma migrate deploy`, start the app, check `/api/health` and login.
+- Archive registrations/results as CSV from the admin pages if required.
+
+## Session operations
+
+- Create a session on `/admin/sessions`; the pass code is shown once in the admin UI.
+- Start `live`, pause/resume as needed; the server owns the timer. Stopping ends the session, finalizes quiz drafts, computes results as `pending`, and locks teams when registration is closed.
+- Admin reviews and publishes results on `/admin/results`. Nothing is public until published.
+- Judge0 outage: code Run/Submit fails but quiz/typing continue. Check `docker compose ps` and `curl http://localhost:2358/languages`, restart the compose stack, then retry submissions. Do not publish results until code submissions are complete.
+
+## Result reprocessing
+
+- Use "Recompute" on `/admin/results` (admin-only server action). Recompute preserves manual edits and published status.
+
+## Host rebuild
+
+- Install OS/packages, restore `.env` (mode 600), clone repo, `npm ci`, restore the latest dump, `npx prisma migrate deploy`, start Judge0 and the app services, then run the health and login smoke tests. RTO/RPO targets (4 h / 24 h) are objectives, not guarantees.
+
+## Pre-event checklist
+
+- [ ] OS/firewall updated; only the app port open; Judge0 not exposed publicly.
+- [ ] Node/PostgreSQL/Docker versions pinned; services enabled on boot.
+- [ ] `.env` mode 600; secrets set; Judge0 token set.
+- [ ] DB migrated; admin accounts ready; 6 events and scoring defaults loaded.
+- [ ] Backup scheduled and test restore completed.
+- [ ] Health checks and systemd restart verified.
+- [ ] LAN/VPN access confirmed (or TLS configured if public).
+- [ ] Content loaded, pass codes generated, operational check with test accounts passed.
+
+## Operational check record
+
+Run a real check on the target host with throwaway accounts: signup/login → register → join session → run/submit a code challenge → quiz autosave/final submit → typing submit → exit → stop session → review/publish → leaderboard. Record date, host, observed health output, Judge0 response time and resource usage here before the event.
+
+_Not yet executed on the target host in this repository._

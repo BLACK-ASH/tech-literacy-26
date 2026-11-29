@@ -2,14 +2,15 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { getCurrentPlayer } from "@/lib/player";
 import { computeRemaining } from "@/lib/sessions";
+import { joinSchema, validationError } from "@/lib/validation";
 
 export async function POST(request: Request) {
   const current = await getCurrentPlayer();
   if (!current) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
-  const body = await request.json().catch(() => ({}));
-  const passCode = typeof body.passCode === "string" ? body.passCode.trim().toUpperCase() : "";
-  if (!passCode) return NextResponse.json({ error: "passCode required" }, { status: 400 });
+  const parsed = joinSchema.safeParse(await request.json().catch(() => ({})));
+  if (!parsed.success) return NextResponse.json(validationError(parsed.error), { status: 400 });
+  const passCode = parsed.data.passCode;
 
   const session = await prisma.session.findUnique({
     where: { passCode },

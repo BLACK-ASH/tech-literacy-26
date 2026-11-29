@@ -28,6 +28,11 @@ body {
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }
 
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent-highlight);
+  outline-offset: 2px;
+}
+
 .hero-title {
   background: linear-gradient(90deg, var(--accent), var(--accent-highlight));
   -webkit-background-clip: text;

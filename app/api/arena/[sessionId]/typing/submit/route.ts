@@ -1,18 +1,15 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { getCurrentPlayer } from "@/lib/player";
+import { typingSubmissionSchema, validationError } from "@/lib/validation";
 
 export async function POST(request: Request, { params }: { params: Promise<{ sessionId: string }> }) {
   const current = await getCurrentPlayer();
   if (!current) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   const { sessionId } = await params;
-  const body = await request.json().catch(() => ({}));
-  const passageId = typeof body.passageId === "string" ? body.passageId : "";
-  const typedText = typeof body.typedText === "string" ? body.typedText : "";
-  const errors = Number(body.errors) || 0;
-  const timeMs = Number(body.timeMs) || 0;
-  const passageCompleted = Boolean(body.passageCompleted);
-  if (!passageId) return NextResponse.json({ error: "passageId required" }, { status: 400 });
+  const parsed = typingSubmissionSchema.safeParse(await request.json().catch(() => ({})));
+  if (!parsed.success) return NextResponse.json(validationError(parsed.error), { status: 400 });
+  const { passageId, typedText, errors, timeMs, passageCompleted } = parsed.data;
 
   const session = await prisma.session.findUnique({ where: { id: sessionId } });
   if (!session) return NextResponse.json({ error: "Session not found" }, { status: 404 });

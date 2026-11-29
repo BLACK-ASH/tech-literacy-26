@@ -1,0 +1,21 @@
+[Unit]
+Description=TECH LITERACY DAY application
+After=network-online.target postgresql.service docker.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=techliteracy
+Group=techliteracy
+WorkingDirectory=/opt/tech-literacy
+EnvironmentFile=/opt/tech-literacy/.env
+ExecStart=/usr/bin/npm run start
+Restart=always
+RestartSec=5
+TimeoutStopSec=30
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=tech-literacy-day
+
+[Install]
+WantedBy=multi-user.target

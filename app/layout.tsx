@@ -27,8 +27,9 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-accent focus:px-3 focus:py-2 focus:text-background">Skip to content</a>
       <header className="border-b border-white/10">
-        <nav className="mx-auto flex max-w-6xl items-center gap-4 px-6 py-4 text-sm">
+        <nav aria-label="Main navigation" className="mx-auto flex max-w-6xl items-center gap-4 px-6 py-4 text-sm">
           <Link href="/" className="font-semibold text-text-primary">
             TECH LITERACY DAY
           </Link>
@@ -65,7 +66,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           )}
         </nav>
       </header>
-      {children}
+      <div id="main-content" className="flex-1">{children}</div>
     </body>
     </html>
   );

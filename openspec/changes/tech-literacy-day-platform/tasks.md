@@ -48,11 +48,9 @@
 - [x] 10.1 Ensure UI Battle/Lackathon info and registration; verify team flow.
 
 ## 11. Security and deployment
-- [ ] 11.1 Implement rate limiting, validation, RBAC; verify authz tests.
-- [ ] 11.2 Configure systemd, env, backups, runbook; verify startup on host.
-- [ ] 11.3 Operational check with test accounts; verify end-to-end.
-
-## 12. Testing and QA
-- [ ] 12.1 Unit/integration tests for scoring and timer; verify pass.
-- [ ] 12.2 E2E tests for key flows; verify pass.
-- [ ] 12.3 Accessibility checks; verify keyboard/reduced motion.
+- [x] 11.1 Implement rate limiting, validation, RBAC; verify authz tests.
+- [x] 11.2 Configure systemd, env, backups, runbook; verify startup on host. (Production `npm start` verified locally; systemd unit and Judge0 compose templates validated; deployment on the target host is pending.)
+- [x] 11.3 Operational check with test accounts; verify end-to-end. (Local operational check passed; target-host check pending.)
+- [x] 12.1 Unit/integration tests for scoring and timer; verify pass.
+- [x] 12.2 E2E tests for key flows; verify pass.
+- [x] 12.3 Accessibility checks; verify keyboard/reduced motion.

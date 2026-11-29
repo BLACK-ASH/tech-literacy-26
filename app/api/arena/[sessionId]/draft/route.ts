@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { getCurrentPlayer } from "@/lib/player";
 import { enforceReconnectWindow } from "@/lib/reconnect";
+import { draftSchema, validationError } from "@/lib/validation";
 
 type Ctx = { params: Promise<{ sessionId: string }> };
 
@@ -38,14 +39,14 @@ export async function POST(request: Request, { params }: Ctx) {
   if (session?.status !== "live" || participant.status === "terminated") {
     return NextResponse.json({ error: "Session is not live" }, { status: 409 });
   }
-  const body = await request.json().catch(() => ({}));
-  const scope = typeof body.scope === "string" && body.scope ? body.scope : "";
-  if (!scope) return NextResponse.json({ error: "scope required" }, { status: 400 });
+  const parsed = draftSchema.safeParse(await request.json().catch(() => ({})));
+  if (!parsed.success) return NextResponse.json(validationError(parsed.error), { status: 400 });
+  const { scope, data } = parsed.data;
 
   const draft = await prisma.participantDraft.upsert({
     where: { sessionId_participantId_scope: { sessionId, participantId: participant.id, scope } },
-    create: { sessionId, participantId: participant.id, scope, data: body.data ?? {} },
-    update: { data: body.data ?? {} },
+    create: { sessionId, participantId: participant.id, scope, data: data ?? {} },
+    update: { data: data ?? {} },
   });
   await prisma.sessionParticipant.update({ where: { id: participant.id }, data: { lastSeenAt: new Date() } });
   return NextResponse.json({ saved: true, updatedAt: draft.updatedAt });
