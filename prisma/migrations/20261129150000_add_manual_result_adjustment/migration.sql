@@ -1,0 +1,1 @@
+ALTER TABLE "Result" ADD COLUMN "manuallyAdjusted" BOOLEAN NOT NULL DEFAULT false;
