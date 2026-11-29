@@ -7,7 +7,7 @@ Self-hosted Linux host, no reverse proxy. App listens on `PORT` (default 3000) a
 1. Install pinned Node.js, PostgreSQL 16 and Docker.
 2. Clone the repo to `/opt/tech-literacy`; `npm ci`.
 3. Create `.env` from `.env.example` (`chmod 600 .env`), set a long `BETTER_AUTH_SECRET`, production URLs, `DATABASE_URL` and `JUDGE0_URL`.
-4. `npx prisma migrate deploy` and create the first admin via signup, then set `role="admin"` and `emailVerified=true` in the database.
+4. `npx prisma migrate deploy`, `npm run db:seed` to publish the six confirmed events on the public homepage, and create the first admin via signup, then set `role="admin"` and `emailVerified=true` in the database.
 5. Copy `deploy/tech-literacy-day.service` to `/etc/systemd/system/`, adjust user/path, then:
    `systemctl daemon-reload && systemctl enable --now tech-literacy-day`
 6. Judge0: copy `deploy/judge0/.env.example` to `deploy/judge0/.env`, set passwords/token, then `cd deploy/judge0 && docker compose up -d`. Workers require `privileged: true` in Judge0 CE to sandbox untrusted code; treat the host as a trusted execution boundary and keep port 2358 bound to localhost. Resource limits are declared in `.env.example`.
@@ -55,6 +55,6 @@ Self-hosted Linux host, no reverse proxy. App listens on `PORT` (default 3000) a
 
 ## Operational check record
 
-Run a real check on the target host with throwaway accounts: signup/login → register → join session → run/submit a code challenge → quiz autosave/final submit → typing submit → exit → stop session → review/publish → leaderboard. Record date, host, observed health output, Judge0 response time and resource usage here before the event.
+Run a real check on the target host with throwaway accounts: signup/login → register → join session → run/submit a code challenge → quiz autosave/final submit → typing submit → exit → stop session → review/publish → leaderboard. Record quiz autosave/final submit → typing submit → exit → stop session → review/publish → leaderboard. Record date, host, observed health output, Judge0 response time and resource usage here before the event.
 
 _Not yet executed on the target host in this repository._

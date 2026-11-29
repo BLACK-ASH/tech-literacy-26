@@ -6,7 +6,7 @@
 - [x] 1.3 Configure Better Auth with email/password and custom fields; verify signup/login.
 
 ## 2. Public website
-- [x] 2.1 Implement homepage GSAP/CSS animated hero and sections; verify responsive render.
+- [x] 2.1 Implement homepage GSAP/CSS animated hero and sections; verify responsive render. Visual audit found this checklist item was marked complete despite a placeholder homepage; the missing implementation is delivered by the `landing-page-refresh` change.
 - [x] 2.2 Implement event detail pages, schedule, about, contact; verify routes.
 - [x] 2.3 Implement published results page; verify only published results shown.
 

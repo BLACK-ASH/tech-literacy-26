@@ -48,6 +48,31 @@ const adminEmail = `m8admin-${uniq}@test.com`;
 const aEmail = `m8a-${uniq}@test.com`;
 const bEmail = `m8b-${uniq}@test.com`;
 
+const homeRes = await fetch(`${base}/`);
+assert.equal(homeRes.status, 200);
+const homeHtml = await homeRes.text();
+assert.deepEqual(
+  [...homeHtml.matchAll(/data-section="([^"]+)"/g)].map((match) => match[1]),
+  ["hero", "intro", "featured", "events", "schedule", "cta", "footer"],
+);
+for (const copy of [
+  "2 December 2026",
+  "ONE DAY. SIX CHALLENGES. ENDLESS POSSIBILITIES.",
+  "YOUR NEXT CHALLENGE STARTS HERE.",
+  "EXPLORE. BUILD. COMPETE.",
+  "Code Rush", "Bug Hunt", "Tech Quiz Arena", "Keyboard Ninjas", "UI Battle", "Hackathon — Lackathon",
+]) assert.ok(homeHtml.includes(copy), `homepage is missing: ${copy}`);
+for (const href of ["/register", "/events", "/schedule", "/about", "/results", "/contact", "/login"]) {
+  assert.ok(homeHtml.includes(`href="${href}"`), `homepage is missing link: ${href}`);
+}
+for (const slug of ["code-rush", "bug-hunt", "tech-quiz-arena", "keyboard-ninjas", "ui-battle", "lackathon"]) {
+  assert.ok(homeHtml.includes(`href="/events/${slug}"`), `homepage is missing detail link: ${slug}`);
+}
+assert.deepEqual(
+  await Promise.all(["/about", "/contact"].map((path) => fetch(`${base}${path}`).then((r) => r.status))),
+  [200, 200],
+);
+
 await signup(adminEmail, { playerName: "M8Admin", fullName: "M8 Admin", year: "2026", rollNumber: `M8ADM${uniq}` });
 await signup(aEmail, { playerName: "Alpha", fullName: "Alpha Player", year: "2026", rollNumber: `M8A${uniq}` });
 await signup(bEmail, { playerName: "Beta", fullName: "Beta Player", year: "2026", rollNumber: `M8B${uniq}` });
@@ -215,5 +240,5 @@ for (const email of [adminEmail, aEmail, bEmail]) {
     await p.user.delete({ where: { id: user.id } }).catch(() => undefined);
   }
 }
-console.log("E2E passed: session, scoring, review, leaderboard, publication, pages");
+console.log("E2E passed: homepage, session, scoring, review, leaderboard, publication, pages");
 await p.$disconnect();
