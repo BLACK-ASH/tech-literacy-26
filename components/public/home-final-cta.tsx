@@ -4,7 +4,7 @@ import { EVENT_DATE, FINAL_CTA_HEADLINE } from "@/lib/home-content";
 
 export function HomeFinalCta() {
   return (
-    <section id="register" data-section="cta" className="landing-section text-center" aria-labelledby="final-cta-title">
+    <section id="register" data-section="cta" className="landing-section final-frame" aria-labelledby="final-cta-title">
       <HomeReveal>
         <p data-home-reveal-item className="text-xs font-bold uppercase tracking-[0.28em] text-accent-highlight">
           {EVENT_DATE}
@@ -13,10 +13,10 @@ export function HomeFinalCta() {
           {FINAL_CTA_HEADLINE}
         </h2>
         <div data-home-reveal-item className="mt-10 flex flex-wrap justify-center gap-4">
-          <Link href="/register" className="rounded-full bg-accent px-7 py-3 text-sm font-bold text-white hover:bg-accent-highlight hover:text-background">
+          <Link href="/register" className="hero-cta">
             Register Now
           </Link>
-          <Link href="/events" className="rounded-full border border-white/25 px-7 py-3 text-sm font-bold text-text-primary hover:border-accent-highlight hover:text-accent-highlight">
+          <Link href="/events" className="hero-cta hero-cta--ghost">
             Explore Events
           </Link>
         </div>

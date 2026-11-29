@@ -4,6 +4,8 @@ export type HomeEvent = {
   durationMinutes: number;
   mode: string;
   participationType: string;
+  category?: string;
+  description?: string | null;
 };
 
 export type HomeNavLink = { label: string; href: string };
@@ -31,7 +33,7 @@ export function featuredEvents<T extends HomeEvent>(events: T[]) {
   );
 }
 
-function formatDuration(minutes: number) {
+export function formatDuration(minutes: number) {
   if (minutes < 60) return `${minutes} minutes`;
   const days = Math.floor(minutes / 1440);
   const remainingMinutes = minutes % 1440;

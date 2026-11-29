@@ -4,7 +4,7 @@ import { EVENT_DATE, NAV_LINKS } from "@/lib/home-content";
 export function HomeFooter() {
   return (
     <footer data-section="footer" className="landing-footer">
-      <div className="mx-auto flex max-w-7xl flex-col gap-8 md:flex-row md:items-end md:justify-between">
+      <div className="footer-frame">
         <div>
           <p className="text-lg font-black tracking-[0.18em]">TECH LITERACY DAY</p>
           <p className="mt-2 text-sm text-text-secondary">{EVENT_DATE}</p>

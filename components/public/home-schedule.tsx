@@ -4,7 +4,7 @@ import { EVENT_DATE, scheduleRows, type HomeEvent } from "@/lib/home-content";
 
 export function HomeSchedule({ events }: { events: HomeEvent[] }) {
   return (
-    <section id="event-schedule" data-section="schedule" className="landing-section" aria-labelledby="schedule-title">
+    <section id="event-schedule" data-section="schedule" className="landing-section schedule-ledger" aria-labelledby="schedule-title">
       <HomeReveal className="mx-auto max-w-5xl">
         <p data-home-reveal-item className="text-xs font-bold uppercase tracking-[0.28em] text-accent-highlight">
           {EVENT_DATE}

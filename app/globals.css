@@ -81,55 +81,6 @@ body {
   mask-image: linear-gradient(to bottom, black, transparent);
 }
 
-.landing-hero::after {
-  position: absolute;
-  inset: auto 10% -18rem auto;
-  z-index: -1;
-  width: 38rem;
-  height: 38rem;
-  border-radius: 999px;
-  background: radial-gradient(circle, rgb(115 87 255 / 28%), transparent 68%);
-  content: "";
-  filter: blur(20px);
-}
-
-.hero-object {
-  position: absolute;
-  top: 18%;
-  right: 8%;
-  z-index: -1;
-  width: clamp(12rem, 28vw, 24rem);
-  aspect-ratio: 1;
-  animation: hero-object-float 9s ease-in-out infinite;
-}
-
-.hero-ring {
-  position: absolute;
-  inset: 0;
-  border: 1px solid rgb(167 139 250 / 45%);
-  border-radius: 28%;
-  transform: rotate(18deg);
-}
-
-.hero-ring:nth-child(2) {
-  inset: 14%;
-  border-color: rgb(115 87 255 / 60%);
-  transform: rotate(-12deg);
-}
-
-.hero-ring:nth-child(3) {
-  inset: 28%;
-  border-color: rgb(255 255 255 / 22%);
-  border-radius: 999px;
-  background: linear-gradient(135deg, rgb(115 87 255 / 25%), transparent);
-  transform: rotate(8deg);
-}
-
-@keyframes hero-object-float {
-  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
-  50% { transform: translate3d(0, -18px, 0) rotate(4deg); }
-}
-
 .landing-section {
   position: relative;
   padding: 6rem 1.5rem;
@@ -244,7 +195,6 @@ body {
 
 @media (max-width: 640px) {
   .landing-hero { padding: 6rem 1.25rem 4rem; }
-  .hero-object { top: 10%; right: -10%; opacity: 0.55; }
   .landing-section { padding: 4rem 1.25rem; }
   .landing-timeline { padding-left: 1.5rem; }
   .timeline-row::before { left: -1.25rem; }

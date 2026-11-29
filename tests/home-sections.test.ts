@@ -3,29 +3,48 @@ import test from "node:test";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { CONFIRMED_EVENTS } from "../lib/event-seed-data";
-import { EVENT_DATE, INTRO_HEADLINE, TAGLINE } from "../lib/home-content";
-import { HomeHero } from "../components/public/home-hero";
-import { HomeIntro } from "../components/public/home-intro";
-import { HomeEventGrid } from "../components/public/home-event-grid";
-import { HomeSchedule } from "../components/public/home-schedule";
+import { EVENT_DESIGNS } from "../lib/event-design";
+import { CodeRushSection } from "../components/public/home-sections/code-rush-section";
+import { BugHuntSection } from "../components/public/home-sections/bug-hunt-section";
+import { QuizArenaSection } from "../components/public/home-sections/quiz-arena-section";
+import { KeyboardNinjasSection } from "../components/public/home-sections/keyboard-ninjas-section";
+import { UiBattleSection } from "../components/public/home-sections/ui-battle-section";
+import { LackathonSection } from "../components/public/home-sections/lackathon-section";
 
-test("homepage sections render approved copy and working event links", () => {
-  const hero = renderToStaticMarkup(createElement(HomeHero));
-  assert.ok(hero.includes(EVENT_DATE));
-  assert.ok(hero.includes('href="/register"'));
-  assert.ok(hero.includes('href="/events"'));
+const SECTIONS = [
+  { design: EVENT_DESIGNS[0], Component: CodeRushSection },
+  { design: EVENT_DESIGNS[1], Component: BugHuntSection },
+  { design: EVENT_DESIGNS[2], Component: QuizArenaSection },
+  { design: EVENT_DESIGNS[3], Component: KeyboardNinjasSection },
+  { design: EVENT_DESIGNS[4], Component: UiBattleSection },
+  { design: EVENT_DESIGNS[5], Component: LackathonSection },
+];
 
-  const intro = renderToStaticMarkup(createElement(HomeIntro));
-  assert.ok(intro.includes(INTRO_HEADLINE));
-  assert.ok(intro.includes(TAGLINE));
+function durationText(minutes: number) {
+  if (minutes < 60) return `${minutes} minutes`;
+  const days = Math.floor(minutes / 1440);
+  const rest = minutes % 1440;
+  return rest > 0 ? `${days} day + ${rest} minutes` : `${days} day`;
+}
 
-  const grid = renderToStaticMarkup(createElement(HomeEventGrid, { events: CONFIRMED_EVENTS }));
-  for (const event of CONFIRMED_EVENTS) {
-    assert.ok(grid.includes(event.name));
-    assert.ok(grid.includes(`href="/events/${event.slug}"`));
+test("six homepage event sections render distinct immersive experiences", () => {
+  const seen = new Set<string>();
+
+  for (const [index, { design, Component }] of SECTIONS.entries()) {
+    const event = CONFIRMED_EVENTS[index];
+    const html = renderToStaticMarkup(createElement(Component, { event }));
+
+    assert.ok(html.includes(`data-section="event-${event.slug}"`));
+    assert.ok(html.includes(`data-detail-index="${design.number}"`));
+    assert.ok(html.includes(event.name));
+    assert.ok(html.includes(design.tagline));
+    assert.ok(html.includes(durationText(event.durationMinutes)));
+    assert.ok(html.includes(event.participationType));
+    assert.ok(html.includes(event.mode));
+    assert.ok(html.includes(`href="/events/${event.slug}"`));
+    assert.ok(html.includes(`data-art="${design.slug}"`));
+    seen.add(design.art);
   }
 
-  const schedule = renderToStaticMarkup(createElement(HomeSchedule, { events: CONFIRMED_EVENTS }));
-  assert.ok(schedule.includes("1 day + 30 minutes"));
-  assert.ok(schedule.includes("Hackathon — Lackathon"));
+  assert.equal(seen.size, 6);
 });
