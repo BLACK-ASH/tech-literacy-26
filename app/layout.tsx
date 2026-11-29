@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import "@/styles/event-worlds.css";
 import "@/styles/event-details.css";
+import "@/styles/events-index.css";
 import { getSession } from "@/lib/session";
 import { NavOverlay } from "@/components/public/nav-overlay";
 import { ScrollToTop } from "@/components/public/scroll-to-top";
