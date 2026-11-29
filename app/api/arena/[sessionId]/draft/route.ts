@@ -3,6 +3,8 @@ import { prisma } from "@/lib/db";
 import { getCurrentPlayer } from "@/lib/player";
 import { enforceReconnectWindow } from "@/lib/reconnect";
 import { draftSchema, validationError } from "@/lib/validation";
+import { canParticipantAct } from "@/lib/participants";
+import { rateLimitOrResponse } from "@/lib/rate-limit-response";
 
 type Ctx = { params: Promise<{ sessionId: string }> };
 
@@ -13,7 +15,7 @@ async function participantFor(sessionId: string) {
     where: { sessionId_playerId: { sessionId, playerId: current.profile.id } },
   });
   if (!participant) return { error: NextResponse.json({ error: "Not a participant" }, { status: 403 }) };
-  return { participant };
+  return { participant, current };
 }
 
 export async function GET(request: Request, { params }: Ctx) {
@@ -35,10 +37,13 @@ export async function POST(request: Request, { params }: Ctx) {
   const ctx = await participantFor(sessionId);
   if (ctx.error) return ctx.error;
   const participant = ctx.participant!;
+  const current = ctx.current!;
   const session = await prisma.session.findUnique({ where: { id: sessionId } });
-  if (session?.status !== "live" || participant.status === "terminated") {
+  if (session?.status !== "live" || !canParticipantAct(participant.status)) {
     return NextResponse.json({ error: "Session is not live" }, { status: 409 });
   }
+  const limited = rateLimitOrResponse(current.profile.id, "draft");
+  if (limited) return limited;
   const parsed = draftSchema.safeParse(await request.json().catch(() => ({})));
   if (!parsed.success) return NextResponse.json(validationError(parsed.error), { status: 400 });
   const { scope, data } = parsed.data;

@@ -27,7 +27,7 @@ export default async function LeaderboardPage({
     });
     if (session) {
       const results = await prisma.result.findMany({
-        where: { sessionId: session.id },
+        where: { sessionId: session.id, status: "published" },
         include: { participant: { include: { player: true } } },
         orderBy: [{ rank: "asc" }, { totalScore: "desc" }],
       });

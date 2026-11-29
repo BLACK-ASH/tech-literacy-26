@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { requireAdmin, auditLog } from "@/lib/admin";
+import { scoringConfigSchema, validationError } from "@/lib/validation";
+import { Prisma } from "@prisma/client";
 
 export async function GET(request: Request) {
   const admin = await requireAdmin();
@@ -15,18 +17,10 @@ export async function GET(request: Request) {
 export async function PATCH(request: Request) {
   const admin = await requireAdmin();
   if (!admin) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
-  const body = await request.json().catch(() => ({}));
-  const eventId = typeof body.eventId === "string" ? body.eventId : "";
-  if (!eventId) return NextResponse.json({ error: "eventId required" }, { status: 400 });
-
-  const data: Record<string, unknown> = {};
-  if (body.partialCreditMode !== undefined) data.partialCreditMode = String(body.partialCreditMode);
-  if (body.penaltyPerFailure !== undefined) data.penaltyPerFailure = Number(body.penaltyPerFailure) || 0;
-  if (body.quizNegativeMarking !== undefined) data.quizNegativeMarking = Number(body.quizNegativeMarking) || 0;
-  if (body.typingWeights !== undefined) data.typingWeights = body.typingWeights;
-  if (body.timeTieBreak !== undefined) data.timeTieBreak = String(body.timeTieBreak);
-  if (body.leaderboardVisible !== undefined) data.leaderboardVisible = Boolean(body.leaderboardVisible);
-  if (body.custom !== undefined) data.custom = body.custom;
+  const parsed = scoringConfigSchema.safeParse(await request.json().catch(() => ({})));
+  if (!parsed.success) return NextResponse.json(validationError(parsed.error), { status: 400 });
+  const { eventId, custom, ...fields } = parsed.data;
+  const data = { ...fields, custom: custom as Prisma.InputJsonValue | undefined };
 
   const config = await prisma.scoringConfig.upsert({
     where: { eventId },

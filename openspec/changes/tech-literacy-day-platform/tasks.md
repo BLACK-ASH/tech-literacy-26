@@ -51,6 +51,10 @@
 - [x] 11.1 Implement rate limiting, validation, RBAC; verify authz tests.
 - [x] 11.2 Configure systemd, env, backups, runbook; verify startup on host. (Production `npm start` verified locally; systemd unit and Judge0 compose templates validated; deployment on the target host is pending.)
 - [x] 11.3 Operational check with test accounts; verify end-to-end. (Local operational check passed; target-host check pending.)
+
+## 12. Testing and QA
 - [x] 12.1 Unit/integration tests for scoring and timer; verify pass.
 - [x] 12.2 E2E tests for key flows; verify pass.
 - [x] 12.3 Accessibility checks; verify keyboard/reduced motion.
+
+Review hardening applied to the same change: terminated/finished participants are blocked across all arena endpoints, leaderboards only show published results, per-user action rate limits replace coarse IP-only arena limits, typing/quiz scoring follows the plan, code submissions are serialized per participant/challenge, Judge0 resource/output limits are enforced, scoring config is schema-validated, and recompute preserves manual score edits. Verified 2026-11-29 with 15 unit tests, E2E, lint, production build and `openspec validate`.

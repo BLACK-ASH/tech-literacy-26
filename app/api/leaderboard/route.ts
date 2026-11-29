@@ -19,7 +19,7 @@ export async function GET(request: Request) {
   if (!session) return NextResponse.json({ leaderboard: [] });
 
   const results = await prisma.result.findMany({
-    where: { sessionId: session.id },
+    where: { sessionId: session.id, status: "published" },
     select: {
       totalScore: true,
       rank: true,

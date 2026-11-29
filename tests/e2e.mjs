@@ -98,7 +98,7 @@ const challenge = await p.challenge.create({
 const question = await p.quizQuestion.create({
   data: { eventId: event.id, text: "2+2?", options: ["3", "4"], correctOption: "4", points: 5 },
 });
-await p.typingPassage.create({ data: { eventId: event.id, text: "hello world" } });
+const passage = await p.typingPassage.create({ data: { eventId: event.id, text: "hello world" } });
 
 const session = await p.session.create({
   data: {
@@ -119,6 +119,32 @@ assert.equal(ja.status, 200);
 assert.equal(jb.status, 200);
 const pa = ja.json.participant.id;
 const pb = jb.json.participant.id;
+
+// A participant terminated by anti-cheat must not be able to act or be reactivated by loading the arena.
+await p.sessionParticipant.update({ where: { id: pb }, data: { status: "terminated", terminatedReason: "anti-cheat" } });
+const terminatedTyping = await api(`/api/arena/${session.id}/typing/submit`, "POST", bCk, {
+  passageId: passage.id, typedText: "x", errors: 1, timeMs: 1000,
+});
+assert.equal(terminatedTyping.status, 409);
+const terminatedQuiz = await api(`/api/arena/${session.id}/quiz/submit`, "POST", bCk, {
+  answers: { [question.id]: "4" },
+});
+assert.equal(terminatedQuiz.status, 409);
+await fetch(`${base}/arena/${session.id}`, { headers: { Cookie: bCk } });
+assert.equal((await p.sessionParticipant.findUnique({ where: { id: pb } })).status, "terminated");
+await p.sessionParticipant.update({ where: { id: pb }, data: { status: "active", terminatedReason: null } });
+
+// Arena actions are limited per participant, not per session path.
+for (let i = 0; i < 5; i++) {
+  const sent = await api(`/api/arena/${session.id}/typing/submit`, "POST", aCk, {
+    passageId: passage.id, typedText: "x", errors: 1, timeMs: 1000,
+  });
+  assert.equal(sent.status, 200);
+}
+const rateLimited = await api(`/api/arena/${session.id}/typing/submit`, "POST", aCk, {
+  passageId: passage.id, typedText: "x", errors: 1, timeMs: 1000,
+});
+assert.equal(rateLimited.status, 429);
 
 const mkSub = (participantId, passedTests, key) => p.submission.create({
   data: {
@@ -154,7 +180,7 @@ const beforePublish = await api("/api/results");
 assert.equal(beforePublish.json.results?.length, 0);
 const lbVisible = await api(`/api/leaderboard?eventId=${event.id}`);
 assert.equal(lbVisible.status, 200);
-assert.deepEqual(lbVisible.json.leaderboard?.map((r) => r.playerName), ["Alpha", "Beta"]);
+assert.deepEqual(lbVisible.json.leaderboard, []);
 await p.scoringConfig.update({ where: { eventId: event.id }, data: { leaderboardVisible: false } });
 const lbHidden = await api(`/api/leaderboard?eventId=${event.id}`);
 assert.equal(lbHidden.status, 403);
@@ -164,6 +190,8 @@ for (const r of results) {
   const published = await api(`/api/admin/results/${r.id}`, "PATCH", adminCk, { status: "published", remarks: "ok" });
   assert.equal(published.json.result?.status, "published");
 }
+const publishedLeaderboard = await api(`/api/leaderboard?eventId=${event.id}`);
+assert.deepEqual(publishedLeaderboard.json.leaderboard?.map((r) => r.playerName), ["Alpha", "Beta"]);
 const afterPublish = await api("/api/results");
 assert.deepEqual(afterPublish.json.results?.map((r) => ({ name: r.playerName, score: r.totalScore })), [
   { name: "Alpha", score: 133 },

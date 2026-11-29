@@ -21,7 +21,6 @@ export function middleware(request: NextRequest) {
   if (path.startsWith("/api/auth/sign-in")) max = 5;
   else if (path.startsWith("/api/auth/sign-up")) max = 10;
   else if (path === "/api/sessions/join") max = 10;
-  else if (/\/api\/arena\/[^/]+\/(run|submit)$/.test(path)) max = 30;
   if (!max) return NextResponse.next();
 
   const retryAfter = limit(`${path}:${ip}`, max, Date.now());
@@ -33,5 +32,5 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/api/auth/sign-in/:path*", "/api/auth/sign-up/:path*", "/api/sessions/join", "/api/arena/:sessionId/run", "/api/arena/:sessionId/submit"],
+  matcher: ["/api/auth/sign-in/:path*", "/api/auth/sign-up/:path*", "/api/sessions/join"],
 };

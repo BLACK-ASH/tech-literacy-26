@@ -15,6 +15,10 @@ export function languageId(language: string) {
   return LANGUAGE_IDS[language.toLowerCase()] ?? 63;
 }
 
+export function truncateOutput(value: string | null | undefined, max = 4096) {
+  return (value || "").slice(0, max);
+}
+
 export type ExecutionResult = {
   passed: boolean;
   stdout: string;
@@ -41,7 +45,10 @@ export async function executeCode(params: {
         language_id: languageId(params.language),
         stdin: params.stdin,
         cpu_time_limit: 5,
-        memory_limit: 128000,
+        wall_time_limit: 10,
+        memory_limit: 256000,
+        stack_limit: 64000,
+        max_processes_and_or_threads: 64,
       }),
       signal: controller.signal,
     });
@@ -58,9 +65,9 @@ export async function executeCode(params: {
     };
     return {
       passed: data.status?.id === 3,
-      stdout: data.stdout || "",
-      stderr: data.stderr || "",
-      compileOutput: data.compile_output || "",
+      stdout: truncateOutput(data.stdout),
+      stderr: truncateOutput(data.stderr),
+      compileOutput: truncateOutput(data.compile_output),
       status: data.status?.description || "Unknown",
       time: data.time || null,
       memory: data.memory ?? null,

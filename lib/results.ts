@@ -1,4 +1,5 @@
 import { prisma } from "./db";
+import { scoreQuiz } from "./quiz";
 
 export type ScoreRow = {
   participantId: string;
@@ -24,6 +25,20 @@ export function scoreCodeChallenge(
 
 export function scoreTyping(wpm: number, accuracy: number) {
   return Math.round(wpm * (accuracy / 100));
+}
+
+export function mergeResultRows(
+  existing: { participantId: string; totalScore: number; manuallyAdjusted?: boolean }[],
+  computed: ScoreRow[],
+  timeTieBreak: string,
+) {
+  const overrides = new Map(
+    existing.filter((r) => r.manuallyAdjusted).map((r) => [r.participantId, r.totalScore]),
+  );
+  return rankResults(
+    computed.map((row) => overrides.has(row.participantId) ? { ...row, totalScore: overrides.get(row.participantId)! } : row),
+    timeTieBreak,
+  );
 }
 
 export function rankResults(rows: ScoreRow[], timeTieBreak: string) {
@@ -87,15 +102,9 @@ export async function computeSessionResults(sessionId: string) {
     const quiz = quizAttempts
       .filter((a) => a.participantId === participant.id)
       .sort((a, b) => b.submittedAt.getTime() - a.submittedAt.getTime())[0];
-    let quizScore = 0;
-    if (quiz) {
-      const answers = (quiz.answers as Record<string, string>) || {};
-      for (const question of questions) {
-        if (answers[question.id] === question.correctOption) quizScore += question.points;
-        else if (answers[question.id]) quizScore += negative;
-      }
-    }
-    quizScore = Math.max(0, quizScore);
+    const quizScore = quiz
+      ? scoreQuiz(questions, (quiz.answers as Record<string, string>) || {}, negative)
+      : 0;
 
     const typing = typingAttempts.filter((a) => a.participantId === participant.id);
     const typingScore = typing.length ? Math.max(...typing.map((a) => scoreTyping(a.wpm, a.accuracy))) : 0;
@@ -116,7 +125,11 @@ export async function computeSessionResults(sessionId: string) {
     };
   });
 
-  const ranked = rankResults(rows, timeTieBreak);
+  const existingResults = await prisma.result.findMany({
+    where: { sessionId },
+    select: { participantId: true, totalScore: true, manuallyAdjusted: true },
+  });
+  const ranked = mergeResultRows(existingResults, rows, timeTieBreak);
   for (const row of ranked) {
     await prisma.result.upsert({
       where: { sessionId_participantId: { sessionId, participantId: row.participantId } },

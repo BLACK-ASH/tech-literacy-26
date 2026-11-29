@@ -10,7 +10,7 @@ Self-hosted Linux host, no reverse proxy. App listens on `PORT` (default 3000) a
 4. `npx prisma migrate deploy` and create the first admin via signup, then set `role="admin"` and `emailVerified=true` in the database.
 5. Copy `deploy/tech-literacy-day.service` to `/etc/systemd/system/`, adjust user/path, then:
    `systemctl daemon-reload && systemctl enable --now tech-literacy-day`
-6. Judge0: copy `deploy/judge0/.env.example` to `deploy/judge0/.env`, set passwords/token, then `cd deploy/judge0 && docker compose up -d`. Workers pull and run judge0 images with privileges; keep port 2358 bound to localhost.
+6. Judge0: copy `deploy/judge0/.env.example` to `deploy/judge0/.env`, set passwords/token, then `cd deploy/judge0 && docker compose up -d`. Workers require `privileged: true` in Judge0 CE to sandbox untrusted code; treat the host as a trusted execution boundary and keep port 2358 bound to localhost. Resource limits are declared in `.env.example`.
 7. Smoke test: `curl -s http://localhost:3000/api/health` — `db` must be `up`; `judge0` should be `up` when code arenas are used.
 
 ## Health and logs

@@ -343,6 +343,7 @@ model Result {
   reviewedBy   String?
   reviewedAt   DateTime?
   publishedAt  DateTime?
+  manuallyAdjusted Boolean @default(false)
   @@unique([sessionId, participantId])
 }
 

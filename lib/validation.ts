@@ -7,7 +7,7 @@ export const joinSchema = z.object({
 export const codeSubmissionSchema = z.object({
   challengeId: z.string().min(1).max(64),
   language: z.enum(["javascript", "python", "cpp", "java"]).default("javascript"),
-  code: z.string().min(1).max(100_000),
+  code: z.string().min(1).max(65_536),
   idempotencyKey: z.string().max(64).optional(),
 });
 
@@ -39,6 +39,17 @@ export const incidentSchema = z.object({
 export const exitSchema = z.object({
   confirmation: z.literal("EXIT"),
   drafts: z.array(draftSchema).optional(),
+});
+
+export const scoringConfigSchema = z.object({
+  eventId: z.string().min(1).max(64),
+  partialCreditMode: z.enum(["ratio", "all-or-nothing"]).optional(),
+  penaltyPerFailure: z.coerce.number().int().min(0).max(20).optional(),
+  quizNegativeMarking: z.coerce.number().refine((value) => value === 0 || value === -1).optional(),
+  typingWeights: z.record(z.string(), z.number()).optional(),
+  timeTieBreak: z.enum(["asc", "desc"]).optional(),
+  leaderboardVisible: z.boolean().optional(),
+  custom: z.unknown().optional(),
 });
 
 export function validationError(error: z.ZodError) {

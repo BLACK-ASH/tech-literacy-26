@@ -4,6 +4,8 @@ import { getCurrentPlayer } from "@/lib/player";
 import { auditLog } from "@/lib/admin";
 import { finalizeParticipantQuiz } from "@/lib/quiz";
 import { incidentSchema, validationError } from "@/lib/validation";
+import { canParticipantAct } from "@/lib/participants";
+import { rateLimitOrResponse } from "@/lib/rate-limit-response";
 
 export async function POST(request: Request, { params }: { params: Promise<{ sessionId: string }> }) {
   const current = await getCurrentPlayer();
@@ -16,9 +18,11 @@ export async function POST(request: Request, { params }: { params: Promise<{ ses
     where: { sessionId_playerId: { sessionId, playerId: current.profile.id } },
   });
   if (!participant) return NextResponse.json({ error: "Not a participant" }, { status: 403 });
-  if (participant.status === "terminated") {
+  if (!canParticipantAct(participant.status)) {
     return NextResponse.json({ terminated: true, warningsCount: participant.warningsCount });
   }
+  const limited = rateLimitOrResponse(current.profile.id, "incident");
+  if (limited) return limited;
 
   const warningsCount = participant.warningsCount + 1;
   const terminated = type === "grace-expired" || warningsCount >= 3;

@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { prisma } from "@/lib/db";
 import { getCurrentPlayer } from "@/lib/player";
 import { computeRemaining } from "@/lib/sessions";
+import { canParticipantAct } from "@/lib/participants";
 import { ArenaClient } from "@/components/arena-client";
 import { SessionGuard } from "@/components/session-guard";
 import { Card, Button } from "@/components/ui";
@@ -31,6 +32,20 @@ export default async function ArenaPage({ params }: { params: Promise<{ sessionI
           <div className="mt-3">
             <Link href="/join"><Button>Join with pass code</Button></Link>
           </div>
+        </Card>
+      </main>
+    );
+  }
+
+  if (!canParticipantAct(participant.status)) {
+    return (
+      <main className="mx-auto max-w-2xl px-6 py-12">
+        <Card>
+          <h1 className="text-2xl font-bold">{session.event.name}</h1>
+          <p className="mt-2 text-text-secondary">Your participation in this session has ended.</p>
+          {participant.terminatedReason && (
+            <p className="mt-1 text-sm text-text-secondary">Reason: {participant.terminatedReason}</p>
+          )}
         </Card>
       </main>
     );

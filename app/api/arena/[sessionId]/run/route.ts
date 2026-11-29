@@ -3,6 +3,8 @@ import { prisma } from "@/lib/db";
 import { getCurrentPlayer } from "@/lib/player";
 import { executeCode } from "@/lib/judge0";
 import { codeSubmissionSchema, validationError } from "@/lib/validation";
+import { canParticipantAct } from "@/lib/participants";
+import { rateLimitOrResponse } from "@/lib/rate-limit-response";
 
 export async function POST(request: Request, { params }: { params: Promise<{ sessionId: string }> }) {
   const current = await getCurrentPlayer();
@@ -20,6 +22,9 @@ export async function POST(request: Request, { params }: { params: Promise<{ ses
     where: { sessionId_playerId: { sessionId, playerId: current.profile.id } },
   });
   if (!participant) return NextResponse.json({ error: "Not a participant" }, { status: 403 });
+  if (!canParticipantAct(participant.status)) return NextResponse.json({ error: "Participation ended" }, { status: 409 });
+  const limited = rateLimitOrResponse(current.profile.id, "run");
+  if (limited) return limited;
 
   const challenge = await prisma.challenge.findUnique({
     where: { id: challengeId },

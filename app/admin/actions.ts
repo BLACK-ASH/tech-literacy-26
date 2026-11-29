@@ -7,6 +7,7 @@ import { createUniquePassCode } from "@/lib/sessions";
 import { finalizeQuizSession } from "@/lib/quiz";
 import { computeSessionResults } from "@/lib/results";
 import { lockTeamsForEvent } from "@/lib/teams";
+import { scoringConfigSchema, validationError } from "@/lib/validation";
 
 async function adminOrThrow() {
   const admin = await requireAdmin();
@@ -362,13 +363,22 @@ export async function deleteTypingPassageAction(formData: FormData) {
 export async function upsertScoringConfigAction(formData: FormData) {
   const admin = await adminOrThrow();
   const eventId = str(formData, "eventId");
-  if (!eventId) throw new Error("eventId required");
-  const data = {
+  const parsed = scoringConfigSchema.safeParse({
+    eventId,
     partialCreditMode: str(formData, "partialCreditMode") || "ratio",
-    penaltyPerFailure: Number(str(formData, "penaltyPerFailure")) || 0,
-    quizNegativeMarking: Number(str(formData, "quizNegativeMarking")) || 0,
+    penaltyPerFailure: str(formData, "penaltyPerFailure") || "0",
+    quizNegativeMarking: str(formData, "quizNegativeMarking") || "0",
     timeTieBreak: str(formData, "timeTieBreak") || "asc",
     leaderboardVisible: formData.get("leaderboardVisible") === "on",
+  });
+  if (!parsed.success) throw new Error(validationError(parsed.error).details.map((d) => d.message).join("; "));
+  const data = {
+    partialCreditMode: parsed.data.partialCreditMode,
+    penaltyPerFailure: parsed.data.penaltyPerFailure,
+    quizNegativeMarking: parsed.data.quizNegativeMarking,
+    typingWeights: parsed.data.typingWeights,
+    timeTieBreak: parsed.data.timeTieBreak,
+    leaderboardVisible: parsed.data.leaderboardVisible,
   };
   const config = await prisma.scoringConfig.upsert({
     where: { eventId },
@@ -545,6 +555,7 @@ export async function updateResultAction(formData: FormData) {
     where: { id },
     data: {
       totalScore: Math.round(totalScore),
+      manuallyAdjusted: Math.round(totalScore) !== result.totalScore,
       remarks: str(formData, "remarks") || null,
       status: statusRaw,
       reviewedBy: statusRaw === "pending" ? null : admin.user.id,

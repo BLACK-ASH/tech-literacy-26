@@ -2,6 +2,9 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { getCurrentPlayer } from "@/lib/player";
 import { typingSubmissionSchema, validationError } from "@/lib/validation";
+import { canParticipantAct } from "@/lib/participants";
+import { rateLimitOrResponse } from "@/lib/rate-limit-response";
+import { computeTypingMetrics } from "@/lib/typing";
 
 export async function POST(request: Request, { params }: { params: Promise<{ sessionId: string }> }) {
   const current = await getCurrentPlayer();
@@ -19,17 +22,16 @@ export async function POST(request: Request, { params }: { params: Promise<{ ses
     where: { sessionId_playerId: { sessionId, playerId: current.profile.id } },
   });
   if (!participant) return NextResponse.json({ error: "Not a participant" }, { status: 403 });
+  if (!canParticipantAct(participant.status)) return NextResponse.json({ error: "Participation ended" }, { status: 409 });
+  const limited = rateLimitOrResponse(current.profile.id, "typingSubmit");
+  if (limited) return limited;
 
   const passage = await prisma.typingPassage.findUnique({ where: { id: passageId } });
   if (!passage || passage.eventId !== session.eventId) {
     return NextResponse.json({ error: "Passage not found" }, { status: 404 });
   }
 
-  const totalChars = typedText.length || 1;
-  const words = typedText.length / 5;
-  const minutes = timeMs > 0 ? timeMs / 60000 : 1 / 60;
-  const wpm = words / minutes;
-  const accuracy = Math.max(0, ((totalChars - errors) / totalChars) * 100);
+  const { wpm, accuracy } = computeTypingMetrics({ typedText, errors, timeMs });
 
   const attempt = await prisma.typingAttempt.create({
     data: {
