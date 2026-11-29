@@ -16,9 +16,9 @@
 - [x] 3.3 Implement Lackathon team management; verify invitations and lock rules.
 
 ## 4. Admin panel
-- [ ] 4.1 Implement admin auth gate and dashboard; verify role protection.
-- [ ] 4.2 Implement player/event/registration/team CRUD; verify audit logs.
-- [ ] 4.3 Implement challenge and scoring config management; verify bulk import.
+- [x] 4.1 Implement admin auth gate and dashboard; verify role protection.
+- [x] 4.2 Implement player/event/registration/team CRUD; verify audit logs.
+- [x] 4.3 Implement challenge and scoring config management; verify bulk import.
 
 ## 5. Digital sessions
 - [ ] 5.1 Implement session CRUD and pass generation; verify creation does not start.

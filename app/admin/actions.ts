@@ -1,0 +1,392 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { prisma } from "@/lib/db";
+import { requireAdmin, auditLog } from "@/lib/admin";
+
+async function adminOrThrow() {
+  const admin = await requireAdmin();
+  if (!admin) throw new Error("Forbidden");
+  return admin;
+}
+
+function str(formData: FormData, key: string) {
+  const value = formData.get(key);
+  return typeof value === "string" ? value.trim() : "";
+}
+
+export async function createPlayerAction(formData: FormData) {
+  const admin = await adminOrThrow();
+  const fullName = str(formData, "fullName");
+  const playerName = str(formData, "playerName") || fullName;
+  const year = str(formData, "year");
+  const rollNumber = str(formData, "rollNumber");
+  const email = str(formData, "email");
+  if (!fullName || !rollNumber) throw new Error("fullName and rollNumber required");
+
+  const existing = await prisma.playerProfile.findUnique({ where: { rollNumber } });
+  if (existing) {
+    await auditLog(admin.user.id, "player.walkin.reuse", "PlayerProfile", existing.id, { rollNumber });
+    revalidatePath("/admin/players");
+    return;
+  }
+
+  const userEmail = email || `${rollNumber.replace(/\s+/g, "").toLowerCase()}@walkin.local`;
+  let user = await prisma.user.findUnique({ where: { email: userEmail } });
+  if (!user) {
+    user = await prisma.user.create({
+      data: { name: fullName, email: userEmail, fullName, playerName, year, rollNumber, role: "player", walkIn: true, emailVerified: true },
+    });
+  }
+  const profile = await prisma.playerProfile.create({
+    data: { userId: user.id, fullName, playerName, year, rollNumber },
+  });
+  await auditLog(admin.user.id, "player.create", "PlayerProfile", profile.id, { rollNumber });
+  revalidatePath("/admin/players");
+}
+
+export async function updatePlayerAction(formData: FormData) {
+  const admin = await adminOrThrow();
+  const id = str(formData, "id");
+  const fullName = str(formData, "fullName");
+  const playerName = str(formData, "playerName");
+  const year = str(formData, "year");
+  const rollNumber = str(formData, "rollNumber");
+  if (!id || !fullName || !playerName || !year || !rollNumber) throw new Error("Missing fields");
+
+  const profile = await prisma.playerProfile.findUnique({ where: { id } });
+  if (!profile) throw new Error("Player not found");
+
+  await prisma.playerProfile.update({ where: { id }, data: { fullName, playerName, year, rollNumber } });
+  await prisma.user.update({ where: { id: profile.userId }, data: { fullName, playerName, year, rollNumber, name: fullName } });
+  await auditLog(admin.user.id, "player.update", "PlayerProfile", id, { fullName, playerName, year, rollNumber });
+  revalidatePath("/admin/players");
+}
+
+export async function deletePlayerAction(formData: FormData) {
+  const admin = await adminOrThrow();
+  const id = str(formData, "id");
+  if (!id) throw new Error("id required");
+  const profile = await prisma.playerProfile.findUnique({ where: { id } });
+  if (!profile) throw new Error("Player not found");
+  await prisma.playerProfile.delete({ where: { id } });
+  await prisma.user.delete({ where: { id: profile.userId } }).catch(() => undefined);
+  await auditLog(admin.user.id, "player.delete", "PlayerProfile", id, { rollNumber: profile.rollNumber });
+  revalidatePath("/admin/players");
+}
+
+export async function createEventAction(formData: FormData) {
+  const admin = await adminOrThrow();
+  const name = str(formData, "name");
+  const description = str(formData, "description");
+  if (!name || !description) throw new Error("name and description required");
+  const slugInput = str(formData, "slug");
+  const slug = (slugInput || name).toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+  const event = await prisma.event.create({
+    data: {
+      slug,
+      name,
+      category: str(formData, "category") || "General",
+      mode: str(formData, "mode") || "online",
+      participationType: str(formData, "participationType") || "individual",
+      durationMinutes: Number(str(formData, "durationMinutes")) || 60,
+      description,
+      rules: str(formData, "rules"),
+      instructions: str(formData, "instructions"),
+      prepDescription: str(formData, "prepDescription") || null,
+      venue: str(formData, "venue") || null,
+      registrationOpen: formData.get("registrationOpen") === "on",
+      scheduleStart: str(formData, "scheduleStart") ? new Date(str(formData, "scheduleStart")) : null,
+      scheduleEnd: str(formData, "scheduleEnd") ? new Date(str(formData, "scheduleEnd")) : null,
+    },
+  });
+  await auditLog(admin.user.id, "event.create", "Event", event.id, { name, slug });
+  revalidatePath("/admin/events");
+}
+
+export async function updateEventAction(formData: FormData) {
+  const admin = await adminOrThrow();
+  const id = str(formData, "id");
+  if (!id) throw new Error("id required");
+  const event = await prisma.event.findUnique({ where: { id } });
+  if (!event) throw new Error("Event not found");
+
+  const data: Record<string, unknown> = {};
+  const name = str(formData, "name");
+  if (name) data.name = name;
+  const slug = str(formData, "slug");
+  if (slug) data.slug = slug.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const category = str(formData, "category");
+  if (category) data.category = category;
+  const mode = str(formData, "mode");
+  if (mode) data.mode = mode;
+  const participationType = str(formData, "participationType");
+  if (participationType) data.participationType = participationType;
+  const durationMinutes = str(formData, "durationMinutes");
+  if (durationMinutes) data.durationMinutes = Number(durationMinutes) || event.durationMinutes;
+  const description = str(formData, "description");
+  if (description) data.description = description;
+  const rules = str(formData, "rules");
+  if (rules) data.rules = rules;
+  const instructions = str(formData, "instructions");
+  if (instructions) data.instructions = instructions;
+  data.prepDescription = str(formData, "prepDescription") || null;
+  data.venue = str(formData, "venue") || null;
+  data.registrationOpen = formData.get("registrationOpen") === "on";
+  const scheduleStart = str(formData, "scheduleStart");
+  data.scheduleStart = scheduleStart ? new Date(scheduleStart) : null;
+  const scheduleEnd = str(formData, "scheduleEnd");
+  data.scheduleEnd = scheduleEnd ? new Date(scheduleEnd) : null;
+
+  await prisma.event.update({ where: { id }, data });
+  await auditLog(admin.user.id, "event.update", "Event", id, data);
+  revalidatePath("/admin/events");
+}
+
+export async function deleteEventAction(formData: FormData) {
+  const admin = await adminOrThrow();
+  const id = str(formData, "id");
+  if (!id) throw new Error("id required");
+  const event = await prisma.event.findUnique({ where: { id } });
+  if (!event) throw new Error("Event not found");
+  await prisma.event.delete({ where: { id } });
+  await auditLog(admin.user.id, "event.delete", "Event", id, { name: event.name });
+  revalidatePath("/admin/events");
+}
+
+export async function addRegistrationAction(formData: FormData) {
+  const admin = await adminOrThrow();
+  const eventId = str(formData, "eventId");
+  const rollNumber = str(formData, "rollNumber");
+  const fullName = str(formData, "fullName");
+  if (!eventId || !rollNumber) throw new Error("eventId and rollNumber required");
+
+  const event = await prisma.event.findUnique({ where: { id: eventId } });
+  if (!event) throw new Error("Event not found");
+
+  let profile = await prisma.playerProfile.findUnique({ where: { rollNumber } });
+  if (!profile) {
+    const name = fullName || rollNumber;
+    const email = `${rollNumber.replace(/\s+/g, "").toLowerCase()}@walkin.local`;
+    let user = await prisma.user.findUnique({ where: { email } });
+    if (!user) {
+      user = await prisma.user.create({
+        data: { name, email, fullName: name, playerName: name, year: "", rollNumber, role: "player", walkIn: true, emailVerified: true },
+      });
+    }
+    profile = await prisma.playerProfile.create({
+      data: { userId: user.id, fullName: name, playerName: name, year: "", rollNumber },
+    });
+    await auditLog(admin.user.id, "player.walkin.create", "PlayerProfile", profile.id, { rollNumber });
+  }
+
+  const existing = await prisma.eventRegistration.findUnique({
+    where: { eventId_playerId: { eventId, playerId: profile.id } },
+  });
+  if (existing?.status === "active") {
+    revalidatePath("/admin/registrations");
+    return;
+  }
+  if (existing?.status === "cancelled") {
+    const updated = await prisma.eventRegistration.update({
+      where: { id: existing.id },
+      data: { status: "active", cancelledAt: null, registeredAt: new Date() },
+    });
+    await auditLog(admin.user.id, "registration.reactivate", "EventRegistration", updated.id, { eventId, playerId: profile.id });
+  } else {
+    const registration = await prisma.eventRegistration.create({
+      data: { eventId, playerId: profile.id, status: "active" },
+    });
+    await auditLog(admin.user.id, "registration.create", "EventRegistration", registration.id, { eventId, playerId: profile.id });
+  }
+  revalidatePath("/admin/registrations");
+}
+
+export async function deleteRegistrationAction(formData: FormData) {
+  const admin = await adminOrThrow();
+  const id = str(formData, "id");
+  if (!id) throw new Error("id required");
+  const registration = await prisma.eventRegistration.findUnique({ where: { id } });
+  if (!registration) throw new Error("Registration not found");
+  await prisma.eventRegistration.delete({ where: { id } });
+  await auditLog(admin.user.id, "registration.delete", "EventRegistration", id, { eventId: registration.eventId, playerId: registration.playerId });
+  revalidatePath("/admin/registrations");
+}
+
+export async function deleteTeamAction(formData: FormData) {
+  const admin = await adminOrThrow();
+  const id = str(formData, "id");
+  if (!id) throw new Error("id required");
+  const team = await prisma.team.findUnique({ where: { id } });
+  if (!team) throw new Error("Team not found");
+  await prisma.team.delete({ where: { id } });
+  await auditLog(admin.user.id, "team.delete", "Team", id, { name: team.name, eventId: team.eventId });
+  revalidatePath("/admin/teams");
+}
+
+export async function removeTeamMemberAction(formData: FormData) {
+  const admin = await adminOrThrow();
+  const teamId = str(formData, "teamId");
+  const playerId = str(formData, "playerId");
+  if (!teamId || !playerId) throw new Error("teamId and playerId required");
+  const member = await prisma.teamMember.findUnique({ where: { teamId_playerId: { teamId, playerId } } });
+  if (!member) throw new Error("Member not found");
+  await prisma.teamMember.delete({ where: { id: member.id } });
+  await auditLog(admin.user.id, "team.member.remove", "TeamMember", member.id, { teamId, playerId });
+  revalidatePath("/admin/teams");
+}
+
+export async function createChallengeAction(formData: FormData) {
+  const admin = await adminOrThrow();
+  const eventId = str(formData, "eventId");
+  const title = str(formData, "title");
+  if (!eventId || !title) throw new Error("eventId and title required");
+  let testCases: Array<Record<string, unknown>> = [];
+  const raw = str(formData, "testCases");
+  if (raw) {
+    try {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) testCases = parsed;
+    } catch {
+      throw new Error("testCases must be JSON array");
+    }
+  }
+  const challenge = await prisma.challenge.create({
+    data: {
+      eventId,
+      type: str(formData, "type") || "code",
+      title,
+      description: str(formData, "description"),
+      difficulty: str(formData, "difficulty") || null,
+      points: Number(str(formData, "points")) || 100,
+      order: Number(str(formData, "order")) || 0,
+      content: {},
+      testCases: testCases.length
+        ? {
+            create: testCases.map((tc, index) => ({
+              kind: typeof tc.kind === "string" ? tc.kind : "public",
+              input: String(tc.input ?? ""),
+              expectedOutput: String(tc.expectedOutput ?? ""),
+              weight: Number(tc.weight) || 1,
+              order: Number(tc.order) || index,
+            })),
+          }
+        : undefined,
+    },
+  });
+  await auditLog(admin.user.id, "challenge.create", "Challenge", challenge.id, { eventId, title });
+  revalidatePath("/admin/challenges");
+}
+
+export async function deleteChallengeAction(formData: FormData) {
+  const admin = await adminOrThrow();
+  const id = str(formData, "id");
+  if (!id) throw new Error("id required");
+  const challenge = await prisma.challenge.findUnique({ where: { id } });
+  if (!challenge) throw new Error("Challenge not found");
+  await prisma.challenge.delete({ where: { id } });
+  await auditLog(admin.user.id, "challenge.delete", "Challenge", id, { title: challenge.title });
+  revalidatePath("/admin/challenges");
+}
+
+export async function createQuizQuestionAction(formData: FormData) {
+  const admin = await adminOrThrow();
+  const eventId = str(formData, "eventId");
+  const text = str(formData, "text");
+  if (!eventId || !text) throw new Error("eventId and text required");
+  const optionsRaw = str(formData, "options");
+  let options: unknown = [];
+  if (optionsRaw) {
+    try {
+      options = JSON.parse(optionsRaw);
+    } catch {
+      options = optionsRaw.split("\n").map((s) => s.trim()).filter(Boolean);
+    }
+  }
+  const question = await prisma.quizQuestion.create({
+    data: {
+      eventId,
+      text,
+      options: options as never,
+      correctOption: str(formData, "correctOption"),
+      points: Number(str(formData, "points")) || 1,
+      order: Number(str(formData, "order")) || 0,
+    },
+  });
+  await auditLog(admin.user.id, "quizQuestion.create", "QuizQuestion", question.id, { eventId });
+  revalidatePath("/admin/challenges");
+}
+
+export async function deleteQuizQuestionAction(formData: FormData) {
+  const admin = await adminOrThrow();
+  const id = str(formData, "id");
+  if (!id) throw new Error("id required");
+  await prisma.quizQuestion.delete({ where: { id } });
+  await auditLog(admin.user.id, "quizQuestion.delete", "QuizQuestion", id, {});
+  revalidatePath("/admin/challenges");
+}
+
+export async function createTypingPassageAction(formData: FormData) {
+  const admin = await adminOrThrow();
+  const eventId = str(formData, "eventId");
+  const text = str(formData, "text");
+  if (!eventId || !text) throw new Error("eventId and text required");
+  const passage = await prisma.typingPassage.create({
+    data: { eventId, text, order: Number(str(formData, "order")) || 0 },
+  });
+  await auditLog(admin.user.id, "typingPassage.create", "TypingPassage", passage.id, { eventId });
+  revalidatePath("/admin/challenges");
+}
+
+export async function deleteTypingPassageAction(formData: FormData) {
+  const admin = await adminOrThrow();
+  const id = str(formData, "id");
+  if (!id) throw new Error("id required");
+  await prisma.typingPassage.delete({ where: { id } });
+  await auditLog(admin.user.id, "typingPassage.delete", "TypingPassage", id, {});
+  revalidatePath("/admin/challenges");
+}
+
+export async function upsertScoringConfigAction(formData: FormData) {
+  const admin = await adminOrThrow();
+  const eventId = str(formData, "eventId");
+  if (!eventId) throw new Error("eventId required");
+  const data = {
+    partialCreditMode: str(formData, "partialCreditMode") || "ratio",
+    penaltyPerFailure: Number(str(formData, "penaltyPerFailure")) || 0,
+    quizNegativeMarking: Number(str(formData, "quizNegativeMarking")) || 0,
+    timeTieBreak: str(formData, "timeTieBreak") || "asc",
+    leaderboardVisible: formData.get("leaderboardVisible") === "on",
+  };
+  const config = await prisma.scoringConfig.upsert({
+    where: { eventId },
+    create: { eventId, ...data },
+    update: data,
+  });
+  await auditLog(admin.user.id, "scoringConfig.update", "ScoringConfig", config.id, data);
+  revalidatePath("/admin/challenges");
+}
+
+export async function createAnnouncementAction(formData: FormData) {
+  const admin = await adminOrThrow();
+  const title = str(formData, "title");
+  const body = str(formData, "body");
+  if (!title || !body) throw new Error("title and body required");
+  const scope = str(formData, "scope") || "global";
+  const eventId = str(formData, "eventId") || null;
+  const announcement = await prisma.announcement.create({
+    data: { scope, eventId, title, body, authorId: admin.user.id },
+  });
+  await auditLog(admin.user.id, "announcement.create", "Announcement", announcement.id, { scope, eventId });
+  revalidatePath("/admin/announcements");
+}
+
+export async function deleteAnnouncementAction(formData: FormData) {
+  const admin = await adminOrThrow();
+  const id = str(formData, "id");
+  if (!id) throw new Error("id required");
+  await prisma.announcement.delete({ where: { id } });
+  await auditLog(admin.user.id, "announcement.delete", "Announcement", id, {});
+  revalidatePath("/admin/announcements");
+}
