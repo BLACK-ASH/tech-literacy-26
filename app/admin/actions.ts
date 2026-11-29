@@ -6,6 +6,7 @@ import { requireAdmin, auditLog } from "@/lib/admin";
 import { createUniquePassCode } from "@/lib/sessions";
 import { finalizeQuizSession } from "@/lib/quiz";
 import { computeSessionResults } from "@/lib/results";
+import { lockTeamsForEvent } from "@/lib/teams";
 
 async function adminOrThrow() {
   const admin = await requireAdmin();
@@ -146,6 +147,7 @@ export async function updateEventAction(formData: FormData) {
   data.scheduleEnd = scheduleEnd ? new Date(scheduleEnd) : null;
 
   await prisma.event.update({ where: { id }, data });
+  if (data.registrationOpen === false) await lockTeamsForEvent(id);
   await auditLog(admin.user.id, "event.update", "Event", id, data);
   revalidatePath("/admin/events");
 }

@@ -51,9 +51,46 @@ export default async function EventDetailPage({
             Duration: {event.durationMinutes} minutes
           </p>
           <p className="mt-2 text-sm text-text-secondary">
-            Participation: {event.participationType}
+            Mode: {event.mode} · Participation: {event.participationType}
           </p>
+          {event.venue && <p className="mt-1 text-sm text-text-secondary">Venue: {event.venue}</p>}
+          {event.scheduleStart && (
+            <p className="mt-1 text-sm text-text-secondary">
+              Schedule: {new Date(event.scheduleStart).toLocaleString()} – {event.scheduleEnd ? new Date(event.scheduleEnd).toLocaleString() : "TBA"}
+            </p>
+          )}
+          {event.prepDescription && (
+            <div className="mt-4">
+              <h3 className="font-semibold">Preparation</h3>
+              <p className="mt-1 text-sm text-text-secondary">{event.prepDescription}</p>
+            </div>
+          )}
+          {event.rules && (
+            <div className="mt-4">
+              <h3 className="font-semibold">Rules</h3>
+              <p className="mt-1 whitespace-pre-wrap text-sm text-text-secondary">{event.rules}</p>
+            </div>
+          )}
+          {event.instructions && (
+            <div className="mt-4">
+              <h3 className="font-semibold">Instructions</h3>
+              <p className="mt-1 whitespace-pre-wrap text-sm text-text-secondary">{event.instructions}</p>
+            </div>
+          )}
         </Card>
+        {event.participationType.toLowerCase().includes("team") && (
+          <Card>
+            <h2 className="font-semibold">Teams</h2>
+            <p className="mt-2 text-sm text-text-secondary">
+              {event.mode.toLowerCase().includes("offline")
+                ? "Offline team event. Form or join a team of 2–4 members before registration closes."
+                : "Form or join a team of 2–4 members before registration closes."}
+            </p>
+            <div className="mt-4">
+              <Link href="/dashboard/teams"><Button>Manage team</Button></Link>
+            </div>
+          </Card>
+        )}
         <Card>
           <h2 className="font-semibold">Registration</h2>
           <p className="mt-2 text-sm text-text-secondary">

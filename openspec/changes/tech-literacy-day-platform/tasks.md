@@ -45,7 +45,7 @@
 - [x] 9.3 Implement voluntary EXIT flow; verify submission.
 
 ## 10. Offline events
-- [ ] 10.1 Ensure UI Battle/Lackathon info and registration; verify team flow.
+- [x] 10.1 Ensure UI Battle/Lackathon info and registration; verify team flow.
 
 ## 11. Security and deployment
 - [ ] 11.1 Implement rate limiting, validation, RBAC; verify authz tests.

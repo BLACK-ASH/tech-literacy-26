@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { requireAdmin, auditLog } from "@/lib/admin";
+import { lockTeamsForEvent } from "@/lib/teams";
 
 function slugify(value: string) {
   return value.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -32,6 +33,7 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
 
   try {
     const updated = await prisma.event.update({ where: { id }, data });
+    if (data.registrationOpen === false) await lockTeamsForEvent(id);
     await auditLog(admin.user.id, "event.update", "Event", id, data);
     return NextResponse.json({ event: updated });
   } catch (e: unknown) {
