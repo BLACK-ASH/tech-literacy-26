@@ -1,0 +1,90 @@
+import { prisma } from "@/lib/db";
+import { getSession } from "@/lib/session";
+import { getOrCreatePlayerProfile, type AuthUser } from "@/lib/player";
+
+export type EventDetailEvent = {
+  id: string;
+  slug: string;
+  name: string;
+  category: string;
+  mode: string;
+  participationType: string;
+  durationMinutes: number;
+  prepDescription: string | null;
+  description: string;
+  rules: string;
+  instructions: string;
+  registrationOpen: boolean;
+  scheduleStart: string | null;
+  scheduleEnd: string | null;
+  venue: string | null;
+};
+
+export type EventAnnouncement = {
+  id: string;
+  title: string;
+  body: string;
+  publishedAt: string;
+};
+
+export type EventDetailData = {
+  event: EventDetailEvent;
+  authenticated: boolean;
+  registered: boolean;
+  announcements: EventAnnouncement[];
+};
+
+export async function getEventDetailData(slug: string): Promise<EventDetailData | null> {
+  const event = await prisma.event.findUnique({ where: { slug } }).catch(() => null);
+  if (!event) return null;
+
+  const announcements = await prisma.announcement
+    .findMany({
+      where: { OR: [{ eventId: event.id }, { eventId: null }] },
+      orderBy: { publishedAt: "desc" },
+      take: 8,
+    })
+    .catch(() => []);
+
+  const session = await getSession().catch(() => null);
+  let registered = false;
+  if (session?.user) {
+    try {
+      const profile = await getOrCreatePlayerProfile(session.user as AuthUser);
+      const registration = await prisma.eventRegistration.findUnique({
+        where: { eventId_playerId: { eventId: event.id, playerId: profile.id } },
+      });
+      registered = registration?.status === "active";
+    } catch {
+      registered = false;
+    }
+  }
+
+  return {
+    event: {
+      id: event.id,
+      slug: event.slug,
+      name: event.name,
+      category: event.category,
+      mode: event.mode,
+      participationType: event.participationType,
+      durationMinutes: event.durationMinutes,
+      prepDescription: event.prepDescription,
+      description: event.description,
+      rules: event.rules,
+      instructions: event.instructions,
+      registrationOpen: event.registrationOpen,
+      scheduleStart: event.scheduleStart?.toISOString() ?? null,
+      scheduleEnd: event.scheduleEnd?.toISOString() ?? null,
+      venue: event.venue,
+    },
+    authenticated: Boolean(session?.user),
+    registered,
+    announcements: announcements.map((item) => ({
+      id: item.id,
+      title: item.title,
+      body: item.body,
+      publishedAt: item.publishedAt.toISOString(),
+    })),
+  };
+}

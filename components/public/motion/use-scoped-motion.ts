@@ -6,11 +6,14 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
-export type ScopedMotionSetup = (media: gsap.MatchMedia) => void;
+export type ScopedMotionSetup<T extends HTMLElement = HTMLElement> = (
+  media: gsap.MatchMedia,
+  element: T,
+) => void;
 
 export function useScopedMotion<T extends HTMLElement>(
   ref: RefObject<T | null>,
-  setup: ScopedMotionSetup,
+  setup: ScopedMotionSetup<T>,
 ) {
   const setupRef = useRef(setup);
 
@@ -24,7 +27,7 @@ export function useScopedMotion<T extends HTMLElement>(
 
     const context = gsap.context(() => {
       const media = gsap.matchMedia();
-      setupRef.current(media);
+      setupRef.current(media, element);
       return () => media.revert();
     }, element);
 

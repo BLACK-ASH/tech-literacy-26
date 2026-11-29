@@ -79,6 +79,28 @@ assert.deepEqual(
   [200, 200],
 );
 
+const detailSlugs = ["code-rush", "bug-hunt", "tech-quiz-arena", "keyboard-ninjas", "ui-battle", "lackathon"];
+const detailEvents = await p.event.findMany({ where: { slug: { in: detailSlugs } } });
+assert.equal(detailEvents.length, detailSlugs.length);
+function durationText(minutes) {
+  if (minutes < 60) return `${minutes} minutes`;
+  const days = Math.floor(minutes / 1440);
+  const rest = minutes % 1440;
+  return rest > 0 ? `${days} day + ${rest} minutes` : `${days} day`;
+}
+for (const detailEvent of detailEvents) {
+  const res = await fetch(`${base}/events/${detailEvent.slug}`);
+  assert.equal(res.status, 200, `detail page failed: ${detailEvent.slug}`);
+  const html = await res.text();
+  for (const copy of [
+    `data-detail="${detailEvent.slug}"`,
+    detailEvent.name,
+    detailEvent.description,
+    durationText(detailEvent.durationMinutes),
+    "Login to register",
+  ]) assert.ok(html.includes(copy), `detail page ${detailEvent.slug} is missing: ${copy}`);
+}
+
 await signup(adminEmail, { playerName: "M8Admin", fullName: "M8 Admin", year: "2026", rollNumber: `M8ADM${uniq}` });
 await signup(aEmail, { playerName: "Alpha", fullName: "Alpha Player", year: "2026", rollNumber: `M8A${uniq}` });
 await signup(bEmail, { playerName: "Beta", fullName: "Beta Player", year: "2026", rollNumber: `M8B${uniq}` });
