@@ -2,8 +2,8 @@
 
 ## 1. Project bootstrap
 - [x] 1.1 Initialize Next.js + TypeScript project with Tailwind and base config; verify `npm run build` passes.
-- [ ] 1.2 Add Prisma schema and initial migration for core models; verify migration runs.
-- [ ] 1.3 Configure Better Auth with email/password and custom fields; verify signup/login.
+- [x] 1.2 Add Prisma schema and initial migration for core models; verify migration runs.
+- [x] 1.3 Configure Better Auth with email/password and custom fields; verify signup/login.
 
 ## 2. Public website
 - [ ] 2.1 Implement homepage GSAP/CSS animated hero and sections; verify responsive render.
