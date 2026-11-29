@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/db";
 import { requireAdmin, auditLog } from "@/lib/admin";
+import { createUniquePassCode } from "@/lib/sessions";
 
 async function adminOrThrow() {
   const admin = await requireAdmin();
@@ -31,12 +32,15 @@ export async function createPlayerAction(formData: FormData) {
     return;
   }
 
-  const userEmail = email || `${rollNumber.replace(/\s+/g, "").toLowerCase()}@walkin.local`;
-  let user = await prisma.user.findUnique({ where: { email: userEmail } });
+  let user = await prisma.user.findUnique({ where: { rollNumber } });
   if (!user) {
-    user = await prisma.user.create({
-      data: { name: fullName, email: userEmail, fullName, playerName, year, rollNumber, role: "player", walkIn: true, emailVerified: true },
-    });
+    const userEmail = email || `${rollNumber.replace(/\s+/g, "").toLowerCase()}@walkin.local`;
+    user = await prisma.user.findUnique({ where: { email: userEmail } });
+    if (!user) {
+      user = await prisma.user.create({
+        data: { name: fullName, email: userEmail, fullName, playerName, year, rollNumber, role: "player", walkIn: true, emailVerified: true },
+      });
+    }
   }
   const profile = await prisma.playerProfile.create({
     data: { userId: user.id, fullName, playerName, year, rollNumber },
@@ -168,12 +172,15 @@ export async function addRegistrationAction(formData: FormData) {
   let profile = await prisma.playerProfile.findUnique({ where: { rollNumber } });
   if (!profile) {
     const name = fullName || rollNumber;
-    const email = `${rollNumber.replace(/\s+/g, "").toLowerCase()}@walkin.local`;
-    let user = await prisma.user.findUnique({ where: { email } });
+    let user = await prisma.user.findUnique({ where: { rollNumber } });
     if (!user) {
-      user = await prisma.user.create({
-        data: { name, email, fullName: name, playerName: name, year: "", rollNumber, role: "player", walkIn: true, emailVerified: true },
-      });
+      const email = `${rollNumber.replace(/\s+/g, "").toLowerCase()}@walkin.local`;
+      user = await prisma.user.findUnique({ where: { email } });
+      if (!user) {
+        user = await prisma.user.create({
+          data: { name, email, fullName: name, playerName: name, year: "", rollNumber, role: "player", walkIn: true, emailVerified: true },
+        });
+      }
     }
     profile = await prisma.playerProfile.create({
       data: { userId: user.id, fullName: name, playerName: name, year: "", rollNumber },
@@ -389,4 +396,120 @@ export async function deleteAnnouncementAction(formData: FormData) {
   await prisma.announcement.delete({ where: { id } });
   await auditLog(admin.user.id, "announcement.delete", "Announcement", id, {});
   revalidatePath("/admin/announcements");
+}
+
+export async function createSessionAction(formData: FormData) {
+  const admin = await adminOrThrow();
+  const eventId = str(formData, "eventId");
+  const durationMinutes = Number(str(formData, "durationMinutes")) || 60;
+  if (!eventId) throw new Error("eventId required");
+  const event = await prisma.event.findUnique({ where: { id: eventId } });
+  if (!event) throw new Error("Event not found");
+  const passCode = await createUniquePassCode();
+  const session = await prisma.session.create({
+    data: {
+      eventId,
+      passCode,
+      durationSeconds: durationMinutes * 60,
+      remainingSeconds: durationMinutes * 60,
+      status: "created",
+      createdBy: admin.user.id,
+    },
+  });
+  await auditLog(admin.user.id, "session.create", "Session", session.id, { eventId, passCode, durationMinutes });
+  revalidatePath("/admin/sessions");
+}
+
+export async function startSessionAction(formData: FormData) {
+  const admin = await adminOrThrow();
+  const id = str(formData, "id");
+  if (!id) throw new Error("id required");
+  await prisma.$transaction(async (tx) => {
+    const session = await tx.session.findUnique({ where: { id } });
+    if (!session) throw new Error("Session not found");
+    if (session.status !== "created" && session.status !== "waiting") throw new Error("Session cannot be started");
+    const live = await tx.session.findFirst({ where: { eventId: session.eventId, status: "live", NOT: { id } } });
+    if (live) throw new Error("Another session is already live for this event");
+    const remaining = session.remainingSeconds > 0 ? session.remainingSeconds : session.durationSeconds;
+    await tx.session.update({ where: { id }, data: { status: "live", startedAt: new Date(), pausedAt: null, remainingSeconds: remaining } });
+  });
+  await auditLog(admin.user.id, "session.start", "Session", id, {});
+  revalidatePath("/admin/sessions");
+}
+
+export async function pauseSessionAction(formData: FormData) {
+  const admin = await adminOrThrow();
+  const id = str(formData, "id");
+  if (!id) throw new Error("id required");
+  const session = await prisma.session.findUnique({ where: { id } });
+  if (!session) throw new Error("Session not found");
+  if (session.status !== "live") throw new Error("Session is not live");
+  const elapsed = session.startedAt ? Math.floor((Date.now() - new Date(session.startedAt).getTime()) / 1000) : 0;
+  const remaining = Math.max(0, session.remainingSeconds - elapsed);
+  await prisma.session.update({ where: { id }, data: { status: "paused", pausedAt: new Date(), startedAt: null, remainingSeconds: remaining } });
+  await auditLog(admin.user.id, "session.pause", "Session", id, { remaining });
+  revalidatePath("/admin/sessions");
+}
+
+export async function resumeSessionAction(formData: FormData) {
+  const admin = await adminOrThrow();
+  const id = str(formData, "id");
+  if (!id) throw new Error("id required");
+  await prisma.$transaction(async (tx) => {
+    const session = await tx.session.findUnique({ where: { id } });
+    if (!session) throw new Error("Session not found");
+    if (session.status !== "paused") throw new Error("Session is not paused");
+    const live = await tx.session.findFirst({ where: { eventId: session.eventId, status: "live", NOT: { id } } });
+    if (live) throw new Error("Another session is already live for this event");
+    await tx.session.update({ where: { id }, data: { status: "live", startedAt: new Date(), pausedAt: null } });
+  });
+  await auditLog(admin.user.id, "session.resume", "Session", id, {});
+  revalidatePath("/admin/sessions");
+}
+
+export async function stopSessionAction(formData: FormData) {
+  const admin = await adminOrThrow();
+  const id = str(formData, "id");
+  if (!id) throw new Error("id required");
+  const session = await prisma.session.findUnique({ where: { id } });
+  if (!session) throw new Error("Session not found");
+  if (session.status === "ended") throw new Error("Session already ended");
+  await prisma.session.update({ where: { id }, data: { status: "ended", endedAt: new Date(), startedAt: null, pausedAt: null } });
+  await auditLog(admin.user.id, "session.stop", "Session", id, {});
+  revalidatePath("/admin/sessions");
+}
+
+export async function extendSessionAction(formData: FormData) {
+  const admin = await adminOrThrow();
+  const id = str(formData, "id");
+  const seconds = Number(str(formData, "seconds")) || 0;
+  if (!id || seconds <= 0) throw new Error("id and positive seconds required");
+  const session = await prisma.session.findUnique({ where: { id } });
+  if (!session) throw new Error("Session not found");
+  if (session.status === "ended") throw new Error("Session ended");
+  await prisma.session.update({ where: { id }, data: { remainingSeconds: session.remainingSeconds + seconds } });
+  await auditLog(admin.user.id, "session.extend", "Session", id, { seconds });
+  revalidatePath("/admin/sessions");
+}
+
+export async function announceSessionAction(formData: FormData) {
+  const admin = await adminOrThrow();
+  const id = str(formData, "id");
+  const message = str(formData, "message");
+  if (!id || !message) throw new Error("id and message required");
+  await prisma.sessionAnnouncement.create({ data: { sessionId: id, message } });
+  await auditLog(admin.user.id, "session.announce", "Session", id, { message });
+  revalidatePath("/admin/sessions");
+}
+
+export async function deleteSessionAction(formData: FormData) {
+  const admin = await adminOrThrow();
+  const id = str(formData, "id");
+  if (!id) throw new Error("id required");
+  const session = await prisma.session.findUnique({ where: { id } });
+  if (!session) throw new Error("Session not found");
+  if (session.status === "live") throw new Error("Cannot delete live session");
+  await prisma.session.delete({ where: { id } });
+  await auditLog(admin.user.id, "session.delete", "Session", id, { passCode: session.passCode });
+  revalidatePath("/admin/sessions");
 }

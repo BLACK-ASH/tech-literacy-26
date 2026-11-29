@@ -21,9 +21,9 @@
 - [x] 4.3 Implement challenge and scoring config management; verify bulk import.
 
 ## 5. Digital sessions
-- [ ] 5.1 Implement session CRUD and pass generation; verify creation does not start.
-- [ ] 5.2 Implement waiting room and lifecycle controls; verify timer authority.
-- [ ] 5.3 Implement multi-session and one-live-per-event enforcement; verify rejection.
+- [x] 5.1 Implement session CRUD and pass generation; verify creation does not start.
+- [x] 5.2 Implement waiting room and lifecycle controls; verify timer authority.
+- [x] 5.3 Implement multi-session and one-live-per-event enforcement; verify rejection.
 
 ## 6. Code competitions
 - [ ] 6.1 Integrate Monaco editor and language selector; verify render.

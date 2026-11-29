@@ -1,0 +1,39 @@
+import { NextResponse } from "next/server";
+import { prisma } from "@/lib/db";
+import { requireAdmin, auditLog } from "@/lib/admin";
+
+export async function POST(_request: Request, { params }: { params: Promise<{ id: string }> }) {
+  const admin = await requireAdmin();
+  if (!admin) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  const { id } = await params;
+
+  try {
+    const result = await prisma.$transaction(async (tx) => {
+      const session = await tx.session.findUnique({ where: { id } });
+      if (!session) throw new Error("Session not found");
+      if (session.status !== "paused") throw new Error("Session is not paused");
+
+      const live = await tx.session.findFirst({
+        where: { eventId: session.eventId, status: "live", NOT: { id } },
+      });
+      if (live) throw new Error("Another session is already live for this event");
+
+      const updated = await tx.session.update({
+        where: { id },
+        data: {
+          status: "live",
+          startedAt: new Date(),
+          pausedAt: null,
+        },
+      });
+      return updated;
+    });
+
+    await auditLog(admin.user.id, "session.resume", "Session", id, {});
+    return NextResponse.json({ session: result });
+  } catch (e: unknown) {
+    const message = e instanceof Error ? e.message : "Resume failed";
+    const status = message === "Session not found" ? 404 : 409;
+    return NextResponse.json({ error: message }, { status });
+  }
+}

@@ -50,22 +50,25 @@ export async function POST(request: Request) {
   }
 
   // Find or create user by roll number/email.
-  const userEmail = email || `${rollNumber.replace(/\s+/g, "").toLowerCase()}@walkin.local`;
-  let user = await prisma.user.findUnique({ where: { email: userEmail } });
+  let user = await prisma.user.findUnique({ where: { rollNumber } });
   if (!user) {
-    user = await prisma.user.create({
-      data: {
-        name: fullName,
-        email: userEmail,
-        fullName,
-        playerName,
-        year,
-        rollNumber,
-        role: "player",
-        walkIn,
-        emailVerified: true,
-      },
-    });
+    const userEmail = email || `${rollNumber.replace(/\s+/g, "").toLowerCase()}@walkin.local`;
+    user = await prisma.user.findUnique({ where: { email: userEmail } });
+    if (!user) {
+      user = await prisma.user.create({
+        data: {
+          name: fullName,
+          email: userEmail,
+          fullName,
+          playerName,
+          year,
+          rollNumber,
+          role: "player",
+          walkIn,
+          emailVerified: true,
+        },
+      });
+    }
   }
 
   const profile = await prisma.playerProfile.create({

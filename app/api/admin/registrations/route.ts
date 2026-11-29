@@ -36,12 +36,15 @@ export async function POST(request: Request) {
       const fullName = typeof body.fullName === "string" && body.fullName.trim() ? body.fullName.trim() : rollNumber;
       const playerName = typeof body.playerName === "string" && body.playerName.trim() ? body.playerName.trim() : fullName;
       const year = typeof body.year === "string" ? body.year.trim() : "";
-      const email = `${rollNumber.replace(/\s+/g, "").toLowerCase()}@walkin.local`;
-      let user = await prisma.user.findUnique({ where: { email } });
+      let user = await prisma.user.findUnique({ where: { rollNumber } });
       if (!user) {
-        user = await prisma.user.create({
-          data: { name: fullName, email, fullName, playerName, year, rollNumber, role: "player", walkIn: true, emailVerified: true },
-        });
+        const email = `${rollNumber.replace(/\s+/g, "").toLowerCase()}@walkin.local`;
+        user = await prisma.user.findUnique({ where: { email } });
+        if (!user) {
+          user = await prisma.user.create({
+            data: { name: fullName, email, fullName, playerName, year, rollNumber, role: "player", walkIn: true, emailVerified: true },
+          });
+        }
       }
       profile = await prisma.playerProfile.create({
         data: { userId: user.id, fullName, playerName, year, rollNumber },
