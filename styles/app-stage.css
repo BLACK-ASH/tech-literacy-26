@@ -1,0 +1,215 @@
+/* Shared dark editorial shell for dashboard, admin, and arena screens. */
+.app-stage {
+  --stage-accent: var(--event-accent, var(--accent-highlight));
+  --stage-accent-soft: var(--event-accent-soft, rgb(167 139 250 / 14%));
+  position: relative;
+  min-height: 100svh;
+  overflow-x: clip;
+  padding: clamp(1.25rem, 4vw, 4rem);
+  background:
+    radial-gradient(circle at 82% 0%, var(--stage-accent-soft), transparent 32rem),
+    linear-gradient(155deg, #0d0b12, #17131f 72%, #0d0b12);
+  color: #fff;
+}
+
+.app-stage::before {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgb(255 255 255 / 3%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 3%) 1px, transparent 1px);
+  background-size: 72px 72px;
+  content: "";
+  mask-image: linear-gradient(to bottom, black, transparent 70%);
+  pointer-events: none;
+}
+
+.app-stage > * {
+  position: relative;
+  min-width: 0;
+}
+
+.app-stage--arena {
+  border-top: 1px solid var(--stage-accent);
+}
+
+.app-stage--dashboard {
+  background:
+    radial-gradient(circle at 70% 0%, rgb(115 87 255 / 16%), transparent 30rem),
+    var(--background);
+}
+
+.app-stage--admin {
+  padding-inline: clamp(1rem, 3vw, 2.5rem);
+}
+
+.app-stage__eyebrow {
+  color: var(--stage-accent);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.24em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.app-stage__title {
+  margin: 0.75rem 0 0;
+  font-size: clamp(3rem, 9vw, 7.5rem);
+  font-weight: 900;
+  letter-spacing: -0.075em;
+  line-height: 0.85;
+  text-transform: uppercase;
+}
+
+.app-stage__panel {
+  min-width: 0;
+  border: 1px solid rgb(255 255 255 / 12%);
+  background: linear-gradient(160deg, rgb(23 19 31 / 96%), rgb(13 11 18 / 96%));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 4%);
+  overflow-x: auto;
+  padding: clamp(1rem, 2.5vw, 1.75rem);
+}
+
+.app-stage__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid var(--stage-accent);
+  color: var(--stage-accent);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  padding: 0.35rem 0.65rem;
+  text-transform: uppercase;
+}
+
+.app-stage__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.app-stage__dialog {
+  width: min(100%, 32rem);
+  border: 1px solid var(--stage-accent);
+  background: #0d0b12;
+  padding: clamp(1.25rem, 4vw, 2rem);
+}
+
+.app-stage__art {
+  min-height: 8rem;
+  border: 1px solid rgb(255 255 255 / 10%);
+  background:
+    radial-gradient(circle at 30% 40%, var(--stage-accent-soft), transparent 45%),
+    repeating-linear-gradient(135deg, rgb(255 255 255 / 5%) 0 1px, transparent 1px 12px),
+    #17131f;
+}
+
+.app-stage .rounded-lg,
+.app-stage .rounded-md {
+  border: 1px solid rgb(255 255 255 / 12%);
+  border-radius: 0;
+  background: linear-gradient(160deg, rgb(23 19 31 / 96%), rgb(13 11 18 / 96%));
+}
+
+.app-stage h1 {
+  font-size: clamp(2.75rem, 8vw, 6rem);
+  font-weight: 900;
+  letter-spacing: -0.07em;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.app-stage h2 {
+  font-size: clamp(1.5rem, 3.5vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.app-stage h3 {
+  letter-spacing: -0.02em;
+}
+
+.app-stage button {
+  border: 1px solid var(--stage-accent);
+  border-radius: 0;
+  background: var(--stage-accent);
+  color: #0d0b12;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  padding: 0.75rem 1rem;
+  text-transform: uppercase;
+}
+
+.app-stage button:disabled {
+  opacity: 0.55;
+}
+
+.app-stage input,
+.app-stage textarea,
+.app-stage select {
+  border: 1px solid rgb(255 255 255 / 14%);
+  border-radius: 0;
+  background: #17131f;
+  color: #fff;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.85rem;
+  padding: 0.7rem 0.85rem;
+}
+
+.app-stage input:focus,
+.app-stage textarea:focus,
+.app-stage select:focus {
+  border-color: var(--stage-accent);
+  outline: 2px solid var(--stage-accent);
+  outline-offset: 1px;
+}
+
+.app-stage pre,
+.app-stage code {
+  overflow-x: auto;
+  white-space: pre-wrap;
+}
+
+.app-stage table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.app-stage th,
+.app-stage td {
+  border-bottom: 1px solid rgb(255 255 255 / 10%);
+  padding: 0.75rem 0.5rem;
+  text-align: left;
+}
+
+.app-stage th {
+  color: var(--stage-accent);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 640px) {
+  .app-stage {
+    padding: 1rem;
+  }
+
+  .app-stage__title {
+    font-size: clamp(2.5rem, 15vw, 4rem);
+  }
+
+  .app-stage__panel {
+    padding: 1rem;
+  }
+
+  .app-stage .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
