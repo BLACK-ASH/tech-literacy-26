@@ -1,40 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { useRef } from "react";
-import gsap from "gsap";
 import { LackathonArt } from "@/components/public/event-art/lackathon-art";
-import { useScopedMotion } from "@/components/public/motion/use-scoped-motion";
+import { usePinnedEventMotion } from "@/components/public/motion/pinned-event-motion";
 import { eventAccentStyle, getEventDesign } from "@/lib/event-design";
 import { formatDuration, type HomeEvent } from "@/lib/home-content";
 
 export function LackathonSection({ event }: { event: HomeEvent }) {
-  const rootRef = useRef<HTMLElement>(null);
   const design = getEventDesign("lackathon")!;
-
-  useScopedMotion(rootRef, (media) => {
-    media.add("(prefers-reduced-motion: no-preference)", () => {
-      gsap.from("[data-build-node]", {
-        opacity: 0,
-        y: 32,
-        duration: 0.8,
-        stagger: 0.12,
-        ease: "power2.out",
-        scrollTrigger: { trigger: rootRef.current, start: "top 70%" },
-      });
-      gsap.fromTo(
-        ".art-blueprint path",
-        { strokeDashoffset: 520 },
-        { strokeDashoffset: 0, duration: 1.8, ease: "none", scrollTrigger: { trigger: rootRef.current, start: "top 60%" } },
-      );
-      gsap.from(".art-build text", {
-        opacity: 0,
-        y: 12,
-        duration: 0.6,
-        stagger: 0.12,
-        scrollTrigger: { trigger: rootRef.current, start: "top 50%" },
-      });
-    });
+  const rootRef = usePinnedEventMotion<HTMLElement>((timeline, root) => {
+    timeline
+      .from(root.querySelectorAll("[data-build-node]"), { opacity: 0, y: 32, stagger: 0.08, duration: 0.35 }, 0)
+      .fromTo(root.querySelectorAll(".art-blueprint path"), { strokeDashoffset: 520 }, { strokeDashoffset: 0, duration: 0.8 }, 0.2)
+      .fromTo(root.querySelectorAll(".art-build text"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, stagger: 0.08, duration: 0.4 }, 0.3);
   });
 
   return (

@@ -1,41 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { useRef } from "react";
-import gsap from "gsap";
 import { KeyboardNinjasArt } from "@/components/public/event-art/keyboard-ninjas-art";
-import { useScopedMotion } from "@/components/public/motion/use-scoped-motion";
+import { usePinnedEventMotion } from "@/components/public/motion/pinned-event-motion";
 import { eventAccentStyle, getEventDesign } from "@/lib/event-design";
 import { formatDuration, type HomeEvent } from "@/lib/home-content";
 
 export function KeyboardNinjasSection({ event }: { event: HomeEvent }) {
-  const rootRef = useRef<HTMLElement>(null);
   const design = getEventDesign("keyboard-ninjas")!;
-
-  useScopedMotion(rootRef, (media) => {
-    media.add("(prefers-reduced-motion: no-preference)", () => {
-      gsap.from("[data-key-row]", {
-        opacity: 0,
-        y: 30,
-        duration: 0.7,
-        stagger: 0.12,
-        ease: "power3.out",
-        scrollTrigger: { trigger: rootRef.current, start: "top 70%" },
-      });
-      gsap.from(".art-key-trail text", {
-        opacity: 0,
-        y: 14,
-        duration: 0.5,
-        stagger: 0.15,
-        ease: "none",
-        scrollTrigger: { trigger: rootRef.current, start: "top 60%" },
-      });
-      gsap.fromTo(
-        ".art-key-streak",
-        { strokeDashoffset: 420 },
-        { strokeDashoffset: 0, duration: 1.4, ease: "power2.out", scrollTrigger: { trigger: rootRef.current, start: "top 55%" } },
-      );
-    });
+  const rootRef = usePinnedEventMotion<HTMLElement>((timeline, root) => {
+    timeline
+      .from(root.querySelectorAll("[data-key-row]"), { opacity: 0, y: 30, stagger: 0.08, duration: 0.35 }, 0)
+      .fromTo(root.querySelectorAll(".art-key-trail text"), { opacity: 0, y: 14 }, { opacity: 1, y: 0, stagger: 0.1, duration: 0.4 }, 0.2)
+      .fromTo(root.querySelector(".art-key-streak"), { strokeDashoffset: 420 }, { strokeDashoffset: 0, duration: 0.8 }, 0.2);
   });
 
   return (

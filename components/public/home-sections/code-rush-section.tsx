@@ -1,45 +1,24 @@
 "use client";
 
 import Link from "next/link";
-import { useRef } from "react";
-import gsap from "gsap";
 import { CodeRushArt } from "@/components/public/event-art/code-rush-art";
-import { useScopedMotion } from "@/components/public/motion/use-scoped-motion";
+import { usePinnedEventMotion } from "@/components/public/motion/pinned-event-motion";
 import { eventAccentStyle, getEventDesign } from "@/lib/event-design";
 import { formatDuration, type HomeEvent } from "@/lib/home-content";
 
 export function CodeRushSection({ event }: { event: HomeEvent }) {
-  const rootRef = useRef<HTMLElement>(null);
   const design = getEventDesign("code-rush")!;
-
-  useScopedMotion(rootRef, (media) => {
-    media.add("(prefers-reduced-motion: no-preference)", () => {
-      gsap.from("[data-code-line]", {
-        opacity: 0,
-        y: 24,
-        duration: 0.7,
-        stagger: 0.12,
-        ease: "power3.out",
-        scrollTrigger: { trigger: rootRef.current, start: "top 70%" },
-      });
-      gsap.to(".art-sweep", {
-        x: 180,
-        duration: 1.6,
-        repeat: -1,
-        yoyo: true,
-        ease: "power1.inOut",
-      });
-      gsap.fromTo(
-        ".art-code-fragments",
-        { opacity: 0.25, x: -24 },
-        {
-          opacity: 1,
-          x: 0,
-          ease: "none",
-          scrollTrigger: { trigger: rootRef.current, start: "top bottom", end: "bottom top", scrub: true },
-        },
+  const rootRef = usePinnedEventMotion<HTMLElement>((timeline, root) => {
+    timeline
+      .from(root.querySelectorAll("[data-code-line]"), { opacity: 0, y: 24, stagger: 0.08, duration: 0.3 }, 0)
+      .fromTo(root.querySelector(".art-sweep"), { x: -120 }, { x: 180, duration: 1 }, 0)
+      .fromTo(root.querySelector(".art-terminal"), { rotate: -2, transformOrigin: "center" }, { rotate: 0, duration: 1 }, 0)
+      .fromTo(
+        root.querySelectorAll(".art-code-fragments text"),
+        { opacity: 0.2, x: -18 },
+        { opacity: 1, x: 0, stagger: 0.1, duration: 0.5 },
+        0.3,
       );
-    });
   });
 
   return (

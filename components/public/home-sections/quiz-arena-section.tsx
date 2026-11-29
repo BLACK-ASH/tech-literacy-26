@@ -1,40 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { useRef } from "react";
-import gsap from "gsap";
 import { QuizArenaArt } from "@/components/public/event-art/quiz-arena-art";
-import { useScopedMotion } from "@/components/public/motion/use-scoped-motion";
+import { usePinnedEventMotion } from "@/components/public/motion/pinned-event-motion";
 import { eventAccentStyle, getEventDesign } from "@/lib/event-design";
 import { formatDuration, type HomeEvent } from "@/lib/home-content";
 
 export function QuizArenaSection({ event }: { event: HomeEvent }) {
-  const rootRef = useRef<HTMLElement>(null);
   const design = getEventDesign("tech-quiz-arena")!;
-
-  useScopedMotion(rootRef, (media) => {
-    media.add("(prefers-reduced-motion: no-preference)", () => {
-      gsap.from("[data-signal]", {
-        opacity: 0,
-        scale: 0.6,
-        duration: 0.6,
-        stagger: 0.05,
-        ease: "power2.out",
-        scrollTrigger: { trigger: rootRef.current, start: "top 70%" },
-      });
-      gsap.fromTo(
-        ".art-pulse",
-        { scale: 0.7, opacity: 0.9 },
-        { scale: 1.3, opacity: 0, duration: 2, repeat: -1, stagger: 0.9, ease: "power1.out" },
-      );
-      gsap.to(".art-clock", {
-        rotation: 360,
-        transformOrigin: "320px 240px",
-        duration: 18,
-        repeat: -1,
-        ease: "none",
-      });
-    });
+  const rootRef = usePinnedEventMotion<HTMLElement>((timeline, root) => {
+    timeline
+      .from(root.querySelectorAll("[data-signal]"), { opacity: 0, scale: 0.7, stagger: 0.05, duration: 0.35 }, 0)
+      .fromTo(root.querySelectorAll(".art-pulse"), { scale: 0.7, opacity: 0.9, transformOrigin: "center" }, { scale: 1.3, opacity: 0, stagger: 0.3, duration: 0.7 }, 0.1)
+      .fromTo(root.querySelector(".art-clock"), { rotation: 0, transformOrigin: "320px 240px" }, { rotation: 90, duration: 1 }, 0);
   });
 
   return (

@@ -1,47 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { useRef } from "react";
-import gsap from "gsap";
 import { BugHuntArt } from "@/components/public/event-art/bug-hunt-art";
-import { useScopedMotion } from "@/components/public/motion/use-scoped-motion";
+import { usePinnedEventMotion } from "@/components/public/motion/pinned-event-motion";
 import { eventAccentStyle, getEventDesign } from "@/lib/event-design";
 import { formatDuration, type HomeEvent } from "@/lib/home-content";
 
 export function BugHuntSection({ event }: { event: HomeEvent }) {
-  const rootRef = useRef<HTMLElement>(null);
   const design = getEventDesign("bug-hunt")!;
-
-  useScopedMotion(rootRef, (media) => {
-    media.add("(prefers-reduced-motion: no-preference)", () => {
-      gsap.from("[data-trace]", {
-        opacity: 0,
-        x: -28,
-        duration: 0.8,
-        stagger: 0.1,
-        ease: "power2.out",
-        scrollTrigger: { trigger: rootRef.current, start: "top 72%" },
-      });
-      gsap.fromTo(
-        ".art-scanner",
-        { scale: 0.85, rotate: -20 },
-        {
-          scale: 1,
-          rotate: 0,
-          duration: 1.2,
-          ease: "power3.out",
-          scrollTrigger: { trigger: rootRef.current, start: "top 65%" },
-        },
-      );
-      gsap.to(".art-target", {
-        scale: 1.15,
-        transformOrigin: "center",
-        duration: 0.9,
-        repeat: -1,
-        yoyo: true,
-        ease: "sine.inOut",
-      });
-    });
+  const rootRef = usePinnedEventMotion<HTMLElement>((timeline, root) => {
+    timeline
+      .from(root.querySelectorAll("[data-trace]"), { opacity: 0, x: -28, stagger: 0.08, duration: 0.35 }, 0)
+      .fromTo(root.querySelector(".art-scanner"), { scale: 0.8, rotate: -25, transformOrigin: "center" }, { scale: 1, rotate: 0, duration: 1 }, 0)
+      .fromTo(root.querySelector(".art-target"), { scale: 0.8, transformOrigin: "center" }, { scale: 1.15, duration: 0.8 }, 0.2);
   });
 
   return (

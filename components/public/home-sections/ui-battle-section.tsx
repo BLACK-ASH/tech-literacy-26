@@ -1,40 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { useRef } from "react";
-import gsap from "gsap";
 import { UiBattleArt } from "@/components/public/event-art/ui-battle-art";
-import { useScopedMotion } from "@/components/public/motion/use-scoped-motion";
+import { usePinnedEventMotion } from "@/components/public/motion/pinned-event-motion";
 import { eventAccentStyle, getEventDesign } from "@/lib/event-design";
 import { formatDuration, type HomeEvent } from "@/lib/home-content";
 
 export function UiBattleSection({ event }: { event: HomeEvent }) {
-  const rootRef = useRef<HTMLElement>(null);
   const design = getEventDesign("ui-battle")!;
-
-  useScopedMotion(rootRef, (media) => {
-    media.add("(prefers-reduced-motion: no-preference)", () => {
-      gsap.from("[data-ui-layer]", {
-        opacity: 0,
-        y: 24,
-        duration: 0.8,
-        stagger: 0.1,
-        ease: "power2.out",
-        scrollTrigger: { trigger: rootRef.current, start: "top 70%" },
-      });
-      gsap.from(".art-canvas", {
-        rotate: -4,
-        scale: 0.92,
-        duration: 1.1,
-        ease: "power3.out",
-        scrollTrigger: { trigger: rootRef.current, start: "top 62%" },
-      });
-      gsap.fromTo(
-        ".art-align",
-        { scaleX: 0, transformOrigin: "left center" },
-        { scaleX: 1, duration: 1, ease: "power2.inOut", scrollTrigger: { trigger: rootRef.current, start: "top 55%" } },
-      );
-    });
+  const rootRef = usePinnedEventMotion<HTMLElement>((timeline, root) => {
+    timeline
+      .from(root.querySelectorAll("[data-ui-layer]"), { opacity: 0, y: 24, stagger: 0.08, duration: 0.35 }, 0)
+      .fromTo(root.querySelector(".art-canvas"), { rotate: -4, scale: 0.92, transformOrigin: "center" }, { rotate: 0, scale: 1, duration: 1 }, 0)
+      .fromTo(root.querySelector(".art-align"), { scaleX: 0, transformOrigin: "left center" }, { scaleX: 1, duration: 0.7 }, 0.3);
   });
 
   return (
