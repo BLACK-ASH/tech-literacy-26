@@ -16,11 +16,11 @@ Unverified accounts can register but cannot sign in because Better Auth is confi
 
 ### New Capabilities
 
-None.
+- `authentication-accounts`: Login access and verification behavior for registered accounts.
 
 ### Modified Capabilities
 
-- `authentication-accounts`: Email verification no longer gates normal login or session entry; valid credentials create a secure session.
+None. The existing `tech-literacy-day-platform` change spec is historical; no main capability spec exists yet.
 
 ## Impact
 

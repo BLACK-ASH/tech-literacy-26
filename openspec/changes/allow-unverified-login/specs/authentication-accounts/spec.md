@@ -1,8 +1,8 @@
 # authentication-accounts
 
-## MODIFIED Requirements
+## ADDED Requirements
 
-### Requirement: Email verification
+### Requirement: Login access without email verification
 The system SHALL retain email verification status on accounts but SHALL NOT require a verified email for login or normal session participation. Valid credentials SHALL create a secure session for verified and unverified registered accounts alike.
 
 #### Scenario: Unverified account signs in
