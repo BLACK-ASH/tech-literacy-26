@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -23,7 +24,31 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+      <header className="border-b border-white/10">
+        <nav className="mx-auto flex max-w-6xl items-center gap-4 px-6 py-4 text-sm">
+          <Link href="/" className="font-semibold text-text-primary">
+            TECH LITERACY DAY
+          </Link>
+          <Link href="/events" className="text-text-secondary hover:text-text-primary">
+            Events
+          </Link>
+          <Link href="/schedule" className="text-text-secondary hover:text-text-primary">
+            Schedule
+          </Link>
+          <Link href="/results" className="text-text-secondary hover:text-text-primary">
+            Results
+          </Link>
+          <Link href="/about" className="text-text-secondary hover:text-text-primary">
+            About
+          </Link>
+          <Link href="/contact" className="text-text-secondary hover:text-text-primary">
+            Contact
+          </Link>
+        </nav>
+      </header>
+      {children}
+    </body>
     </html>
   );
 }
