@@ -1,6 +1,9 @@
 import { prisma } from "@/lib/db";
 import { Card, Button } from "@/components/ui";
 import Link from "next/link";
+import { getSession } from "@/lib/session";
+import { getOrCreatePlayerProfile, type AuthUser } from "@/lib/player";
+import { EventRegistration as EventRegistrationButton } from "@/components/event-registration";
 
 export const dynamic = "force-dynamic";
 
@@ -11,6 +14,20 @@ export default async function EventDetailPage({
 }) {
   const { slug } = await params;
   const event = await prisma.event.findUnique({ where: { slug } }).catch(() => null);
+
+  const session = await getSession().catch(() => null);
+  let registered = false;
+  if (session?.user && event) {
+    try {
+      const profile = await getOrCreatePlayerProfile(session.user as AuthUser);
+      const reg = await prisma.eventRegistration.findUnique({
+        where: { eventId_playerId: { eventId: event.id, playerId: profile.id } },
+      });
+      registered = reg?.status === "active";
+    } catch {
+      registered = false;
+    }
+  }
 
   if (!event) {
     return (
@@ -43,9 +60,13 @@ export default async function EventDetailPage({
             {event.registrationOpen ? "Registration is open." : "Registration Closed"}
           </p>
           <div className="mt-4">
-            <Link href="/register">
-              <Button disabled={!event.registrationOpen}>Register</Button>
-            </Link>
+            {session?.user ? (
+              <EventRegistrationButton eventId={event.id} registered={registered} />
+            ) : (
+              <Link href="/login">
+                <Button>Login to register</Button>
+              </Link>
+            )}
           </div>
         </Card>
       </div>
