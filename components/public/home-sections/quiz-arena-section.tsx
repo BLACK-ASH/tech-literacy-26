@@ -8,12 +8,7 @@ import { formatDuration, type HomeEvent } from "@/lib/home-content";
 
 export function QuizArenaSection({ event }: { event: HomeEvent }) {
   const design = getEventDesign("tech-quiz-arena")!;
-  const rootRef = usePinnedEventMotion<HTMLElement>((timeline, root) => {
-    timeline
-      .from(root.querySelectorAll("[data-signal]"), { opacity: 0, scale: 0.7, stagger: 0.05, duration: 0.35 }, 0)
-      .fromTo(root.querySelectorAll(".art-pulse"), { scale: 0.7, opacity: 0.9, transformOrigin: "center" }, { scale: 1.3, opacity: 0, stagger: 0.3, duration: 0.7 }, 0.1)
-      .fromTo(root.querySelector(".art-clock"), { rotation: 0, transformOrigin: "320px 240px" }, { rotation: 90, duration: 1 }, 0);
-  });
+  const rootRef = usePinnedEventMotion<HTMLElement>();
 
   return (
     <section

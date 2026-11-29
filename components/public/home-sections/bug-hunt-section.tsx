@@ -8,12 +8,7 @@ import { formatDuration, type HomeEvent } from "@/lib/home-content";
 
 export function BugHuntSection({ event }: { event: HomeEvent }) {
   const design = getEventDesign("bug-hunt")!;
-  const rootRef = usePinnedEventMotion<HTMLElement>((timeline, root) => {
-    timeline
-      .from(root.querySelectorAll("[data-trace]"), { opacity: 0, x: -28, stagger: 0.08, duration: 0.35 }, 0)
-      .fromTo(root.querySelector(".art-scanner"), { scale: 0.8, rotate: -25, transformOrigin: "center" }, { scale: 1, rotate: 0, duration: 1 }, 0)
-      .fromTo(root.querySelector(".art-target"), { scale: 0.8, transformOrigin: "center" }, { scale: 1.15, duration: 0.8 }, 0.2);
-  });
+  const rootRef = usePinnedEventMotion<HTMLElement>();
 
   return (
     <section

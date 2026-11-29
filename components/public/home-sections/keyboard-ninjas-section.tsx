@@ -8,12 +8,7 @@ import { formatDuration, type HomeEvent } from "@/lib/home-content";
 
 export function KeyboardNinjasSection({ event }: { event: HomeEvent }) {
   const design = getEventDesign("keyboard-ninjas")!;
-  const rootRef = usePinnedEventMotion<HTMLElement>((timeline, root) => {
-    timeline
-      .from(root.querySelectorAll("[data-key-row]"), { opacity: 0, y: 30, stagger: 0.08, duration: 0.35 }, 0)
-      .fromTo(root.querySelectorAll(".art-key-trail text"), { opacity: 0, y: 14 }, { opacity: 1, y: 0, stagger: 0.1, duration: 0.4 }, 0.2)
-      .fromTo(root.querySelector(".art-key-streak"), { strokeDashoffset: 420 }, { strokeDashoffset: 0, duration: 0.8 }, 0.2);
-  });
+  const rootRef = usePinnedEventMotion<HTMLElement>();
 
   return (
     <section

@@ -8,12 +8,7 @@ import { formatDuration, type HomeEvent } from "@/lib/home-content";
 
 export function UiBattleSection({ event }: { event: HomeEvent }) {
   const design = getEventDesign("ui-battle")!;
-  const rootRef = usePinnedEventMotion<HTMLElement>((timeline, root) => {
-    timeline
-      .from(root.querySelectorAll("[data-ui-layer]"), { opacity: 0, y: 24, stagger: 0.08, duration: 0.35 }, 0)
-      .fromTo(root.querySelector(".art-canvas"), { rotate: -4, scale: 0.92, transformOrigin: "center" }, { rotate: 0, scale: 1, duration: 1 }, 0)
-      .fromTo(root.querySelector(".art-align"), { scaleX: 0, transformOrigin: "left center" }, { scaleX: 1, duration: 0.7 }, 0.3);
-  });
+  const rootRef = usePinnedEventMotion<HTMLElement>();
 
   return (
     <section

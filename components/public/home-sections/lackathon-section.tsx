@@ -8,12 +8,7 @@ import { formatDuration, type HomeEvent } from "@/lib/home-content";
 
 export function LackathonSection({ event }: { event: HomeEvent }) {
   const design = getEventDesign("lackathon")!;
-  const rootRef = usePinnedEventMotion<HTMLElement>((timeline, root) => {
-    timeline
-      .from(root.querySelectorAll("[data-build-node]"), { opacity: 0, y: 32, stagger: 0.08, duration: 0.35 }, 0)
-      .fromTo(root.querySelectorAll(".art-blueprint path"), { strokeDashoffset: 520 }, { strokeDashoffset: 0, duration: 0.8 }, 0.2)
-      .fromTo(root.querySelectorAll(".art-build text"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, stagger: 0.08, duration: 0.4 }, 0.3);
-  });
+  const rootRef = usePinnedEventMotion<HTMLElement>();
 
   return (
     <section
