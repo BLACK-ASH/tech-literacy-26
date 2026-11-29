@@ -26,9 +26,9 @@
 - [x] 5.3 Implement multi-session and one-live-per-event enforcement; verify rejection.
 
 ## 6. Code competitions
-- [ ] 6.1 Integrate Monaco editor and language selector; verify render.
-- [ ] 6.2 Implement Run/Submit with Judge0; verify hidden tests not exposed.
-- [ ] 6.3 Implement Code Rush and Bug Hunt scoring; verify penalties.
+- [x] 6.1 Integrate Monaco editor and language selector; verify render.
+- [x] 6.2 Implement Run/Submit with Judge0; verify hidden tests not exposed.
+- [x] 6.3 Implement Code Rush and Bug Hunt scoring; verify penalties.
 
 ## 7. Quiz and typing
 - [ ] 7.1 Implement Tech Quiz arena with autosave and final submit; verify auto-finalize.
