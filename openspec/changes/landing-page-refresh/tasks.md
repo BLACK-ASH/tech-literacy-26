@@ -2,30 +2,37 @@
 
 ## 1. Event publishing data foundation
 
-- [x] 1.1 Owner `opencode/big-pickle`; depends on none; affected files `prisma/schema.prisma`, `prisma/migrations/*_add_event_published/migration.sql`, `lib/event-seed-data.ts`, `prisma/seed.ts`, `package.json`, `tests/event-seed.test.ts`; add `Event.published Boolean @default(true)`, migrate, and seed the six confirmed events by slug with `published: true` using only `EVENTS_DETAILS.md` facts; verify `npx prisma migrate deploy`, `npx prisma generate`, `npm run db:seed`, and `npm test` show the migration applied, six slugs, and no invented fields.
-- [x] 1.2 Owner `opencode/big-pickle`; depends on 1.1; affected files `app/page.tsx`; query only `published: true` events for the homepage; verify a unit/E2E check shows unpublished events are excluded and published events are present.
+- [x] 1.1 Owner `opencode/big-pickle`; depends on none; affected files `prisma/schema.prisma`, `prisma/migrations/*_add_event_published/migration.sql`, `lib/event-seed-data.ts`, `prisma/seed.ts`, `package.json`, `tests/event-seed.test.ts`; add `Event.published Boolean @default(true)`, migrate, and seed the six confirmed events by slug with `published: true` using only `EVENTS_DETAILS.md` facts; verify migration, seed, and tests.
+- [x] 1.2 Owner `opencode/big-pickle`; depends on 1.1; affected files `app/page.tsx`; query only `published: true` events for the homepage; verify unpublished events are excluded.
 
-## 2. Motion dependency and visual system
+## 2. Motion dependency and base visual system
 
-- [x] 2.1 Owner `opencode/big-pickle`; depends on none; affected files `package.json`, `package-lock.json`; add `gsap` and verify `npm install` and `npm run build` succeed.
-- [x] 2.2 Owner `opencode/big-pickle`; depends on 2.1; affected files `app/globals.css`; add scoped landing-page, hero-object, section, event-grid, timeline, overlay, footer, responsive, and reduced-motion styles; verify rendered HTML references only defined classes and `npm run build` passes.
+- [x] 2.1 Owner `opencode/big-pickle`; depends on none; affected files `package.json`, `package-lock.json`; add `gsap`; verify install and build.
+- [x] 2.2 Owner `opencode/big-pickle`; depends on 2.1; affected files `app/globals.css`; define tokens, base public styles, responsive rules, and reduced-motion overrides; verify lint/build.
 
-## 3. Reusable navigation and motion components
+## 3. Shared navigation and content helpers
 
-- [x] 3.1 Owner `opencode/big-pickle`; depends on 2.1; affected files `lib/home-content.ts`, `tests/home-content.test.ts`; define approved copy, date, navigation links, featured slugs, and pure helpers for featured events and schedule rows; verify unit tests assert `2 December 2026`, approved headlines, six event slugs, all navigation links, and truthful derived schedule text.
-- [x] 3.2 Owner `opencode/big-pickle`; depends on 3.1, 2.2; affected files `components/public/home-reveal.tsx`; create a GSAP ScrollTrigger entrance wrapper with reduced-motion fallback and context cleanup; verify lint/build pass and a browser check on `/` shows content visible with reduced motion.
-- [x] 3.3 Owner `opencode/big-pickle`; depends on 3.1, 2.2; affected files `components/public/nav-overlay.tsx`, `app/layout.tsx`; replace the static nav with a minimal navbar plus animated full-screen overlay using working Home, Events, Schedule, About, Results, Contact, and Login/Dashboard links; verify routes are clickable, Escape closes the overlay, and reduced motion does not block navigation.
+- [x] 3.1 Owner `opencode/big-pickle`; depends on 2.1; affected files `lib/home-content.ts`, `tests/home-content.test.ts`; define approved copy, navigation links, and schedule helpers; verify tests.
+- [x] 3.2 Owner `opencode/big-pickle`; depends on 3.1, 2.2; affected files `components/public/nav-overlay.tsx`, `app/layout.tsx`; provide animated full-screen navigation; verify links and reduced motion.
 
-## 4. Homepage sections and composition
+## 4. Homepage visual redesign
 
-- [x] 4.1 Owner `opencode/big-pickle`; depends on 3.1, 3.2, 2.2; affected files `components/public/home-hero.tsx`, `components/public/home-intro.tsx`; build fullscreen hero with date and Register Now/Explore Events CTAs, GSAP reveal, animated CSS visual object, and approved introduction headline; verify `/` HTML contains the date, both CTAs, and the exact intro headline.
-- [x] 4.2 Owner `opencode/big-pickle`; depends on 4.1, 3.1; affected files `components/public/home-featured.tsx`, `components/public/home-event-grid.tsx`; build pinned desktop featured storytelling for the four digital events and an all-six published-events grid linking to detail pages; verify `/` contains all six confirmed names and each detail link resolves.
-- [x] 4.3 Owner `opencode/big-pickle`; depends on 4.1; affected files `components/public/home-schedule.tsx`, `components/public/home-final-cta.tsx`, `components/public/home-footer.tsx`, `app/page.tsx`; build vertical timeline from available event data, final CTA with approved headline, footer, and compose all sections in order; verify `/` contains all seven sections in order and no invented schedule facts.
+- [ ] 4.1 Owner `opencode/big-pickle`; depends on 3.2; affected files `lib/event-design.ts`, `tests/event-design.test.ts`; define visual metadata for six events with accents, numbers, approved taglines, art kinds, and detail arrangements; verify tests assert six distinct designs and no operational facts duplicated from the database.
+- [ ] 4.2 Owner `opencode/big-pickle`; depends on 4.1; affected files `components/public/motion/use-scoped-motion.ts`, `components/public/event-art/*`, `styles/event-sections.css`, `app/layout.tsx`; build the shared motion hook and six custom CSS/SVG art components with scoped styles; verify lint/build and a browser check shows artwork visible on all six sections.
+- [ ] 4.3 Owner `opencode/big-pickle`; depends on 4.2; affected files `components/public/home-sections/*`, `components/public/home-hero.tsx`, `components/public/home-intro.tsx`, `components/public/home-schedule.tsx`, `components/public/home-final-cta.tsx`, `components/public/home-footer.tsx`, `app/page.tsx`; replace featured/grid with six authored full-screen event sections and polish hero/intro/schedule/CTA/footer; verify `/` renders the new section order, six CTA links, and no featured/grid components remain.
+- [ ] 4.4 Owner `opencode/big-pickle`; depends on 4.3; affected files `tests/home-sections.test.ts`, `tests/e2e.mjs`; update section-order and homepage assertions; verify tests and E2E pass after restart.
 
-## 5. Verification and documentation
+## 5. Event detail visual redesign
 
-- [x] 5.1 Owner `opencode/big-pickle`; depends on 4.3; affected files `tests/e2e.mjs`, `docs/runbook.md`; add homepage E2E assertions for date, six events, CTAs, overlay links, About/Contact continuity, and document the seed command; verify `npm run test:e2e` passes after a fresh dev-server restart.
-- [x] 5.2 Owner `opencode/big-pickle`; depends on 5.1; affected files none; run `npm test`, `npm run lint`, `npm run build`, `openspec validate landing-page-refresh`, and browser checks at desktop/mobile sizes; verify all commands pass, animations are visible/cleaned up, reduced motion disables non-essential motion, and no horizontal overflow is observed.
+- [ ] 5.1 Owner `opencode/big-pickle`; depends on 4.1; affected files `lib/event-page-data.ts`, `components/event-details/*`, `styles/event-details.css`, `app/layout.tsx`; build the shared server loader and six authored detail components with distinct hero, arrangement, artwork, typography, registration, rules, instructions, and announcements; verify each route renders database facts and registration state.
+- [ ] 5.2 Owner `opencode/big-pickle`; depends on 5.1; affected files `app/events/[slug]/page.tsx`; dispatch confirmed slugs to their authored detail component with a minimal fallback; verify all six URLs return 200 and unknown slugs remain handled.
+- [ ] 5.3 Owner `opencode/big-pickle`; depends on 5.2; affected files `tests/event-details.test.tsx`, `tests/e2e.mjs`; add assertions for distinct detail designs, database facts, registration entry points, and About/Contact continuity; verify tests and E2E pass.
+
+## 6. Visual verification and documentation
+
+- [ ] 6.1 Owner `opencode/big-pickle`; depends on 5.3; affected files `docs/runbook.md`, `docs/superpowers/specs/2026-11-29-public-visual-redesign-design.md`; document the visual system and seed requirements; update OpenSpec artifacts; verify `openspec validate landing-page-refresh`.
+- [ ] 6.2 Owner `opencode/big-pickle`; depends on 6.1; affected files none; capture and visually inspect full-page and section screenshots at 1440px and 390px for `/` and all six detail pages; fix obvious visual problems; verify no overflow, reduced-motion visibility, animation activity, and cleanup.
+- [ ] 6.3 Owner `opencode/big-pickle`; depends on 6.2; affected files none; run `npm test`, `npm run lint`, `npm run build`, `npm run test:e2e`, and `openspec validate landing-page-refresh`; verify all pass with no console errors and report evidence.
 
 ## Workflow follow-up
 
