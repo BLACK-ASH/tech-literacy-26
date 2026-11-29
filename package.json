@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "test": "tsx --test tests/*.test.ts",
-    "test:e2e": "node tests/e2e.mjs"
+    "test:e2e": "node tests/e2e.mjs",
+    "db:seed": "tsx prisma/seed.ts"
   },
   "dependencies": {
     "@monaco-editor/react": "^4.7.0",

@@ -1,7 +1,11 @@
 import Link from "next/link";
 import { Button, Card } from "@/components/ui";
+import { prisma } from "@/lib/db";
 
-export default function HomePage() {
+export default async function HomePage() {
+  const events = await prisma.event
+    .findMany({ where: { published: true }, orderBy: { createdAt: "asc" } })
+    .catch(() => []);
   return (
     <main className="mx-auto max-w-6xl px-6 py-16">
       <section className="hero mb-16">
@@ -9,8 +13,8 @@ export default function HomePage() {
           TECH LITERACY DAY
         </h1>
         <p className="mt-4 max-w-2xl text-lg text-text-secondary">
-          A day of technology, creativity and competition. Explore events, register
-          and compete in the Digital Arena.
+          Explore {events.length} confirmed events, register and compete in the
+          Digital Arena.
         </p>
         <div className="mt-8 flex gap-3">
           <Link href="/events">

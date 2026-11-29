@@ -94,6 +94,7 @@ model Event {
   rules            String
   instructions     String
   registrationOpen Boolean  @default(true)
+  published        Boolean  @default(true)
   scheduleStart    DateTime?
   scheduleEnd      DateTime?
   venue            String?
