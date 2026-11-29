@@ -55,35 +55,41 @@ export function QuizClient({ sessionId }: { sessionId: string }) {
   }
 
   return (
-    <main className="mx-auto max-w-4xl px-6 py-8 space-y-6">
-      <h1 className="text-2xl font-bold">Tech Quiz Arena</h1>
-      {questions.map((q) => {
-        const options = Array.isArray(q.options) ? q.options : [];
-        return (
-          <Card key={q.id}>
-            <p className="font-semibold">{q.text}</p>
-            <div className="mt-2 space-y-1">
-              {options.map((opt, idx) => (
-                <label key={idx} className="flex items-center gap-2 text-sm">
-                  <input
-                    type="radio"
-                    name={q.id}
-                    checked={answers[q.id] === String(opt)}
-                    onChange={() => select(q.id, String(opt))}
-                    disabled={finalized}
-                  />
-                  {String(opt)}
-                </label>
-              ))}
-            </div>
-          </Card>
-        );
-      })}
-      {!finalized && (
-        <Button onClick={submit}>Final Submit</Button>
-      )}
-      {score !== null && <p className="font-medium">Score: {score}</p>}
-      {status && <p className="text-sm text-text-secondary">{status}</p>}
-    </main>
+    <div className="max-w-4xl">
+      <p className="app-stage__eyebrow">DIGITAL ARENA / QUIZ</p>
+      <h1 className="app-stage__title">Tech Quiz Arena</h1>
+      <div className="mt-8 space-y-4">
+        {questions.map((q, index) => {
+          const options = Array.isArray(q.options) ? q.options : [];
+          return (
+            <Card key={q.id} className="app-stage__panel">
+              <p className="app-stage__eyebrow">Question {index + 1} · {q.points} pts</p>
+              <p className="mt-2 font-semibold">{q.text}</p>
+              <div className="mt-3 space-y-2">
+                {options.map((opt, idx) => (
+                  <label key={idx} className="flex items-center gap-2 text-sm">
+                    <input
+                      type="radio"
+                      name={q.id}
+                      checked={answers[q.id] === String(opt)}
+                      onChange={() => select(q.id, String(opt))}
+                      disabled={finalized}
+                    />
+                    {String(opt)}
+                  </label>
+                ))}
+              </div>
+            </Card>
+          );
+        })}
+      </div>
+      <div className="app-stage__actions mt-6">
+        {!finalized && (
+          <Button onClick={submit}>Final Submit</Button>
+        )}
+        {score !== null && <span className="app-stage__chip">Score: {score}</span>}
+      </div>
+      {status && <p className="mt-3 text-sm text-text-secondary">{status}</p>}
+    </div>
   );
 }

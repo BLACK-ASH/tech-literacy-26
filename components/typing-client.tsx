@@ -100,24 +100,27 @@ export function TypingClient({ sessionId }: { sessionId: string }) {
     }
   }
 
-  if (!passage) return <main className="mx-auto max-w-4xl px-6 py-8">Loading passages...</main>;
+  if (!passage) return <div className="app-stage__panel">Loading passages...</div>;
 
   return (
-    <main className="mx-auto max-w-4xl px-6 py-8 space-y-6">
-      <h1 className="text-2xl font-bold">Keyboard Ninjas</h1>
-      <Card>
-        <p className="text-sm text-text-secondary">Passage {index + 1} of {passages.length}</p>
-        <p className="mt-2 font-mono text-sm">{passage.text}</p>
+    <div className="max-w-4xl">
+      <p className="app-stage__eyebrow">DIGITAL ARENA / TYPING</p>
+      <h1 className="app-stage__title">Keyboard Ninjas</h1>
+      <Card className="app-stage__panel mt-8">
+        <p className="app-stage__eyebrow">Passage {index + 1} of {passages.length}</p>
+        <p className="mt-3 font-mono text-sm">{passage.text}</p>
       </Card>
       <textarea
         ref={inputRef}
         value={typed}
         onChange={(e) => handleChange(e.target.value)}
-        className="h-40 w-full rounded-md border border-white/10 bg-background-secondary px-3 py-2 text-sm text-text-primary"
+        className="h-40 w-full"
         placeholder="Start typing..."
       />
-      <Button onClick={submit}>Submit Passage</Button>
-      {result && <p className="text-sm text-text-secondary">{result}</p>}
-    </main>
+      <div className="app-stage__actions mt-4">
+        <Button onClick={submit}>Submit Passage</Button>
+        {result && <span className="app-stage__chip">{result}</span>}
+      </div>
+    </div>
   );
 }

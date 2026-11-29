@@ -6,6 +6,7 @@ import { canParticipantAct } from "@/lib/participants";
 import { ArenaClient } from "@/components/arena-client";
 import { SessionGuard } from "@/components/session-guard";
 import { Card, Button } from "@/components/ui";
+import { getEventDesign, eventAccentStyle } from "@/lib/event-design";
 import Link from "next/link";
 
 export const dynamic = "force-dynamic";
@@ -17,50 +18,57 @@ export default async function ArenaPage({ params }: { params: Promise<{ sessionI
 
   const session = await prisma.session.findUnique({
     where: { id: sessionId },
-    include: { event: { select: { name: true } } },
+    include: { event: { select: { name: true, slug: true } } },
   });
   if (!session) redirect("/join");
+
+  const design = getEventDesign(session.event.slug);
+  const stageStyle = design ? eventAccentStyle(design) : undefined;
 
   const participant = await prisma.sessionParticipant.findUnique({
     where: { sessionId_playerId: { sessionId, playerId: current.profile.id } },
   });
   if (!participant) {
     return (
-      <main className="mx-auto max-w-2xl px-6 py-12">
-        <Card>
-          <p className="text-text-secondary">You are not checked in to this session.</p>
-          <div className="mt-3">
+      <div className="app-stage app-stage--arena" style={stageStyle}>
+        <Card className="app-stage__panel mx-auto max-w-2xl">
+          <p className="app-stage__eyebrow">DIGITAL ARENA / ACCESS</p>
+          <h1 className="app-stage__title">Session</h1>
+          <p className="mt-4 text-text-secondary">You are not checked in to this session.</p>
+          <div className="app-stage__actions mt-3">
             <Link href="/join"><Button>Join with pass code</Button></Link>
           </div>
         </Card>
-      </main>
+      </div>
     );
   }
 
   if (!canParticipantAct(participant.status)) {
     return (
-      <main className="mx-auto max-w-2xl px-6 py-12">
-        <Card>
-          <h1 className="text-2xl font-bold">{session.event.name}</h1>
-          <p className="mt-2 text-text-secondary">Your participation in this session has ended.</p>
+      <div className="app-stage app-stage--arena" style={stageStyle}>
+        <Card className="app-stage__panel mx-auto max-w-2xl">
+          <p className="app-stage__eyebrow">DIGITAL ARENA / ENDED</p>
+          <h1 className="app-stage__title">{session.event.name}</h1>
+          <p className="mt-4 text-text-secondary">Your participation in this session has ended.</p>
           {participant.terminatedReason && (
             <p className="mt-1 text-sm text-text-secondary">Reason: {participant.terminatedReason}</p>
           )}
         </Card>
-      </main>
+      </div>
     );
   }
 
   if (session.status !== "live") {
     return (
-      <main className="mx-auto max-w-2xl px-6 py-12">
-        <Card>
-          <h1 className="text-2xl font-bold">{session.event.name}</h1>
-          <p className="mt-2 text-text-secondary">Session status: {session.status}</p>
+      <div className="app-stage app-stage--arena" style={stageStyle}>
+        <Card className="app-stage__panel mx-auto max-w-2xl">
+          <p className="app-stage__eyebrow">DIGITAL ARENA / STANDBY</p>
+          <h1 className="app-stage__title">{session.event.name}</h1>
+          <p className="mt-4 text-text-secondary">Session status: {session.status}</p>
           <p className="mt-1 text-text-secondary">Remaining: {computeRemaining(session)}s</p>
           <p className="mt-3 text-sm text-text-secondary">Waiting for admin to start the session.</p>
         </Card>
-      </main>
+      </div>
     );
   }
 
@@ -88,5 +96,9 @@ export default async function ArenaPage({ params }: { params: Promise<{ sessionI
       .map((tc) => ({ id: tc.id, input: tc.input, expectedOutput: tc.expectedOutput })),
   }));
 
-  return <SessionGuard sessionId={sessionId}><ArenaClient sessionId={sessionId} challenges={safe} /></SessionGuard>;
+  return (
+    <div className="app-stage app-stage--arena" style={stageStyle}>
+      <SessionGuard sessionId={sessionId}><ArenaClient sessionId={sessionId} challenges={safe} /></SessionGuard>
+    </div>
+  );
 }

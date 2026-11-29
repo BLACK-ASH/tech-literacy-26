@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { prisma } from "@/lib/db";
 import { getCurrentPlayer } from "@/lib/player";
 import { computeRemaining } from "@/lib/sessions";
+import { getEventDesign, eventAccentStyle } from "@/lib/event-design";
 import { QuizClient } from "@/components/quiz-client";
 import { SessionGuard } from "@/components/session-guard";
 import { Card } from "@/components/ui";
@@ -12,15 +13,37 @@ export default async function QuizPage({ params }: { params: Promise<{ sessionId
   const { sessionId } = await params;
   const current = await getCurrentPlayer();
   if (!current) redirect("/login");
-  const session = await prisma.session.findUnique({ where: { id: sessionId }, include: { event: { select: { name: true } } } });
+  const session = await prisma.session.findUnique({ where: { id: sessionId }, include: { event: { select: { name: true, slug: true } } } });
   if (!session) redirect("/join");
+  const design = getEventDesign(session.event.slug);
+  const stageStyle = design ? eventAccentStyle(design) : undefined;
   const participant = await prisma.sessionParticipant.findUnique({ where: { sessionId_playerId: { sessionId, playerId: current.profile.id } } });
   if (!participant) {
-    return <main className="mx-auto max-w-2xl px-6 py-12"><Card><p className="text-text-secondary">Not checked in.</p></Card></main>;
+    return (
+      <div className="app-stage app-stage--arena" style={stageStyle}>
+        <Card className="app-stage__panel mx-auto max-w-2xl">
+          <p className="app-stage__eyebrow">TECH QUIZ ARENA / ACCESS</p>
+          <h1 className="app-stage__title">Session</h1>
+          <p className="mt-4 text-text-secondary">Not checked in.</p>
+        </Card>
+      </div>
+    );
   }
   if (session.status !== "live") {
-    return <main className="mx-auto max-w-2xl px-6 py-12"><Card><h1 className="text-2xl font-bold">{session.event.name}</h1><p className="mt-2 text-text-secondary">Status: {session.status} · Remaining {computeRemaining(session)}s</p></Card></main>;
+    return (
+      <div className="app-stage app-stage--arena" style={stageStyle}>
+        <Card className="app-stage__panel mx-auto max-w-2xl">
+          <p className="app-stage__eyebrow">TECH QUIZ ARENA / STANDBY</p>
+          <h1 className="app-stage__title">{session.event.name}</h1>
+          <p className="mt-4 text-text-secondary">Status: {session.status} · Remaining {computeRemaining(session)}s</p>
+        </Card>
+      </div>
+    );
   }
   await prisma.sessionParticipant.update({ where: { id: participant.id }, data: { status: "active", lastSeenAt: new Date() } });
-  return <SessionGuard sessionId={sessionId}><QuizClient sessionId={sessionId} /></SessionGuard>;
+  return (
+    <div className="app-stage app-stage--arena" style={stageStyle}>
+      <SessionGuard sessionId={sessionId}><QuizClient sessionId={sessionId} /></SessionGuard>
+    </div>
+  );
 }

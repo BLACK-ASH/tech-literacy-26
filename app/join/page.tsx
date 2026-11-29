@@ -31,17 +31,20 @@ export default function JoinPage() {
   }
 
   return (
-    <main className="mx-auto max-w-md px-6 py-12">
-      <Card>
-        <h1 className="mb-4 text-2xl font-bold">Join Session</h1>
-        <Input value={passCode} onChange={(e) => setPassCode(e.target.value)} placeholder="Pass code" />
-        {error && <p className="mt-2 text-sm text-red-400">{error}</p>}
-        <div className="mt-4">
-          <Button onClick={join} disabled={loading || !passCode}>
-            {loading ? "Joining..." : "Join"}
-          </Button>
-        </div>
-      </Card>
-    </main>
+    <div className="app-stage app-stage--arena">
+      <p className="app-stage__eyebrow">DIGITAL ARENA / ENTRY</p>
+      <h1 className="app-stage__title">Join Session</h1>
+      <div className="mx-auto max-w-md">
+        <Card className="app-stage__panel mt-8">
+          <Input value={passCode} onChange={(e) => setPassCode(e.target.value)} placeholder="Pass code" />
+          {error && <p className="mt-2 text-sm text-red-400">{error}</p>}
+          <div className="app-stage__actions mt-4">
+            <Button onClick={join} disabled={loading || !passCode}>
+              {loading ? "Joining..." : "Join"}
+            </Button>
+          </div>
+        </Card>
+      </div>
+    </div>
   );
 }
