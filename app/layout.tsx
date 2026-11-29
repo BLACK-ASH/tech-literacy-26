@@ -48,9 +48,16 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
             Contact
           </Link>
           {session?.user ? (
-            <Link href="/dashboard" className="text-text-secondary hover:text-text-primary">
-              Dashboard
-            </Link>
+            <>
+              <Link href="/dashboard" className="text-text-secondary hover:text-text-primary">
+                Dashboard
+              </Link>
+              {(session.user as { role?: string }).role === "admin" && (
+                <Link href="/admin" className="text-text-secondary hover:text-text-primary">
+                  Admin
+                </Link>
+              )}
+            </>
           ) : (
             <Link href="/login" className="text-text-secondary hover:text-text-primary">
               Login
