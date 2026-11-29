@@ -53,7 +53,7 @@ assert.equal(homeRes.status, 200);
 const homeHtml = await homeRes.text();
 assert.deepEqual(
   [...homeHtml.matchAll(/data-section="([^"]+)"/g)].map((match) => match[1]),
-  ["hero", "intro", "featured", "events", "schedule", "cta", "footer"],
+  ["hero", "intro", "event-code-rush", "event-bug-hunt", "event-tech-quiz-arena", "event-keyboard-ninjas", "event-ui-battle", "event-lackathon", "schedule", "cta", "footer"],
 );
 for (const copy of [
   "2 December 2026",
@@ -61,6 +61,12 @@ for (const copy of [
   "YOUR NEXT CHALLENGE STARTS HERE.",
   "EXPLORE. BUILD. COMPETE.",
   "Code Rush", "Bug Hunt", "Tech Quiz Arena", "Keyboard Ninjas", "UI Battle", "Hackathon — Lackathon",
+  "Think fast. Write code. Beat the clock.",
+  "Find the problem. Fix the code. Prove your skills.",
+  "Test your technical knowledge under pressure.",
+  "Speed, precision and accuracy. Every keystroke counts.",
+  "Turn creativity into an interface.",
+  "Build an idea. Create a solution. Present your innovation.",
 ]) assert.ok(homeHtml.includes(copy), `homepage is missing: ${copy}`);
 for (const href of ["/register", "/events", "/schedule", "/about", "/results", "/contact", "/login"]) {
   assert.ok(homeHtml.includes(`href="${href}"`), `homepage is missing link: ${href}`);
