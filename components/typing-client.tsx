@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Card, Button } from "./ui";
+import { registerDraftFlush } from "./session-guard";
 
 type Passage = { id: string; text: string; order: number };
 
@@ -12,12 +13,50 @@ export function TypingClient({ sessionId }: { sessionId: string }) {
   const [start, setStart] = useState<number | null>(null);
   const [result, setResult] = useState("");
   const inputRef = useRef<HTMLTextAreaElement>(null);
+  const live = useRef({ typed, index });
+  const restored = useRef("");
+
+  useEffect(() => { live.current = { typed, index }; }, [typed, index]);
 
   useEffect(() => {
     fetch(`/api/arena/${sessionId}/typing`)
       .then((r) => r.json())
       .then((data) => setPassages(data.passages || []));
   }, [sessionId]);
+
+  const saveDraft = useCallback(async (passageId: string, text: string) => {
+    if (!passageId) return;
+    await fetch(`/api/arena/${sessionId}/draft`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ scope: `typing:${passageId}`, data: { typedText: text } }),
+    }).catch(() => undefined);
+  }, [sessionId]);
+
+  useEffect(() => {
+    let cancelled = false;
+    restored.current = "";
+    const passageId = passages[index]?.id;
+    if (!passageId) return;
+    fetch(`/api/arena/${sessionId}/draft?scope=${encodeURIComponent(`typing:${passageId}`)}`)
+      .then((r) => r.json())
+      .then((data) => { if (!cancelled && typeof data.data?.typedText === "string") setTyped(data.data.typedText); })
+      .catch(() => undefined)
+      .finally(() => { if (!cancelled) restored.current = passageId; });
+    return () => { cancelled = true; };
+  }, [sessionId, passages, index]);
+
+  useEffect(() => {
+    const passageId = passages[index]?.id;
+    if (!passageId || restored.current !== passageId) return;
+    const timer = setTimeout(() => saveDraft(passageId, typed), 600);
+    return () => clearTimeout(timer);
+  }, [sessionId, passages, index, typed, saveDraft]);
+
+  useEffect(() => registerDraftFlush(async () => {
+    const current = passages[live.current.index];
+    if (current) await saveDraft(current.id, live.current.typed);
+  }), [passages, saveDraft]);
 
   const passage = passages[index];
 

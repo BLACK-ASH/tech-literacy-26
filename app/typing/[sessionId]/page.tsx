@@ -3,6 +3,7 @@ import { prisma } from "@/lib/db";
 import { getCurrentPlayer } from "@/lib/player";
 import { computeRemaining } from "@/lib/sessions";
 import { TypingClient } from "@/components/typing-client";
+import { SessionGuard } from "@/components/session-guard";
 import { Card } from "@/components/ui";
 
 export const dynamic = "force-dynamic";
@@ -21,5 +22,5 @@ export default async function TypingPage({ params }: { params: Promise<{ session
     return <main className="mx-auto max-w-2xl px-6 py-12"><Card><h1 className="text-2xl font-bold">{session.event.name}</h1><p className="mt-2 text-text-secondary">Status: {session.status} · Remaining {computeRemaining(session)}s</p></Card></main>;
   }
   await prisma.sessionParticipant.update({ where: { id: participant.id }, data: { status: "active", lastSeenAt: new Date() } });
-  return <TypingClient sessionId={sessionId} />;
+  return <SessionGuard sessionId={sessionId}><TypingClient sessionId={sessionId} /></SessionGuard>;
 }

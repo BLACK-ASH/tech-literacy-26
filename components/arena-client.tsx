@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Editor from "@monaco-editor/react";
 import { Card, Button } from "./ui";
+import { registerDraftFlush } from "./session-guard";
 
 type Challenge = {
   id: string;
@@ -31,6 +32,42 @@ export function ArenaClient({
   const [running, setRunning] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [result, setResult] = useState<string | null>(null);
+  const live = useRef({ code, language, selectedId });
+  const restored = useRef("");
+
+  useEffect(() => { live.current = { code, language, selectedId }; }, [code, language, selectedId]);
+
+  const saveDraft = useCallback(async (id: string, nextCode: string, nextLanguage: string) => {
+    if (!id) return;
+    await fetch(`/api/arena/${sessionId}/draft`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ scope: `code:${id}`, data: { code: nextCode, language: nextLanguage } }),
+    }).catch(() => undefined);
+  }, [sessionId]);
+
+  useEffect(() => registerDraftFlush(() => saveDraft(live.current.selectedId, live.current.code, live.current.language)), [saveDraft]);
+
+  useEffect(() => {
+    let cancelled = false;
+    restored.current = "";
+    fetch(`/api/arena/${sessionId}/draft?scope=${encodeURIComponent(`code:${selectedId}`)}`)
+      .then((r) => r.json())
+      .then((data) => {
+        if (cancelled || !data.data) return;
+        setCode(typeof data.data.code === "string" ? data.data.code : "");
+        setLanguage(typeof data.data.language === "string" ? data.data.language : "javascript");
+      })
+      .catch(() => undefined)
+      .finally(() => { if (!cancelled) restored.current = selectedId; });
+    return () => { cancelled = true; };
+  }, [sessionId, selectedId]);
+
+  useEffect(() => {
+    if (restored.current !== selectedId) return;
+    const timer = setTimeout(() => saveDraft(selectedId, code, language), 600);
+    return () => clearTimeout(timer);
+  }, [sessionId, selectedId, code, language, saveDraft]);
 
   const challenge = challenges.find((c) => c.id === selectedId);
 

@@ -8,6 +8,25 @@ export function scoreQuiz(questions: { id: string; correctOption: string; points
   return score;
 }
 
+export async function finalizeParticipantQuiz(sessionId: string, participantId: string, reason: string) {
+  const session = await prisma.session.findUnique({ where: { id: sessionId } });
+  if (!session) return;
+  const draft = await prisma.quizAttempt.findFirst({
+    where: { sessionId, participantId, finalizedReason: null },
+    orderBy: { submittedAt: "desc" },
+  });
+  if (!draft) return;
+  const questions = await prisma.quizQuestion.findMany({ where: { eventId: session.eventId } });
+  await prisma.quizAttempt.update({
+    where: { id: draft.id },
+    data: {
+      score: scoreQuiz(questions, (draft.answers as Record<string, string>) || {}),
+      finalizedReason: reason,
+      submittedAt: new Date(),
+    },
+  });
+}
+
 export async function finalizeQuizSession(sessionId: string, reason: string) {
   const session = await prisma.session.findUnique({ where: { id: sessionId } });
   if (!session) return;

@@ -3,6 +3,7 @@ import { prisma } from "@/lib/db";
 import { getCurrentPlayer } from "@/lib/player";
 import { computeRemaining } from "@/lib/sessions";
 import { ArenaClient } from "@/components/arena-client";
+import { SessionGuard } from "@/components/session-guard";
 import { Card, Button } from "@/components/ui";
 import Link from "next/link";
 
@@ -72,5 +73,5 @@ export default async function ArenaPage({ params }: { params: Promise<{ sessionI
       .map((tc) => ({ id: tc.id, input: tc.input, expectedOutput: tc.expectedOutput })),
   }));
 
-  return <ArenaClient sessionId={sessionId} challenges={safe} />;
+  return <SessionGuard sessionId={sessionId}><ArenaClient sessionId={sessionId} challenges={safe} /></SessionGuard>;
 }

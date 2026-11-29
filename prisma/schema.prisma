@@ -174,6 +174,19 @@ model Session {
   results          Result[]
   quizAttempts     QuizAttempt[]
   typingAttempts   TypingAttempt[]
+  drafts           ParticipantDraft[]
+}
+
+model ParticipantDraft {
+  id            String   @id @default(cuid())
+  sessionId     String
+  participantId String
+  scope         String
+  data          Json
+  updatedAt     DateTime @updatedAt
+  session       Session  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  participant   SessionParticipant @relation(fields: [participantId], references: [id], onDelete: Cascade)
+  @@unique([sessionId, participantId, scope])
 }
 
 model SessionParticipant {
@@ -194,6 +207,7 @@ model SessionParticipant {
   quizAttempts    QuizAttempt[]
   typingAttempts  TypingAttempt[]
   results         Result[]
+  drafts          ParticipantDraft[]
   @@unique([sessionId, playerId])
 }
 

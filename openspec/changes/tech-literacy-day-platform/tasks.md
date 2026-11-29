@@ -40,9 +40,9 @@
 - [x] 8.3 Implement leaderboards; verify player-name-only identity.
 
 ## 9. Anti-cheat and recovery
-- [ ] 9.1 Implement monitoring and escalation; verify warnings.
-- [ ] 9.2 Implement autosave and reconnection; verify restore.
-- [ ] 9.3 Implement voluntary EXIT flow; verify submission.
+- [x] 9.1 Implement monitoring and escalation; verify warnings.
+- [x] 9.2 Implement autosave and reconnection; verify restore.
+- [x] 9.3 Implement voluntary EXIT flow; verify submission.
 
 ## 10. Offline events
 - [ ] 10.1 Ensure UI Battle/Lackathon info and registration; verify team flow.
