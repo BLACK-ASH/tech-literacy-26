@@ -10,6 +10,8 @@ Self-hosted Linux host, no reverse proxy. App listens on `PORT` (default 3000) a
 4. `npx prisma migrate deploy`, `npm run db:seed` to publish the six confirmed events on the public homepage, and create the first admin via signup, then set `role="admin"` and `emailVerified=true` in the database.
 
 Public visual prerequisites: the six seeded events are required for the homepage event worlds and `/events/<slug>` detail designs; the visual system uses only custom CSS/SVG artwork and has no external image assets to deploy or cache.
+
+For local arena testing only, run `npm run db:seed:arena`. This is opt-in so production `npm run db:seed` never creates known test credentials. It creates two verified players and one verified admin with password `ArenaTest123!`, registers them for the four digital arena events, and creates a startable Tech Quiz Arena session with pass code `ABC12345`. Reseeding does not replace an existing account password or session; delete the seeded session in the admin UI if a fresh one is needed.
 5. Copy `deploy/tech-literacy-day.service` to `/etc/systemd/system/`, adjust user/path, then:
    `systemctl daemon-reload && systemctl enable --now tech-literacy-day`
 6. Judge0: copy `deploy/judge0/.env.example` to `deploy/judge0/.env`, set passwords/token, then `cd deploy/judge0 && docker compose up -d`. Workers require `privileged: true` in Judge0 CE to sandbox untrusted code; treat the host as a trusted execution boundary and keep port 2358 bound to localhost. Resource limits are declared in `.env.example`.
