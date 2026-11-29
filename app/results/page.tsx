@@ -7,7 +7,7 @@ export default async function ResultsPage() {
   const results = await prisma.result
     .findMany({
       where: { status: "published" },
-      include: { participant: { include: { player: true } } },
+      include: { participant: { include: { player: true } }, session: { include: { event: true } } },
       orderBy: { rank: "asc" },
     })
     .catch(() => []);
@@ -28,7 +28,7 @@ export default async function ResultsPage() {
                   {r.participant.player.playerName}
                 </span>
                 <span className="text-text-secondary">
-                  Rank {r.rank ?? "-"} · {r.totalScore} pts
+                  {r.session.event.name} · Rank {r.rank ?? "-"} · {r.totalScore} pts
                 </span>
               </div>
             </Card>

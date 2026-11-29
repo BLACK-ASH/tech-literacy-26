@@ -35,9 +35,9 @@
 - [x] 7.2 Implement Keyboard Ninjas arena; verify WPM/accuracy.
 
 ## 8. Scoring and results
-- [ ] 8.1 Implement result computation and ranking; verify tie-breaks.
-- [ ] 8.2 Implement admin review and publication; verify pending before publish.
-- [ ] 8.3 Implement leaderboards; verify player-name-only identity.
+- [x] 8.1 Implement result computation and ranking; verify tie-breaks.
+- [x] 8.2 Implement admin review and publication; verify pending before publish.
+- [x] 8.3 Implement leaderboards; verify player-name-only identity.
 
 ## 9. Anti-cheat and recovery
 - [ ] 9.1 Implement monitoring and escalation; verify warnings.

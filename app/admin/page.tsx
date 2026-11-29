@@ -27,6 +27,7 @@ export default async function AdminPage() {
     { href: "/admin/teams", label: "Teams", desc: "Manage teams and members" },
     { href: "/admin/sessions", label: "Sessions", desc: "Digital session lifecycle and controls" },
     { href: "/admin/challenges", label: "Challenges", desc: "Challenges, quiz, typing, scoring" },
+    { href: "/admin/results", label: "Results", desc: "Review scores and publish results" },
     { href: "/admin/announcements", label: "Announcements", desc: "Global and event notices" },
     { href: "/admin/audit", label: "Audit Logs", desc: "Administrative actions" },
   ];

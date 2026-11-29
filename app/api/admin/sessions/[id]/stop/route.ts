@@ -3,6 +3,7 @@ import { prisma } from "@/lib/db";
 import { requireAdmin, auditLog } from "@/lib/admin";
 import { computeRemaining } from "@/lib/sessions";
 import { finalizeQuizSession } from "@/lib/quiz";
+import { computeSessionResults } from "@/lib/results";
 
 export async function POST(_request: Request, { params }: { params: Promise<{ id: string }> }) {
   const admin = await requireAdmin();
@@ -18,12 +19,12 @@ export async function POST(_request: Request, { params }: { params: Promise<{ id
     data: {
       status: "ended",
       endedAt: new Date(),
-      startedAt: null,
       pausedAt: null,
       remainingSeconds: remaining,
     },
   });
   await finalizeQuizSession(id, "auto-stop");
+  await computeSessionResults(id);
   await auditLog(admin.user.id, "session.stop", "Session", id, { remaining });
   return NextResponse.json({ session: updated });
 }

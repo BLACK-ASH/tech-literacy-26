@@ -45,7 +45,7 @@ export default async function DashboardPage() {
   });
 
   const results = await prisma.result.findMany({
-    where: { participant: { playerId: profile.id } },
+    where: { participant: { playerId: profile.id }, status: "published" },
     include: { session: { include: { event: true } } },
     orderBy: { publishedAt: "desc" },
     take: 10,
@@ -169,7 +169,12 @@ export default async function DashboardPage() {
       </section>
 
       <section>
-        <h2 className="mb-3 text-xl font-semibold">My Results</h2>
+        <div className="mb-3 flex items-center justify-between">
+          <h2 className="text-xl font-semibold">My Results</h2>
+          <Link href="/leaderboard" className="text-sm text-text-secondary hover:text-text-primary">
+            Leaderboards →
+          </Link>
+        </div>
         {results.length === 0 ? (
           <Card><p className="text-text-secondary">No results yet.</p></Card>
         ) : (

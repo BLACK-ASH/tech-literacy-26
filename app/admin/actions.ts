@@ -5,6 +5,7 @@ import { prisma } from "@/lib/db";
 import { requireAdmin, auditLog } from "@/lib/admin";
 import { createUniquePassCode } from "@/lib/sessions";
 import { finalizeQuizSession } from "@/lib/quiz";
+import { computeSessionResults } from "@/lib/results";
 
 async function adminOrThrow() {
   const admin = await requireAdmin();
@@ -475,8 +476,9 @@ export async function stopSessionAction(formData: FormData) {
   const session = await prisma.session.findUnique({ where: { id } });
   if (!session) throw new Error("Session not found");
   if (session.status === "ended") throw new Error("Session already ended");
-  await prisma.session.update({ where: { id }, data: { status: "ended", endedAt: new Date(), startedAt: null, pausedAt: null } });
+  await prisma.session.update({ where: { id }, data: { status: "ended", endedAt: new Date(), pausedAt: null } });
   await finalizeQuizSession(id, "auto-stop");
+  await computeSessionResults(id);
   await auditLog(admin.user.id, "session.stop", "Session", id, {});
   revalidatePath("/admin/sessions");
 }
@@ -514,4 +516,52 @@ export async function deleteSessionAction(formData: FormData) {
   await prisma.session.delete({ where: { id } });
   await auditLog(admin.user.id, "session.delete", "Session", id, { passCode: session.passCode });
   revalidatePath("/admin/sessions");
+}
+
+export async function recomputeResultsAction(formData: FormData) {
+  const admin = await adminOrThrow();
+  const sessionId = str(formData, "sessionId");
+  if (!sessionId) throw new Error("sessionId required");
+  const rows = await computeSessionResults(sessionId);
+  await auditLog(admin.user.id, "results.recompute", "Session", sessionId, { count: rows.length });
+  revalidatePath("/admin/results");
+}
+
+export async function updateResultAction(formData: FormData) {
+  const admin = await adminOrThrow();
+  const id = str(formData, "id");
+  if (!id) throw new Error("id required");
+  const result = await prisma.result.findUnique({ where: { id } });
+  if (!result) throw new Error("Result not found");
+
+  const totalScore = Number(str(formData, "totalScore"));
+  if (!Number.isFinite(totalScore) || totalScore < 0) throw new Error("Invalid score");
+  const statusRaw = str(formData, "status") || result.status;
+  if (!["pending", "reviewed", "published"].includes(statusRaw)) throw new Error("Invalid status");
+
+  const updated = await prisma.result.update({
+    where: { id },
+    data: {
+      totalScore: Math.round(totalScore),
+      remarks: str(formData, "remarks") || null,
+      status: statusRaw,
+      reviewedBy: statusRaw === "pending" ? null : admin.user.id,
+      reviewedAt: statusRaw === "pending" ? null : new Date(),
+      publishedAt: statusRaw === "published" ? new Date() : null,
+    },
+  });
+  await auditLog(admin.user.id, "result.update", "Result", id, { totalScore: updated.totalScore, status: updated.status });
+  revalidatePath("/admin/results");
+}
+
+export async function publishSessionResultsAction(formData: FormData) {
+  const admin = await adminOrThrow();
+  const sessionId = str(formData, "sessionId");
+  if (!sessionId) throw new Error("sessionId required");
+  const updated = await prisma.result.updateMany({
+    where: { sessionId },
+    data: { status: "published", reviewedBy: admin.user.id, reviewedAt: new Date(), publishedAt: new Date() },
+  });
+  await auditLog(admin.user.id, "results.publish", "Session", sessionId, { count: updated.count });
+  revalidatePath("/admin/results");
 }
