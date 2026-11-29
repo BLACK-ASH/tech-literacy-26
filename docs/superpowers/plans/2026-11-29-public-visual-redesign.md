@@ -22,7 +22,7 @@
 - Intro headline: `ONE DAY. SIX CHALLENGES. ENDLESS POSSIBILITIES.`; final CTA: `YOUR NEXT CHALLENGE STARTS HERE.`; tagline: `EXPLORE. BUILD. COMPETE.`
 - No invented dates, times, venues, sponsors, statistics, testimonials, rules, or scoring formulas.
 - No new dependency. GSAP is already installed.
-- Keep About, Contact, auth, dashboard, admin, Arena, registration, and `/events/<slug>` URLs functional.
+- Keep auth, dashboard, admin, Arena, registration, and `/events/<slug>` URLs functional. About and Contact are removed by Tasks 7.1–7.2.
 - No merge, push, or publish.
 
 ## Review Focus
@@ -279,3 +279,56 @@
 
 - [ ] **Step 3: Report honestly**
   Report changed pages/components, visual verification results, test results, commits, and any limitation if screenshot review was not possible.
+
+### Task 7.1: Editorial events index
+
+**Files:**
+- Create: `tests/events-index.test.ts`, `styles/events-index.css`
+- Modify: `app/events/page.tsx`, `app/layout.tsx`
+
+**Interfaces:**
+- Consumes: published Prisma `Event` records, `EVENT_DESIGNS`, `getEventDesign`, `eventAccentStyle`, `formatDuration`, and the six `components/public/event-art/*` exports.
+- Produces: `/events` with `data-page="events-index"`, `.events-index__hero`, and six canonical rows `data-event-row="<slug>"`; absent rows omit their art.
+
+- [ ] **Step 1: Write the failing index test**
+  Create `tests/events-index.test.ts` rendering the index component with `CONFIRMED_EVENTS`; assert hero copy, canonical order, six `data-event-row` values, event names, descriptions, accents, `data-art` values, `formatDuration`, and `/events/<slug>` links.
+
+- [ ] **Step 2: Run it to verify it fails**
+  Run `npm test -- tests/events-index.test.ts`; expected: missing events index component/module.
+
+- [ ] **Step 3: Implement the index**
+  Create a server-renderable `EventsIndex` component in `app/events/page.tsx` or `components/public/events-index.tsx` that maps canonical designs to the existing art components, renders only published events, and uses CSS-only slide-in motion. Add `styles/events-index.css` and import it in `app/layout.tsx`.
+
+- [ ] **Step 4: Run tests, lint, and build**
+  Run `npm test -- tests/events-index.test.ts && npm run lint && npm run build`; expected: pass with no issues.
+
+- [ ] **Step 5: Verify rendered page**
+  Use Playwright at 1440x900 and 390x844 to assert hero/row visibility, no console errors, and no horizontal overflow; capture screenshots under `/tmp/opencode/events-index/`.
+
+- [ ] **Step 6: Commit**
+  Commit `feat: redesign events index as editorial program`.
+
+### Task 7.2: Remove About and Contact
+
+**Files:**
+- Delete: `app/about/page.tsx`, `app/contact/page.tsx`
+- Modify: `lib/home-content.ts`, `tests/home-content.test.ts`, `tests/e2e.mjs`, documentation, OpenSpec artifacts
+
+**Interfaces:**
+- Consumes: Task 7.1 index.
+- Produces: public navigation without About/Contact and 404 responses for both routes.
+
+- [ ] **Step 1: Write the failing removal assertions**
+  Update `tests/home-content.test.ts` to assert `NAV_LINKS` excludes `/about` and `/contact`; update `tests/e2e.mjs` to assert both routes return 404 and are absent from homepage HTML.
+
+- [ ] **Step 2: Run them to verify they fail**
+  Run `npm test -- tests/home-content.test.ts && npm run test:e2e`; expected: nav assertion fails and E2E still sees 200/about-contact links.
+
+- [ ] **Step 3: Remove routes and references**
+  Delete the two route files, remove their nav entries, update E2E/docs/OpenSpec/plan text, and keep all other public routes intact.
+
+- [ ] **Step 4: Run full validation**
+  Run `npm test`, `npm run lint`, `npm run build`, `npm run test:e2e`, and `openspec validate landing-page-refresh`; expected: all pass.
+
+- [ ] **Step 5: Commit**
+  Commit `refactor: remove about and contact pages`.

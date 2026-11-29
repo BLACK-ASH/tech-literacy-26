@@ -58,14 +58,28 @@ The homepage and event detail pages SHALL use GSAP and ScrollTrigger for purpose
 - **WHEN** the operating system reports reduced motion
 - **THEN** non-essential GSAP and CSS motion is disabled and all content remains readable.
 
+### Requirement: Editorial events index
+
+The `/events` page SHALL present published events as an editorial program index, not a generic card grid. It SHALL use the canonical event order, each event's visual accent and authored CSS/SVG artwork, database-backed facts, and a detail link. It SHALL remain readable and non-overflowing at 390px and under reduced motion.
+
+#### Scenario: Visitor browses all events
+- **WHEN** a visitor opens `/events`
+- **THEN** they see an editorial hero followed by numbered rows for available published events in canonical order, each with its accent, artwork crop, description, facts, and `/events/<slug>` link.
+
+#### Scenario: An event is unpublished
+- **WHEN** a published event becomes unavailable
+- **THEN** its row is omitted without renumbering the canonical remaining events or inventing placeholders.
+
 ### Requirement: Functional continuity
 
-The redesign SHALL preserve database-backed event content, working registration and unregistration actions, authentication, About and Contact routes, public navigation, dashboard, admin, and Digital Arena functionality.
+The redesign SHALL preserve database-backed event content, working registration and unregistration actions, authentication, public navigation, dashboard, admin, and Digital Arena functionality. The About and Contact routes and their navigation links SHALL be removed.
 
 #### Scenario: Registered visitor opens an event
 - **WHEN** an authenticated registered visitor opens an event detail page
 - **THEN** the page shows the existing unregistration action and all existing registration behaviour remains functional.
 
 #### Scenario: Visitor follows public navigation
-- **WHEN** a visitor selects Home, Events, Schedule, About, Results, Contact, or Login/Dashboard from navigation
+- **WHEN** a visitor selects Home, Events, Schedule, Results, or Login/Dashboard from navigation
 - **THEN** the corresponding existing route loads successfully.
+- **WHEN** a visitor requests `/about` or `/contact`
+- **THEN** the route is unavailable and navigation does not link to it.

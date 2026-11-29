@@ -23,7 +23,7 @@ The current public site passes structural checks but looks generic: the homepage
 - No backend schema changes, admin redesign, or new event fields.
 - No invented dates, times, venues, sponsors, statistics, testimonials, rules, or scoring formulas.
 - No new image dependencies, stock photography, generic AI illustrations, 3D scenes, or heavy glassmorphism.
-- No removal of About, Contact, registration, navigation, or Arena entry points.
+- Registration, navigation, and Arena entry points remain. About and Contact were subsequently removed by the user and are covered by `2026-11-29-events-index-and-route-removal-design.md`.
 - No merge, push, or publication.
 
 ## Constraints
@@ -115,7 +115,7 @@ Each section is approximately `100svh` on desktop and stacks naturally on mobile
 ## Verification
 
 - Unit tests for visual metadata, section order helpers, and rendered section/detail copy.
-- E2E assertions for the new section order, all six event links, event detail routes, About/Contact continuity, registration entry points, and reduced-motion visibility.
+- E2E assertions for the new section order, all six event links, event detail routes, About/Contact removal, registration entry points, and reduced-motion visibility.
 - Playwright browser checks: full-page and section screenshots at 1440px and 390px; all six detail pages; console errors; overflow measurements; computed accent colours; animation activity on scroll; reduced-motion fallback; cleanup after navigation.
 - `npm test`, `npm run lint`, `npm run build`, and `openspec validate landing-page-refresh` must pass.
 - Screenshots must be visually reviewed before completion; if image review is unavailable, that limitation must be stated plainly rather than claiming visual approval.

@@ -30,9 +30,14 @@
 
 ## 6. Visual verification and documentation
 
-- [ ] 6.1 Owner `opencode/big-pickle`; depends on 5.3; affected files `docs/runbook.md`, `docs/superpowers/specs/2026-11-29-public-visual-redesign-design.md`; document the visual system and seed requirements; update OpenSpec artifacts; verify `openspec validate landing-page-refresh`.
-- [ ] 6.2 Owner `opencode/big-pickle`; depends on 6.1; affected files none; capture and visually inspect full-page and section screenshots at 1440px and 390px for `/` and all six detail pages; fix obvious visual problems; verify no overflow, reduced-motion visibility, animation activity, and cleanup.
-- [ ] 6.3 Owner `opencode/big-pickle`; depends on 6.2; affected files none; run `npm test`, `npm run lint`, `npm run build`, `npm run test:e2e`, and `openspec validate landing-page-refresh`; verify all pass with no console errors and report evidence.
+- [x] 6.1 Owner `opencode/big-pickle`; depends on 5.3; affected files `docs/runbook.md`, `docs/superpowers/specs/2026-11-29-public-visual-redesign-design.md`; document the visual system and seed requirements; update OpenSpec artifacts; verify `openspec validate landing-page-refresh`.
+- [x] 6.2 Owner `opencode/big-pickle`; depends on 6.1; affected files none; capture and visually inspect full-page and section screenshots at 1440px and 390px for `/` and all six detail pages; fix obvious visual problems; verify no overflow, reduced-motion visibility, animation activity, and cleanup.
+- [x] 6.3 Owner `opencode/big-pickle`; depends on 6.2; affected files none; run `npm test`, `npm run lint`, `npm run build`, `npm run test:e2e`, and `openspec validate landing-page-refresh`; verify all pass with no console errors and report evidence.
+
+## 7. Events index and route removal
+
+- [ ] 7.1 Owner `opencode/big-pickle`; depends on 6.3; affected files `app/events/page.tsx`, `styles/events-index.css`, `app/layout.tsx`, `tests/events-index.test.ts`; redesign `/events` as an editorial program index with six canonical published-event rows, event accents, CSS/SVG art crops, database facts, and detail links; verify tests, lint, build, and 390px/reduced-motion browser checks.
+- [ ] 7.2 Owner `opencode/big-pickle`; depends on 7.1; affected files `app/about/page.tsx`, `app/contact/page.tsx`, `lib/home-content.ts`, `tests/home-content.test.ts`, `tests/e2e.mjs`, documentation; remove the About and Contact pages, links, assertions, and documentation promises; verify `/about` and `/contact` return 404, other public routes work, and full validation passes.
 
 ## Workflow follow-up
 

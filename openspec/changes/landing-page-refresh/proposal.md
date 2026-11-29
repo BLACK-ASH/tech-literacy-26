@@ -11,7 +11,8 @@ The first landing-page implementation is structurally complete but visually unac
 - Redesign the hero and introduction to remove the previous generic rings, blobs, pills, and repeated card treatment.
 - Replace the single event detail template with six authored detail experiences that share only tokens, primitives, motion utilities, and data loading.
 - Keep event facts, registration state, rules, instructions, and announcements database-driven.
-- Preserve all existing `/events/<slug>` URLs, About and Contact, authentication, dashboard, admin, and Digital Arena functionality.
+- Preserve all existing `/events/<slug>` URLs, authentication, dashboard, admin, and Digital Arena functionality; remove the About and Contact pages and their navigation links.
+- Redesign `/events` as an editorial program index using the existing event artwork and accents instead of a generic card grid.
 - Verify rendered pages visually at desktop and mobile sizes and check reduced motion, overflow, and animation cleanup.
 
 ## Capabilities
