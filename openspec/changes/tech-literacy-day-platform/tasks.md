@@ -11,9 +11,9 @@
 - [x] 2.3 Implement published results page; verify only published results shown.
 
 ## 3. Player platform
-- [ ] 3.1 Implement player dashboard and profile; verify navigation.
-- [ ] 3.2 Implement event registration/cancellation; verify duplicate prevention.
-- [ ] 3.3 Implement Lackathon team management; verify invitations and lock rules.
+- [x] 3.1 Implement player dashboard and profile; verify navigation.
+- [x] 3.2 Implement event registration/cancellation; verify duplicate prevention.
+- [x] 3.3 Implement Lackathon team management; verify invitations and lock rules.
 
 ## 4. Admin panel
 - [ ] 4.1 Implement admin auth gate and dashboard; verify role protection.

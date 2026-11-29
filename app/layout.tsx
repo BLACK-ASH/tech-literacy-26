@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { getSession } from "@/lib/session";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -18,7 +19,8 @@ export const metadata: Metadata = {
   description: "Official platform for TECH LITERACY DAY events and Digital Arena.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const session = await getSession().catch(() => null);
   return (
     <html
       lang="en"
@@ -45,6 +47,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Link href="/contact" className="text-text-secondary hover:text-text-primary">
             Contact
           </Link>
+          {session?.user ? (
+            <Link href="/dashboard" className="text-text-secondary hover:text-text-primary">
+              Dashboard
+            </Link>
+          ) : (
+            <Link href="/login" className="text-text-secondary hover:text-text-primary">
+              Login
+            </Link>
+          )}
         </nav>
       </header>
       {children}
