@@ -13,13 +13,14 @@ The first landing-page implementation is structurally complete but visually unac
 - Keep event facts, registration state, rules, instructions, and announcements database-driven.
 - Preserve all existing `/events/<slug>` URLs, authentication, dashboard, admin, and Digital Arena functionality; remove the About and Contact pages and their navigation links.
 - Redesign `/events` as an editorial program index using the existing event artwork and accents instead of a generic card grid.
+- Apply the same dark editorial system to the authenticated arena flow, player dashboard, and admin screens without adding animation or changing behavior.
 - Verify rendered pages visually at desktop and mobile sizes and check reduced motion, overflow, and animation cleanup.
 
 ## Capabilities
 
 ### New Capabilities
 
-- None.
+- `app-console`: adds observable requirements for the authenticated arena, player dashboard, and admin screens to share the TLD visual identity, preserve workflows, avoid decorative motion, and remain responsive.
 
 ### Modified Capabilities
 
@@ -27,7 +28,7 @@ The first landing-page implementation is structurally complete but visually unac
 
 ## Impact
 
-- Files: `app/page.tsx`, `app/events/[slug]/page.tsx`, `app/globals.css`, new `components/public/home-sections/`, `components/public/event-art/`, `components/event-details/`, shared visual metadata and motion utilities, tests, and documentation.
-- Dependencies: no new dependency is expected; GSAP is already installed.
+- Files: `app/page.tsx`, `app/events/[slug]/page.tsx`, `app/globals.css`, new `components/public/home-sections/`, `components/public/event-art/`, `components/event-details/`, shared visual metadata and motion utilities, `styles/app-stage.css`, authenticated arena/dashboard/admin routes and components, tests, and documentation.
+- Dependencies: no new dependency is expected; GSAP is already installed and is not used in the authenticated console.
 - Data: no schema change. Existing published Prisma `Event` records remain the factual source.
-- Compatibility: public navigation, registration, auth, dashboard, admin, and Arena routes remain available.
+- Compatibility: public navigation, registration, auth, dashboard, admin, and Arena routes remain available and now share the visual identity; all existing workflows remain functional.
