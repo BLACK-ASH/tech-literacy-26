@@ -5,6 +5,7 @@ import "@/styles/event-worlds.css";
 import "@/styles/event-details.css";
 import { getSession } from "@/lib/session";
 import { NavOverlay } from "@/components/public/nav-overlay";
+import { ScrollToTop } from "@/components/public/scroll-to-top";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -38,6 +39,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         secondaryLabel={isAdmin ? "Admin" : undefined}
       />
       <div id="main-content" className="flex-1">{children}</div>
+      <ScrollToTop />
     </body>
     </html>
   );
