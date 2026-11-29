@@ -1,0 +1,41 @@
+import { NextResponse } from "next/server";
+import { prisma } from "@/lib/db";
+import { getCurrentPlayer } from "@/lib/player";
+
+export async function POST(request: Request, { params }: { params: Promise<{ sessionId: string }> }) {
+  const current = await getCurrentPlayer();
+  if (!current) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const { sessionId } = await params;
+  const body = await request.json().catch(() => ({}));
+  const answers = (body.answers && typeof body.answers === "object") ? body.answers : {};
+
+  const session = await prisma.session.findUnique({ where: { id: sessionId } });
+  if (!session) return NextResponse.json({ error: "Session not found" }, { status: 404 });
+  if (session.status !== "live") return NextResponse.json({ error: "Session is not live" }, { status: 409 });
+
+  const participant = await prisma.sessionParticipant.findUnique({
+    where: { sessionId_playerId: { sessionId, playerId: current.profile.id } },
+  });
+  if (!participant) return NextResponse.json({ error: "Not a participant" }, { status: 403 });
+
+  const existing = await prisma.quizAttempt.findFirst({
+    where: { sessionId, participantId: participant.id },
+    orderBy: { submittedAt: "desc" },
+  });
+  if (existing?.finalizedReason) {
+    return NextResponse.json({ error: "Already finalized" }, { status: 409 });
+  }
+
+  if (existing) {
+    const updated = await prisma.quizAttempt.update({
+      where: { id: existing.id },
+      data: { answers, submittedAt: new Date() },
+    });
+    return NextResponse.json({ saved: true, attemptId: updated.id });
+  }
+
+  const created = await prisma.quizAttempt.create({
+    data: { sessionId, participantId: participant.id, answers, score: 0 },
+  });
+  return NextResponse.json({ saved: true, attemptId: created.id });
+}

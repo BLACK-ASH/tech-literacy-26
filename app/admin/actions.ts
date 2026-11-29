@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/db";
 import { requireAdmin, auditLog } from "@/lib/admin";
 import { createUniquePassCode } from "@/lib/sessions";
+import { finalizeQuizSession } from "@/lib/quiz";
 
 async function adminOrThrow() {
   const admin = await requireAdmin();
@@ -475,6 +476,7 @@ export async function stopSessionAction(formData: FormData) {
   if (!session) throw new Error("Session not found");
   if (session.status === "ended") throw new Error("Session already ended");
   await prisma.session.update({ where: { id }, data: { status: "ended", endedAt: new Date(), startedAt: null, pausedAt: null } });
+  await finalizeQuizSession(id, "auto-stop");
   await auditLog(admin.user.id, "session.stop", "Session", id, {});
   revalidatePath("/admin/sessions");
 }

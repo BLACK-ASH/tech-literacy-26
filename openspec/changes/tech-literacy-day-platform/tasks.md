@@ -31,8 +31,8 @@
 - [x] 6.3 Implement Code Rush and Bug Hunt scoring; verify penalties.
 
 ## 7. Quiz and typing
-- [ ] 7.1 Implement Tech Quiz arena with autosave and final submit; verify auto-finalize.
-- [ ] 7.2 Implement Keyboard Ninjas arena; verify WPM/accuracy.
+- [x] 7.1 Implement Tech Quiz arena with autosave and final submit; verify auto-finalize.
+- [x] 7.2 Implement Keyboard Ninjas arena; verify WPM/accuracy.
 
 ## 8. Scoring and results
 - [ ] 8.1 Implement result computation and ranking; verify tie-breaks.
