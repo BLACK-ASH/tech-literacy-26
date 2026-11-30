@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { BugHuntDetail } from "@/components/event-details/bug-hunt-detail";
+import { CodequestDetail } from "@/components/event-details/codequest-detail";
 import { CodeRushDetail } from "@/components/event-details/code-rush-detail";
 import { EventDetailFallback } from "@/components/event-details/event-detail-fallback";
 import { KeyboardNinjasDetail } from "@/components/event-details/keyboard-ninjas-detail";
@@ -32,6 +33,8 @@ export default async function EventDetailPage({
       return <UiBattleDetail data={data} />;
     case "lackathon":
       return <LackathonDetail data={data} />;
+    case "codequest":
+      return <CodequestDetail data={data} />;
     default:
       return <EventDetailFallback data={data} />;
   }

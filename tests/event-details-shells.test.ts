@@ -9,6 +9,7 @@ const SHELLS = [
   "components/event-details/keyboard-ninjas-detail.tsx",
   "components/event-details/ui-battle-detail.tsx",
   "components/event-details/lackathon-detail.tsx",
+  "components/event-details/codequest-detail.tsx",
   "components/event-details/event-detail-fallback.tsx",
 ];
 
@@ -26,7 +27,7 @@ test("every event detail shell renders the shared article and public roster", ()
 });
 
 test("event detail shells preserve identity, registration controls and announcements", () => {
-  for (const path of SHELLS.slice(0, 6)) {
+  for (const path of SHELLS.slice(0, 7)) {
     const source = readFileSync(path, "utf8");
 
     assert.match(source, /getEventDesign\(/, `${path} must keep its event accent`);
@@ -37,7 +38,7 @@ test("event detail shells preserve identity, registration controls and announcem
     assert.ok(!source.includes("instructionSteps("), `${path} must drop the condensed instruction panel`);
   }
 
-  const fallback = readFileSync(SHELLS[6], "utf8");
+  const fallback = readFileSync(SHELLS[7], "utf8");
   assert.match(fallback, /<EventRegistration\s/, "fallback must keep registration controls");
   assert.match(fallback, /Login to register/, "fallback must keep the login CTA");
   assert.match(fallback, /Announcements/, "fallback must keep announcements");
