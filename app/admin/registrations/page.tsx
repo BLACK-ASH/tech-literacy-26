@@ -32,6 +32,7 @@ export default async function AdminRegistrationsPage({
   const q = firstParam(query.q).trim();
   const eventId = firstParam(query.eventId);
   const status = firstParam(query.status);
+  const editId = firstParam(query.edit);
 
   const where: Prisma.EventRegistrationWhereInput = {
     ...(eventId ? { eventId } : {}),
@@ -49,9 +50,23 @@ export default async function AdminRegistrationsPage({
       : {}),
   };
 
-  const [events, total] = await Promise.all([
+  const [events, total, selected] = await Promise.all([
     prisma.event.findMany({ orderBy: { name: "asc" } }),
     prisma.eventRegistration.count({ where }),
+    editId
+      ? prisma.eventRegistration.findUnique({
+          where: { id: editId },
+          select: {
+            id: true,
+            status: true,
+            registeredAt: true,
+            event: { select: { name: true } },
+            player: {
+              select: { playerName: true, fullName: true, rollNumber: true },
+            },
+          },
+        })
+      : null,
   ]);
   const pageCount = Math.max(1, Math.ceil(total / PAGE_SIZE));
   const page = Math.min(normalizePage(query.page), pageCount);
@@ -97,6 +112,27 @@ export default async function AdminRegistrationsPage({
           <Button type="submit">Add</Button>
         </form>
       </Card>
+
+      {selected && (
+        <Card aria-label="Remove registration">
+          <h2 className="mb-3 text-lg font-semibold">Remove registration</h2>
+          <p className="mb-3 text-sm text-text-secondary">
+            {selected.player.playerName || selected.player.fullName} ({selected.player.rollNumber}) · {selected.event.name} · {selected.status} · {new Date(selected.registeredAt).toLocaleString()}
+          </p>
+          <div className="flex items-center gap-2">
+            <form action={deleteRegistrationAction}>
+              <input type="hidden" name="id" value={selected.id} />
+              <Button type="submit">Remove</Button>
+            </form>
+            <Link
+              href={pageHref("/admin/registrations", { q, eventId, status }, page)}
+              className="text-sm text-text-secondary underline"
+            >
+              Cancel
+            </Link>
+          </div>
+        </Card>
+      )}
 
       <Card aria-label="Registration filters">
         <form method="get" className="grid gap-3 md:grid-cols-4">
@@ -159,10 +195,12 @@ export default async function AdminRegistrationsPage({
                         {new Date(registration.registeredAt).toLocaleString()}
                       </td>
                       <td className="px-4 py-3">
-                        <form action={deleteRegistrationAction}>
-                          <input type="hidden" name="id" value={registration.id} />
-                          <Button type="submit">Remove</Button>
-                        </form>
+                        <Link
+                          href={pageHref("/admin/registrations", { q, eventId, status, edit: registration.id }, page)}
+                          className="text-accent underline"
+                        >
+                          Edit
+                        </Link>
                       </td>
                     </tr>
                   ))

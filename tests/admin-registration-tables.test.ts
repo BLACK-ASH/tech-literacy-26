@@ -129,3 +129,33 @@ test("walk-in forms stay in distinct panels outside the tables", () => {
     assert.doesNotMatch(table, /action=\{createPlayerAction\}|action=\{addRegistrationAction\}/, `${label} add form is not in a row`);
   }
 });
+
+test("registration rows are read-only apart from an edit link", () => {
+  const table = registrations.slice(
+    registrations.indexOf("<table"),
+    registrations.indexOf("</table>"),
+  );
+  assert.doesNotMatch(table, /<form\b|action=\{deleteRegistrationAction\}/, "no delete form in the table");
+  assert.match(
+    table,
+    /<Link\s+href=\{pageHref\("\/admin\/registrations", \{ q, eventId, status, edit: registration\.id \}, page\)\}/,
+    "row link carries the active filters, page and selected registration",
+  );
+  assert.match(table, />\s*Edit\s*</, "row control is an Edit link");
+});
+
+test("registration removal lives in a selection panel outside the table", () => {
+  const panel = registrations.match(
+    /<Card aria-label="Remove registration">([\s\S]*?)<\/Card>/,
+  );
+  assert.ok(panel, "registrations page has a labeled remove panel");
+  assert.match(panel[1], /action=\{deleteRegistrationAction\}/);
+  assert.match(panel[1], /selected\.player\./, "panel shows the selected registration's player");
+  assert.match(panel[1], /selected\.event\.name/, "panel shows the selected registration's event");
+  assert.match(panel[1], /value=\{selected\.id\}/, "panel submits the selected registration id");
+  assert.ok(
+    registrations.indexOf(panel[0]) < registrations.indexOf("<table"),
+    "remove panel is outside and before the table",
+  );
+  assert.match(registrations, /firstParam\(query\.edit\)/, "selection comes from the edit query param");
+});
