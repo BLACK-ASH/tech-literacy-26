@@ -7,7 +7,7 @@ import { EVENT_DESIGNS } from "../lib/event-design";
 import { EVENT_DATE, TAGLINE, formatDuration } from "../lib/home-content";
 import { EventsIndex } from "../components/public/events-index";
 
-test("events index shows an editorial hero and six canonical program rows", () => {
+test("events index shows an editorial hero and seven canonical program rows", () => {
   const html = renderToStaticMarkup(createElement(EventsIndex, { events: CONFIRMED_EVENTS }));
 
   assert.ok(html.includes('data-page="events-index"'));
@@ -35,7 +35,7 @@ test("events index shows an editorial hero and six canonical program rows", () =
   });
 
   assert.deepEqual(positions, [...positions].sort((a, b) => a - b));
-  assert.equal((html.match(/data-event-row="/g) ?? []).length, 6);
+  assert.equal((html.match(/data-event-row="/g) ?? []).length, 7);
 });
 
 test("events index omits rows for events that are not supplied", () => {
