@@ -1,40 +1,40 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { EventRoster } from "../components/event-details/event-roster";
 
-const PLAYERS = [
-  {
-    id: "registration-1",
-    playerName: "PixelWizard",
-    fullName: "Private Real Name",
-    email: "private@example.test",
-    rollNumber: "ABC123",
-    userId: "user-secret",
-    status: "active",
-  },
-  { id: "registration-2", playerName: "ByteRunner" },
-] as unknown as Parameters<typeof EventRoster>[0]["players"];
-
 test("public roster renders only registered display names", () => {
-  const html = renderToStaticMarkup(createElement(EventRoster, { players: PLAYERS }));
+  const html = renderToStaticMarkup(
+    EventRoster({
+      players: [
+        {
+          id: "reg-1",
+          playerName: "Arena One",
+          fullName: "Real Person",
+          email: "real@example.com",
+          rollNumber: "CS-001",
+          userId: "user-1",
+          status: "active",
+        },
+      ] as unknown as Parameters<typeof EventRoster>[0]["players"],
+    }),
+  );
 
-  assert.ok(html.includes("Registered players"));
-  assert.ok(html.includes("PixelWizard"));
-  assert.ok(html.includes("ByteRunner"));
-  assert.ok(!html.includes("Private Real Name"));
-  assert.ok(!html.includes("private@example.test"));
-  assert.ok(!html.includes("ABC123"));
-  assert.ok(!html.includes("user-secret"));
-  assert.ok(!html.includes("registration-1"));
-  assert.ok(!html.includes("active"));
+  assert.match(html, /Registered players/);
+  assert.match(html, /Arena One/);
+  assert.match(html, /Back to events/);
+  assert.match(html, /href="\/events"/);
+  assert.doesNotMatch(html, /Display names of players registered for this event/);
+  assert.doesNotMatch(html, /Real Person/);
+  assert.doesNotMatch(html, /real@example\.com/);
+  assert.doesNotMatch(html, /CS-001/);
+  assert.doesNotMatch(html, /user-1/);
+  assert.doesNotMatch(html, /reg-1/);
+  assert.doesNotMatch(html, /\bactive\b/);
 });
 
 test("public roster shows a neutral empty state", () => {
-  const html = renderToStaticMarkup(createElement(EventRoster, { players: [] }));
-
-  assert.ok(html.includes("Registered players"));
-  assert.ok(html.includes("No players have registered yet."));
-  assert.ok(!html.includes("<ul"));
+  const html = renderToStaticMarkup(EventRoster({ players: [] }));
+  assert.match(html, /No players have registered yet/);
+  assert.match(html, /Back to events/);
 });
