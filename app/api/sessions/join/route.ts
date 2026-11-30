@@ -3,6 +3,7 @@ import { prisma } from "@/lib/db";
 import { getCurrentPlayer } from "@/lib/player";
 import { computeRemaining } from "@/lib/sessions";
 import { joinSchema, validationError } from "@/lib/validation";
+import { teamParticipationErrorForPlayer } from "@/lib/teams";
 
 export async function POST(request: Request) {
   const current = await getCurrentPlayer();
@@ -25,6 +26,13 @@ export async function POST(request: Request) {
   if (!registration || registration.status !== "active") {
     return NextResponse.json({ error: "Not registered for this event" }, { status: 403 });
   }
+
+  const teamError = await teamParticipationErrorForPlayer(
+    session.eventId,
+    session.event.participationType,
+    current.profile.id,
+  );
+  if (teamError) return NextResponse.json({ error: teamError }, { status: 403 });
 
   let participant = await prisma.sessionParticipant.findUnique({
     where: { sessionId_playerId: { sessionId: session.id, playerId: current.profile.id } },

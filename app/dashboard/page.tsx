@@ -24,6 +24,15 @@ export default async function DashboardPage() {
     orderBy: { registeredAt: "desc" },
   });
 
+  const teamEvents = await prisma.event.findMany({
+    where: {
+      published: true,
+      registrationOpen: true,
+      participationType: { contains: "team" },
+    },
+    orderBy: { scheduleStart: "asc" },
+  });
+
   const teams = await prisma.team.findMany({
     where: { members: { some: { playerId: profile.id } } },
     include: {
@@ -52,6 +61,8 @@ export default async function DashboardPage() {
     take: 10,
   });
 
+  const openTeamEvents = teamEvents.filter((event) => !teams.some((team) => team.eventId === event.id));
+
   return (
     <main className="mx-auto max-w-6xl space-y-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
@@ -70,6 +81,25 @@ export default async function DashboardPage() {
           rollNumber: profile.rollNumber,
         }}
       />
+
+      <section>
+        <h2 className="mb-3 text-xl font-semibold">Create a Team</h2>
+        {openTeamEvents.length === 0 ? (
+          <Card><p className="text-text-secondary">No open team events.</p></Card>
+        ) : (
+          <div className="grid gap-3">
+            {openTeamEvents.map((event) => (
+              <Card key={event.id}>
+                <h3 className="font-semibold">{event.name}</h3>
+                <p className="text-sm text-text-secondary">{event.category} · {event.participationType}</p>
+                <div className="mt-3">
+                  <TeamCreateForm eventId={event.id} leaderId={profile.id} />
+                </div>
+              </Card>
+            ))}
+          </div>
+        )}
+      </section>
 
       <section>
         <h2 className="mb-3 text-xl font-semibold">My Registrations</h2>
@@ -92,9 +122,6 @@ export default async function DashboardPage() {
                         {r.event.category} · {r.status}
                       </p>
                     </div>
-                    {r.event.participationType?.toLowerCase().includes("team") && r.event.registrationOpen && (
-                      <TeamCreateForm eventId={r.event.id} />
-                    )}
                   </div>
                 </Card>
               );
@@ -103,7 +130,7 @@ export default async function DashboardPage() {
         )}
       </section>
 
-      <section>
+      <section id="teams">
         <h2 className="mb-3 text-xl font-semibold">My Teams</h2>
         {teams.length === 0 ? (
           <Card><p className="text-text-secondary">No teams yet.</p></Card>
@@ -125,7 +152,14 @@ export default async function DashboardPage() {
                 </ul>
                 {team.leaderId === profile.id && team.event.registrationOpen && (
                   <div className="mt-3">
-                    <InviteForm teamId={team.id} />
+                    <InviteForm
+                      teamId={team.id}
+                      excludeIds={[
+                        profile.id,
+                        ...team.members.map((m) => m.playerId),
+                        ...team.invitations.map((inv) => inv.inviteeId),
+                      ]}
+                    />
                   </div>
                 )}
                 {team.invitations.length > 0 && (

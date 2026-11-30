@@ -73,7 +73,7 @@ export function LackathonDetail({ data }: { data: EventDetailData }) {
             <Link href="/login" className="detail-login">Login to register</Link>
           )}
           {teamEvent && (
-            <Link href="/dashboard/teams" className="detail-link">Manage your team →</Link>
+            <Link href="/dashboard#teams" className="detail-link">Manage your team →</Link>
           )}
         </section>
         <EventRoster players={registeredPlayers} />

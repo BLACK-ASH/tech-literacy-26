@@ -21,7 +21,7 @@ export function EventDetailFallback({ data }: { data: EventDetailData }) {
         </p>
         <EventDetailSections sections={eventDetailsContent[event.slug] ?? []} />
         {event.participationType.toLowerCase().includes("team") && (
-          <Link href="/dashboard/teams" className="text-sm font-semibold text-accent-highlight">
+          <Link href="/dashboard#teams" className="text-sm font-semibold text-accent-highlight">
             Manage team
           </Link>
         )}
