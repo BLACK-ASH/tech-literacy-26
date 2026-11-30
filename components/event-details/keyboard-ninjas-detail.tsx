@@ -6,19 +6,16 @@ import gsap from "gsap";
 import { EventRegistration } from "@/components/event-registration";
 import { KeyboardNinjasArt } from "@/components/public/event-art/keyboard-ninjas-art";
 import { useScopedMotion } from "@/components/public/motion/use-scoped-motion";
-import { EventFact, instructionSteps } from "@/components/event-details/event-fact";
+import { EventFact } from "@/components/event-details/event-fact";
+import { EventDetailSections } from "./event-detail-sections";
+import { EventRoster } from "./event-roster";
+import { eventDetailsContent } from "@/lib/event-details-content";
 import { eventAccentStyle, getEventDesign } from "@/lib/event-design";
 import { formatDuration } from "@/lib/home-content";
 import type { EventDetailData } from "@/lib/event-page-data";
 
-function scheduleText(start: string | null, end: string | null) {
-  if (!start) return null;
-  const from = new Date(start).toLocaleString();
-  return end ? `${from} – ${new Date(end).toLocaleString()}` : from;
-}
-
 export function KeyboardNinjasDetail({ data }: { data: EventDetailData }) {
-  const { event, authenticated, registered, announcements } = data;
+  const { event, authenticated, registered, announcements, registeredPlayers } = data;
   const design = getEventDesign("keyboard-ninjas")!;
   const rootRef = useRef<HTMLElement>(null);
 
@@ -30,8 +27,7 @@ export function KeyboardNinjasDetail({ data }: { data: EventDetailData }) {
         duration: 0.65,
         stagger: 0.08,
         ease: "power3.out",
-        once: true,
-        scrollTrigger: { trigger: root, start: "top 78%", once: true },
+        scrollTrigger: { trigger: root, start: "top 78%", toggleActions: "play none none none" },
       });
       gsap.from(root.querySelectorAll(".art-key-trail text"), {
         opacity: 0,
@@ -39,13 +35,10 @@ export function KeyboardNinjasDetail({ data }: { data: EventDetailData }) {
         duration: 0.5,
         stagger: 0.15,
         ease: "none",
-        once: true,
-        scrollTrigger: { trigger: root, start: "top 60%", once: true },
+        scrollTrigger: { trigger: root, start: "top 60%", toggleActions: "play none none none" },
       });
     });
   });
-
-  const schedule = scheduleText(event.scheduleStart, event.scheduleEnd);
 
   return (
     <main
@@ -67,23 +60,9 @@ export function KeyboardNinjasDetail({ data }: { data: EventDetailData }) {
         <KeyboardNinjasArt variant="detail" />
       </header>
 
-      <div className="detail-grid--cadence">
-        <section data-reveal className="detail-panel--tempo">
-          <p className="detail-section-label">Run sequence</p>
-          <ol className="detail-steps">
-            {instructionSteps(event.instructions).map((step) => (
-              <li key={step}>{step}</li>
-            ))}
-          </ol>
-        </section>
-        <section data-reveal className="detail-panel--note">
-          <p className="detail-section-label">Scoring rules</p>
-          <p>{event.rules}</p>
-          {event.prepDescription && <p className="detail-prep">Preparation: {event.prepDescription}</p>}
-          {schedule && <p className="detail-meta">Schedule: {schedule}</p>}
-          {event.venue && <p className="detail-meta">Venue: {event.venue}</p>}
-        </section>
-        <section data-reveal className="detail-panel--register">
+      <div className="detail-content">
+        <EventDetailSections sections={eventDetailsContent[event.slug] ?? []} />
+        <section className="detail-panel detail-panel--actions">
           <p className="detail-section-label">Registration</p>
           <p>{event.registrationOpen ? "Registration open" : "Registration closed"}</p>
           {authenticated ? (
@@ -92,6 +71,7 @@ export function KeyboardNinjasDetail({ data }: { data: EventDetailData }) {
             <Link href="/login" className="detail-register-link">Login to register</Link>
           )}
         </section>
+        <EventRoster players={registeredPlayers} />
       </div>
 
       <section data-reveal className="detail-announcements">

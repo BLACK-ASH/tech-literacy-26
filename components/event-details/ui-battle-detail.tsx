@@ -6,13 +6,16 @@ import gsap from "gsap";
 import { EventRegistration } from "@/components/event-registration";
 import { UiBattleArt } from "@/components/public/event-art/ui-battle-art";
 import { useScopedMotion } from "@/components/public/motion/use-scoped-motion";
-import { EventFact, instructionSteps } from "@/components/event-details/event-fact";
+import { EventFact } from "@/components/event-details/event-fact";
+import { EventDetailSections } from "./event-detail-sections";
+import { EventRoster } from "./event-roster";
+import { eventDetailsContent } from "@/lib/event-details-content";
 import { eventAccentStyle, getEventDesign } from "@/lib/event-design";
 import { formatDuration } from "@/lib/home-content";
 import type { EventDetailData } from "@/lib/event-page-data";
 
 export function UiBattleDetail({ data }: { data: EventDetailData }) {
-  const { event, authenticated, registered, announcements } = data;
+  const { event, authenticated, registered, announcements, registeredPlayers } = data;
   const design = getEventDesign("ui-battle")!;
   const rootRef = useRef<HTMLElement>(null);
 
@@ -24,8 +27,7 @@ export function UiBattleDetail({ data }: { data: EventDetailData }) {
         duration: 0.7,
         stagger: 0.09,
         ease: "power2.out",
-        once: true,
-        scrollTrigger: { trigger: root, start: "top 78%", once: true },
+        scrollTrigger: { trigger: root, start: "top 78%", toggleActions: "play none none none" },
       });
       gsap.from(root.querySelectorAll(".art-handles circle"), {
         scale: 0,
@@ -33,15 +35,10 @@ export function UiBattleDetail({ data }: { data: EventDetailData }) {
         duration: 0.5,
         stagger: 0.1,
         ease: "back.out(2)",
-        once: true,
-        scrollTrigger: { trigger: root, start: "top 60%", once: true },
+        scrollTrigger: { trigger: root, start: "top 60%", toggleActions: "play none none none" },
       });
     });
   });
-
-  const schedule = event.scheduleStart
-    ? `${new Date(event.scheduleStart).toLocaleString()}${event.scheduleEnd ? ` – ${new Date(event.scheduleEnd).toLocaleString()}` : ""}`
-    : null;
 
   return (
     <main
@@ -60,32 +57,14 @@ export function UiBattleDetail({ data }: { data: EventDetailData }) {
         <UiBattleArt variant="detail" />
       </header>
 
-      <div className="detail-grid--brief">
-        <section data-reveal className="detail-panel--description">
-          <p className="detail-section-label">The challenge</p>
-          <p>{event.description}</p>
-          <div className="detail-fact-strip">
-            <EventFact label="Duration" value={formatDuration(event.durationMinutes)} />
-            <EventFact label="Entry" value={event.participationType} />
-            <EventFact label="Format" value={event.mode} />
-          </div>
-        </section>
-
-        <section data-reveal className="detail-panel--briefsheet">
-          <p className="detail-section-label">Delivery checklist</p>
-          <ol className="detail-steps">
-            {instructionSteps(event.instructions).map((step) => (
-              <li key={step}>{step}</li>
-            ))}
-          </ol>
-          <p className="detail-section-label">Judging constraints</p>
-          <p>{event.rules}</p>
-          {event.prepDescription && <p className="detail-meta">Preparation: {event.prepDescription}</p>}
-          {schedule && <p className="detail-meta">Schedule: {schedule}</p>}
-          {event.venue && <p className="detail-meta">Venue: {event.venue}</p>}
-        </section>
-
-        <section data-reveal className="detail-panel--approval">
+      <div className="detail-content">
+        <div className="detail-fact-strip detail-fact-strip--summary">
+          <EventFact label="Duration" value={formatDuration(event.durationMinutes)} />
+          <EventFact label="Entry" value={event.participationType} />
+          <EventFact label="Format" value={event.mode} />
+        </div>
+        <EventDetailSections sections={eventDetailsContent[event.slug] ?? []} />
+        <section className="detail-panel detail-panel--actions">
           <p className="detail-section-label">Entry status</p>
           <p>{event.registrationOpen ? "Registration open" : "Registration closed"}</p>
           {authenticated ? (
@@ -94,6 +73,7 @@ export function UiBattleDetail({ data }: { data: EventDetailData }) {
             <Link href="/login" className="detail-register-link">Login to register</Link>
           )}
         </section>
+        <EventRoster players={registeredPlayers} />
       </div>
 
       <section data-reveal className="detail-announcements">

@@ -32,6 +32,7 @@ export type EventDetailData = {
   authenticated: boolean;
   registered: boolean;
   announcements: EventAnnouncement[];
+  registeredPlayers: { id: string; playerName: string }[];
 };
 
 export async function getEventDetailData(slug: string): Promise<EventDetailData | null> {
@@ -43,6 +44,14 @@ export async function getEventDetailData(slug: string): Promise<EventDetailData 
       where: { OR: [{ eventId: event.id }, { eventId: null }] },
       orderBy: { publishedAt: "desc" },
       take: 8,
+    })
+    .catch(() => []);
+
+  const registeredPlayers = await prisma.eventRegistration
+    .findMany({
+      where: { eventId: event.id, status: "active" },
+      select: { id: true, player: { select: { playerName: true } } },
+      orderBy: { registeredAt: "asc" },
     })
     .catch(() => []);
 
@@ -85,6 +94,10 @@ export async function getEventDetailData(slug: string): Promise<EventDetailData 
       title: item.title,
       body: item.body,
       publishedAt: item.publishedAt.toISOString(),
+    })),
+    registeredPlayers: registeredPlayers.map((registration) => ({
+      id: registration.id,
+      playerName: registration.player.playerName,
     })),
   };
 }

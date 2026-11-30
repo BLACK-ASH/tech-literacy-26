@@ -6,7 +6,10 @@ import gsap from "gsap";
 import { EventRegistration } from "@/components/event-registration";
 import { LackathonArt } from "@/components/public/event-art/lackathon-art";
 import { useScopedMotion } from "@/components/public/motion/use-scoped-motion";
-import { EventFact, instructionSteps } from "@/components/event-details/event-fact";
+import { EventFact } from "@/components/event-details/event-fact";
+import { EventDetailSections } from "./event-detail-sections";
+import { EventRoster } from "./event-roster";
+import { eventDetailsContent } from "@/lib/event-details-content";
 import { eventAccentStyle, getEventDesign } from "@/lib/event-design";
 import type { EventDetailData } from "@/lib/event-page-data";
 import { formatDuration } from "@/lib/home-content";
@@ -14,7 +17,7 @@ import { formatDuration } from "@/lib/home-content";
 export function LackathonDetail({ data }: { data: EventDetailData }) {
   const rootRef = useRef<HTMLElement>(null);
   const design = getEventDesign("lackathon")!;
-  const { event, authenticated, registered, announcements } = data;
+  const { event, authenticated, registered, announcements, registeredPlayers } = data;
   const teamEvent = event.participationType.toLowerCase().includes("team");
 
   useScopedMotion(rootRef, (media, root) => {
@@ -25,7 +28,7 @@ export function LackathonDetail({ data }: { data: EventDetailData }) {
         duration: 0.7,
         stagger: 0.09,
         ease: "power2.out",
-        scrollTrigger: { trigger: root, start: "top 75%", once: true },
+        scrollTrigger: { trigger: root, start: "top 75%", toggleActions: "play none none none" },
       });
       gsap.fromTo(
         root.querySelectorAll(".art-blueprint path"),
@@ -34,7 +37,7 @@ export function LackathonDetail({ data }: { data: EventDetailData }) {
           strokeDashoffset: 0,
           duration: 1.4,
           ease: "none",
-          scrollTrigger: { trigger: root, start: "top 70%", once: true },
+          scrollTrigger: { trigger: root, start: "top 70%", toggleActions: "play none none none" },
         },
       );
     });
@@ -57,37 +60,9 @@ export function LackathonDetail({ data }: { data: EventDetailData }) {
         <LackathonArt variant="detail" />
       </header>
 
-      <div className="detail-grid--blueprint">
-        <section data-reveal className="detail-panel detail-panel--build">
-          <p className="detail-panel__eyebrow">Build sequence</p>
-          <h2>From brief to demo</h2>
-          <ol className="detail-steps">
-            {instructionSteps(event.instructions).map((step) => (
-              <li key={step}>{step}</li>
-            ))}
-          </ol>
-          {teamEvent && (
-            <Link href="/dashboard/teams" className="detail-link">Manage your team →</Link>
-          )}
-        </section>
-
-        <section data-reveal className="detail-panel detail-panel--constraints">
-          <p className="detail-panel__eyebrow">Judging constraints</p>
-          <h2>Rules of the build</h2>
-          <p>{event.rules}</p>
-          {event.prepDescription && (
-            <p className="detail-highlight">{event.prepDescription}</p>
-          )}
-          {event.scheduleStart && (
-            <p className="detail-meta">
-              Scheduled {new Date(event.scheduleStart).toLocaleString("en-GB")}
-              {event.scheduleEnd ? ` — ${new Date(event.scheduleEnd).toLocaleString("en-GB")}` : ""}
-            </p>
-          )}
-          {event.venue && <p className="detail-meta">Venue {event.venue}</p>}
-        </section>
-
-        <section data-reveal className="detail-panel detail-panel--handoff">
+      <div className="detail-content">
+        <EventDetailSections sections={eventDetailsContent[event.slug] ?? []} />
+        <section className="detail-panel detail-panel--actions">
           <p className="detail-panel__eyebrow">Registration</p>
           <h2>Claim your slot</h2>
           <p className="detail-state">{event.registrationOpen ? "Registration open" : "Registration closed"}</p>
@@ -96,7 +71,11 @@ export function LackathonDetail({ data }: { data: EventDetailData }) {
           ) : (
             <Link href="/login" className="detail-login">Login to register</Link>
           )}
+          {teamEvent && (
+            <Link href="/dashboard/teams" className="detail-link">Manage your team →</Link>
+          )}
         </section>
+        <EventRoster players={registeredPlayers} />
       </div>
 
       <section className="detail-announcements detail-announcements--blueprint">

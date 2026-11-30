@@ -227,6 +227,106 @@
   font-size: 0.6875rem;
 }
 
+/* Shared readable article and public roster. Event art above stays distinct. */
+.detail-content {
+  display: grid;
+  gap: clamp(3rem, 6vw, 5rem);
+  max-width: 76rem;
+  margin-top: 3.5rem;
+}
+
+.event-detail-article {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3rem);
+  max-width: 68ch;
+  color: #fff;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+.event-detail-section {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.event-detail-section__heading {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.event-detail-section__paragraph,
+.event-detail-section__list {
+  max-width: 68ch;
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.event-detail-section__list {
+  display: grid;
+  gap: 0.6rem;
+  padding-left: 1.25rem;
+}
+
+.event-detail-section__list li::marker {
+  color: var(--event-accent);
+  font-family: var(--font-geist-mono), monospace;
+}
+
+.detail-fallback-meta {
+  color: var(--event-accent);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.event-roster {
+  border-top: 1px solid rgb(255 255 255 / 12%);
+  padding-top: 2rem;
+}
+
+.event-roster__heading {
+  margin: 0;
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.event-roster > p {
+  max-width: 60ch;
+  margin: 0.75rem 0 0;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.event-roster__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.event-roster__name {
+  border: 1px solid color-mix(in srgb, var(--event-accent) 45%, transparent);
+  border-radius: 999px;
+  padding: 0.5rem 0.9rem;
+  color: var(--event-accent);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+}
+
+.event-roster__empty {
+  margin-top: 1.25rem;
+  color: var(--text-secondary);
+}
+
 /* 01 — terminal */
 .event-detail--terminal .detail-hero,
 .event-detail--signal .detail-hero,
@@ -464,6 +564,29 @@
 
 .detail-announcements--blueprint ul {
   grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+}
+
+@media (max-width: 390px) {
+  .event-detail {
+    padding-inline: 1rem;
+  }
+
+  .event-detail-article {
+    font-size: 1rem;
+  }
+
+  .event-detail-section__heading {
+    font-size: 1.3rem;
+  }
+
+  .event-roster__list {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .event-roster__name {
+    width: 100%;
+  }
 }
 
 @media (max-width: 900px) {

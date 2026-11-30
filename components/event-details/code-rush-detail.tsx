@@ -9,11 +9,14 @@ import { useScopedMotion } from "@/components/public/motion/use-scoped-motion";
 import { eventAccentStyle, getEventDesign } from "@/lib/event-design";
 import { formatDuration } from "@/lib/home-content";
 import type { EventDetailData } from "@/lib/event-page-data";
-import { EventFact, instructionSteps } from "./event-fact";
+import { EventFact } from "./event-fact";
+import { EventDetailSections } from "./event-detail-sections";
+import { EventRoster } from "./event-roster";
+import { eventDetailsContent } from "@/lib/event-details-content";
 
 export function CodeRushDetail({ data }: { data: EventDetailData }) {
   const rootRef = useRef<HTMLElement>(null);
-  const { event, authenticated, registered, announcements } = data;
+  const { event, authenticated, registered, announcements, registeredPlayers } = data;
   const design = getEventDesign("code-rush")!;
 
   useScopedMotion(rootRef, (media, root) => {
@@ -24,7 +27,7 @@ export function CodeRushDetail({ data }: { data: EventDetailData }) {
         duration: 0.7,
         stagger: 0.08,
         ease: "power2.out",
-        scrollTrigger: { trigger: root, start: "top 78%", once: true },
+        scrollTrigger: { trigger: root, start: "top 78%", toggleActions: "play none none none" },
       });
       gsap.fromTo(
         root.querySelectorAll(".art-code-fragments text"),
@@ -35,7 +38,7 @@ export function CodeRushDetail({ data }: { data: EventDetailData }) {
           duration: 0.6,
           stagger: 0.1,
           ease: "none",
-          scrollTrigger: { trigger: root, start: "top 70%", once: true },
+          scrollTrigger: { trigger: root, start: "top 70%", toggleActions: "play none none none" },
         },
       );
     });
@@ -64,24 +67,8 @@ export function CodeRushDetail({ data }: { data: EventDetailData }) {
         </div>
       </header>
 
-      <div className="detail-grid detail-grid--terminal">
-        <section className="detail-panel detail-panel--console">
-          <h2>Run sheet</h2>
-          <ol>
-            {instructionSteps(event.instructions).map((step) => <li key={step}>{step}</li>)}
-          </ol>
-        </section>
-        <section className="detail-panel detail-panel--rules">
-          <h2>Execution rules</h2>
-          <p>{event.rules}</p>
-          {event.prepDescription && <p className="detail-prep">{event.prepDescription}</p>}
-          {(event.scheduleStart || event.venue) && (
-            <p className="detail-meta">
-              {event.scheduleStart && <span>{new Date(event.scheduleStart).toLocaleString()}</span>}
-              {event.venue && <span>{event.venue}</span>}
-            </p>
-          )}
-        </section>
+      <div className="detail-content">
+        <EventDetailSections sections={eventDetailsContent[event.slug] ?? []} />
         <section className="detail-panel detail-panel--actions">
           <h2>Enter the arena</h2>
           {authenticated ? (
@@ -90,6 +77,7 @@ export function CodeRushDetail({ data }: { data: EventDetailData }) {
             <Link href="/login" className="detail-action">Login to register</Link>
           )}
         </section>
+        <EventRoster players={registeredPlayers} />
       </div>
 
       <section className="detail-announcements">

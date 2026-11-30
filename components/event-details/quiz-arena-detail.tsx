@@ -9,11 +9,14 @@ import { useScopedMotion } from "@/components/public/motion/use-scoped-motion";
 import { eventAccentStyle, getEventDesign } from "@/lib/event-design";
 import { formatDuration } from "@/lib/home-content";
 import type { EventDetailData } from "@/lib/event-page-data";
-import { EventFact, instructionSteps } from "./event-fact";
+import { EventFact } from "./event-fact";
+import { EventDetailSections } from "./event-detail-sections";
+import { EventRoster } from "./event-roster";
+import { eventDetailsContent } from "@/lib/event-details-content";
 
 export function QuizArenaDetail({ data }: { data: EventDetailData }) {
   const rootRef = useRef<HTMLElement>(null);
-  const { event, authenticated, registered, announcements } = data;
+  const { event, authenticated, registered, announcements, registeredPlayers } = data;
   const design = getEventDesign("tech-quiz-arena")!;
 
   useScopedMotion(rootRef, (media, root) => {
@@ -24,12 +27,12 @@ export function QuizArenaDetail({ data }: { data: EventDetailData }) {
         duration: 0.6,
         stagger: 0.07,
         ease: "power2.out",
-        scrollTrigger: { trigger: root, start: "top 78%", once: true },
+        scrollTrigger: { trigger: root, start: "top 78%", toggleActions: "play none none none" },
       });
       gsap.fromTo(
         root.querySelectorAll(".art-pulse"),
         { scale: 0.7, opacity: 0.9 },
-        { scale: 1.2, opacity: 0, duration: 0.8, stagger: 0.2, ease: "power1.out", scrollTrigger: { trigger: root, start: "top 70%", once: true } },
+        { scale: 1.2, opacity: 0, duration: 0.8, stagger: 0.2, ease: "power1.out", scrollTrigger: { trigger: root, start: "top 70%", toggleActions: "play none none none" } },
       );
     });
   });
@@ -52,24 +55,8 @@ export function QuizArenaDetail({ data }: { data: EventDetailData }) {
         <QuizArenaArt variant="detail" />
       </header>
 
-      <div className="detail-grid detail-grid--signal">
-        <section className="detail-panel detail-panel--broadcast">
-          <h2>On air</h2>
-          <ol>
-            {instructionSteps(event.instructions).map((step) => <li key={step}>{step}</li>)}
-          </ol>
-        </section>
-        <section className="detail-panel detail-panel--rules">
-          <h2>Broadcast rules</h2>
-          <p>{event.rules}</p>
-          {event.prepDescription && <p className="detail-prep">{event.prepDescription}</p>}
-          {(event.scheduleStart || event.venue) && (
-            <p className="detail-meta">
-              {event.scheduleStart && <span>{new Date(event.scheduleStart).toLocaleString()}</span>}
-              {event.venue && <span>{event.venue}</span>}
-            </p>
-          )}
-        </section>
+      <div className="detail-content">
+        <EventDetailSections sections={eventDetailsContent[event.slug] ?? []} />
         <section className="detail-panel detail-panel--actions">
           <p className="detail-state">{event.registrationOpen ? "REGISTRATION OPEN" : "REGISTRATION CLOSED"}</p>
           {authenticated ? (
@@ -78,6 +65,7 @@ export function QuizArenaDetail({ data }: { data: EventDetailData }) {
             <Link href="/login" className="detail-action">Login to register</Link>
           )}
         </section>
+        <EventRoster players={registeredPlayers} />
       </div>
 
       <section className="detail-announcements detail-announcements--signal">

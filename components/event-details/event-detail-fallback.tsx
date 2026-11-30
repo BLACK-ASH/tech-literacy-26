@@ -2,38 +2,27 @@ import Link from "next/link";
 import { Card } from "@/components/ui";
 import { EventRegistration } from "@/components/event-registration";
 import { formatDuration } from "@/lib/home-content";
+import { eventDetailsContent } from "@/lib/event-details-content";
+import { EventDetailSections } from "./event-detail-sections";
+import { EventRoster } from "./event-roster";
 import type { EventDetailData } from "@/lib/event-page-data";
 
 export function EventDetailFallback({ data }: { data: EventDetailData }) {
-  const { event, authenticated, registered, announcements } = data;
+  const { event, authenticated, registered, announcements, registeredPlayers } = data;
 
   return (
     <main className="mx-auto max-w-4xl px-6 py-12" data-detail={event.slug}>
       <h1 className="text-3xl font-bold">{event.name}</h1>
       <p className="mt-2 text-text-secondary">{event.category}</p>
-      <div className="mt-6 grid gap-4">
-        <Card>
-          <p className="text-sm">{event.description}</p>
-          <p className="mt-2 text-sm text-text-secondary">
-            {formatDuration(event.durationMinutes)} · {event.mode} · {event.participationType}
-          </p>
-          {event.prepDescription && <p className="mt-2 text-sm text-text-secondary">{event.prepDescription}</p>}
-          {event.venue && <p className="mt-2 text-sm text-text-secondary">Venue: {event.venue}</p>}
-          {event.scheduleStart && (
-            <p className="mt-2 text-sm text-text-secondary">
-              Schedule: {new Date(event.scheduleStart).toLocaleString()} –{" "}
-              {event.scheduleEnd ? new Date(event.scheduleEnd).toLocaleString() : "TBA"}
-            </p>
-          )}
-          {event.rules && <p className="mt-4 whitespace-pre-wrap text-sm text-text-secondary">{event.rules}</p>}
-          {event.instructions && <p className="mt-4 whitespace-pre-wrap text-sm text-text-secondary">{event.instructions}</p>}
-        </Card>
+      <div className="detail-content">
+        <p className="detail-fallback-meta text-sm text-text-secondary">
+          {formatDuration(event.durationMinutes)} · {event.mode} · {event.participationType}
+        </p>
+        <EventDetailSections sections={eventDetailsContent[event.slug] ?? []} />
         {event.participationType.toLowerCase().includes("team") && (
-          <Card>
-            <Link href="/dashboard/teams" className="text-sm font-semibold text-accent-highlight">
-              Manage team
-            </Link>
-          </Card>
+          <Link href="/dashboard/teams" className="text-sm font-semibold text-accent-highlight">
+            Manage team
+          </Link>
         )}
         <Card>
           <p className="text-sm">{event.registrationOpen ? "Registration is open." : "Registration Closed"}</p>
@@ -62,6 +51,7 @@ export function EventDetailFallback({ data }: { data: EventDetailData }) {
             </ul>
           )}
         </Card>
+        <EventRoster players={registeredPlayers} />
       </div>
     </main>
   );
