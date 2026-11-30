@@ -117,3 +117,14 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+## Deployment agent instructions
+
+When handing work off for deployment, always include explicit instructions for the deploy agent/operator. Do not assume the deploy host has the correct env or data.
+
+Include, as applicable:
+- **Code**: `git pull origin main` (or the target branch) on the deploy host; rebuild/restart containers/services (`docker compose up -d --build db app` for this repo’s default profile).
+- **Environment**: refresh the deploy host `.env` from the current `.env.example`/`.env.docker.example` as needed. Call out any changed/required vars. Never paste secrets; name the vars only. Confirm the deploy agent is not reusing a stale env file or cached container env.
+- **Database**: run `npx prisma migrate deploy` if not handled by startup; run `npm run db:seed` when event/content seed data may be missing or changed (seed is idempotent/upsert). State which DB/instance it targets.
+- **Verification**: give concrete checks - health endpoint, key pages, expected counts/copy, and any feature-specific smoke test.
+- **Scope/risk**: note if arena/Judge0/profile services are excluded, and any data-destructive action to avoid.
