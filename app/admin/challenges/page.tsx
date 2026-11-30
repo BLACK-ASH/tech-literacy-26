@@ -92,10 +92,15 @@ export default async function AdminChallengesPage({
       }))
     : [{ kind: "", input: "", expectedOutput: "" }];
   const editingOptions = optionTexts(selectedQuestion?.options);
-  const optionValues = [0, 1, 2, 3].map((index) => editingOptions[index] ?? "");
+  const optionRows = editingOptions.length ? editingOptions : [""];
   const currentCorrect = String(selectedQuestion?.correctOption ?? "");
   const correctIndex = editingOptions.indexOf(currentCorrect);
-  const correctValue = correctIndex >= 0 ? "ABCD"[correctIndex] : currentCorrect;
+  const correctValue =
+    correctIndex >= 0
+      ? `option:${correctIndex}`
+      : currentCorrect
+        ? `raw:${currentCorrect}`
+        : "";
   const challengeTypeOptions = [...new Set([...challengeTypes, selectedChallenge?.type])]
     .filter((value): value is string => Boolean(value));
   const difficultyOptions = [...new Set([...difficultyLevels, selectedChallenge?.difficulty])]
@@ -159,6 +164,9 @@ export default async function AdminChallengesPage({
             <Input name="order" type="number" defaultValue={selectedChallenge.order} />
             <textarea name="description" defaultValue={selectedChallenge.description} className={textareaClass} />
             <p className="text-sm text-text-secondary">Test cases (kind / input / expected output)</p>
+            <label className="flex items-center gap-2 text-sm">
+              <input type="checkbox" name="replaceTestCases" defaultChecked /> Replace test cases with the rows below
+            </label>
             {editingCases.map((testCase, index) => (
               <div key={index} className="grid gap-2 md:grid-cols-3">
                 <Input name={`testKind${index + 1}`} defaultValue={testCase.kind} placeholder="Kind" />
@@ -168,17 +176,7 @@ export default async function AdminChallengesPage({
             ))}
             <details>
               <summary className="cursor-pointer text-sm text-text-secondary">Advanced: raw test case JSON fallback</summary>
-              <textarea
-                name="testCases"
-                defaultValue={JSON.stringify(
-                  selectedChallenge.testCases.map(({ kind, input, expectedOutput, weight, order }) => ({
-                    kind, input, expectedOutput, weight, order,
-                  })),
-                  null,
-                  2,
-                )}
-                className={textareaClass}
-              />
+              <textarea name="testCases" placeholder='[{"kind":"public","input":"...","expectedOutput":"..."}]' className={textareaClass} />
             </details>
             <Button type="submit">Save Challenge</Button>
           </form>
@@ -205,7 +203,9 @@ export default async function AdminChallengesPage({
           ))}
           <select name="correctOption" className={selectClass} required>
             <option value="">Select correct option</option>
-            {["A", "B", "C", "D"].map((letter) => <option key={letter} value={letter}>Option {letter}</option>)}
+            {[0, 1, 2, 3].map((index) => (
+              <option key={index} value={`option:${index}`}>Option {index + 1}</option>
+            ))}
           </select>
           <Input name="points" placeholder="Points" type="number" defaultValue={1} />
           <Input name="order" placeholder="Order" type="number" defaultValue={0} />
@@ -226,15 +226,17 @@ export default async function AdminChallengesPage({
               {eventOptions}
             </select>
             <textarea name="text" defaultValue={selectedQuestion.text} required className={textareaClass} />
-            {optionValues.map((option, index) => (
+            {optionRows.map((option, index) => (
               <Input key={index} name={`option${index + 1}`} defaultValue={option} placeholder={`Option ${index + 1}`} />
             ))}
             <select name="correctOption" className={selectClass} defaultValue={correctValue} required>
               <option value="">Select correct option</option>
-              {["A", "B", "C", "D"].map((letter, index) => (
-                <option key={letter} value={letter}>{letter}{optionValues[index] ? ` — ${optionValues[index]}` : ""}</option>
+              {optionRows.map((option, index) => (
+                <option key={index} value={`option:${index}`}>{`Option ${index + 1}`}{option ? ` — ${option}` : ""}</option>
               ))}
-              {correctIndex < 0 && currentCorrect && <option value={currentCorrect}>{currentCorrect} (current)</option>}
+              {correctIndex < 0 && currentCorrect && (
+                <option value={`raw:${currentCorrect}`}>{currentCorrect} (current)</option>
+              )}
             </select>
             <Input name="points" type="number" defaultValue={selectedQuestion.points} />
             <Input name="order" type="number" defaultValue={selectedQuestion.order} />

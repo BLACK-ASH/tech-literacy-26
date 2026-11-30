@@ -12,6 +12,7 @@ import { buildStartAnnouncement, writeStartAnnouncement } from "@/lib/session-st
 import {
   parseChallengeTestCases,
   parseQuizFormFields,
+  testCasesForReplace,
 } from "@/lib/admin-challenge-form";
 
 async function adminOrThrow() {
@@ -238,7 +239,7 @@ export async function updateChallengeAction(formData: FormData) {
   if (!challenge) throw new Error("Challenge not found");
   const title = str(formData, "title");
   if (!title) throw new Error("title required");
-  const testCases = parseChallengeTestCases(formData);
+  const testCases = testCasesForReplace(formData);
   const data = {
     eventId: str(formData, "eventId") || challenge.eventId,
     title,
@@ -250,14 +251,17 @@ export async function updateChallengeAction(formData: FormData) {
   };
   await prisma.$transaction(async (tx) => {
     await tx.challenge.update({ where: { id }, data });
-    if (testCases.length) {
+    if (testCases !== null) {
       await tx.testCase.deleteMany({ where: { challengeId: id } });
       for (const testCase of testCases) {
         await tx.testCase.create({ data: { ...testCase, challengeId: id } });
       }
     }
   });
-  await auditLog(admin.user.id, "challenge.update", "Challenge", id, { ...data, testCases: testCases.length });
+  await auditLog(admin.user.id, "challenge.update", "Challenge", id, {
+    ...data,
+    testCases: testCases === null ? "preserved" : testCases.length,
+  });
   revalidatePath("/admin/challenges");
 }
 

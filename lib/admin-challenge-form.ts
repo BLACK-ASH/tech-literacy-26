@@ -47,7 +47,14 @@ export function parseQuizFormFields(formData: FormData): {
   options: string[];
   correctOption: string;
 } {
-  const structured = [1, 2, 3, 4].map((index) => value(formData, `option${index}`));
+  const indexes = [
+    ...new Set(
+      Array.from(formData.keys())
+        .map((key) => /^option(\d+)$/.exec(key)?.[1])
+        .filter((index): index is string => Boolean(index)),
+    ),
+  ].sort((a, b) => Number(a) - Number(b));
+  const structured = indexes.map((index) => value(formData, `option${index}`));
   const raw = value(formData, "options");
   let options = structured.filter(Boolean);
   if (!options.length) {
@@ -59,6 +66,13 @@ export function parseQuizFormFields(formData: FormData): {
     }
   }
   const correct = value(formData, "correctOption");
+  if (correct.startsWith("option:")) {
+    const index = Number(correct.slice("option:".length));
+    return { options, correctOption: options[index] ?? correct };
+  }
+  if (correct.startsWith("raw:")) {
+    return { options, correctOption: correct.slice("raw:".length) };
+  }
   const letter = ["a", "b", "c", "d"].indexOf(correct.toLowerCase());
   return { options, correctOption: (letter >= 0 ? options[letter] : "") || correct };
 }
@@ -100,4 +114,8 @@ export function parseChallengeTestCases(formData: FormData): TestCaseInput[] {
       order: Number(row.order) || index,
     };
   });
+}
+
+export function testCasesForReplace(formData: FormData): TestCaseInput[] | null {
+  return formData.has("replaceTestCases") ? parseChallengeTestCases(formData) : null;
 }

@@ -6,6 +6,7 @@ import {
   scoringFormValues,
   parseQuizFormFields,
   parseChallengeTestCases,
+  testCasesForReplace,
 } from "../lib/admin-challenge-form";
 
 const read = (rel: string) => readFileSync(new URL(rel, import.meta.url), "utf8");
@@ -234,4 +235,58 @@ test("no event create/delete markers and bulk import API remains intact", () => 
   assert.match(bulkImport, /challenge\.create/);
   assert.match(bulkImport, /quizQuestion\.create/);
   assert.match(bulkImport, /typingPassage\.create/);
+});
+
+test("runtime: five structured quiz options keep the exact fifth correct option", () => {
+  const data = form({
+    option1: "Alpha",
+    option2: "Bravo",
+    option3: "Charlie",
+    option4: "Delta",
+    option5: "Echo",
+    correctOption: "option:4",
+    options: JSON.stringify(["legacy"]),
+  });
+  assert.deepEqual(parseQuizFormFields(data), {
+    options: ["Alpha", "Bravo", "Charlie", "Delta", "Echo"],
+    correctOption: "Echo",
+  });
+});
+
+test("runtime: raw sentinel preserves an A-D correct option that is not option text", () => {
+  assert.deepEqual(
+    parseQuizFormFields(form({ option1: "Alpha", option2: "Bravo", correctOption: "raw:A" })),
+    { options: ["Alpha", "Bravo"], correctOption: "A" },
+  );
+  assert.equal(
+    parseQuizFormFields(form({ option1: "Alpha", correctOption: "raw:raw:A" })).correctOption,
+    "raw:A",
+  );
+});
+
+test("runtime: replace marker distinguishes submitted-empty from absent test cases", () => {
+  assert.equal(testCasesForReplace(form({})), null, "no marker preserves existing cases");
+  assert.deepEqual(testCasesForReplace(form({ replaceTestCases: "on" })), [], "explicit empty replaces with none");
+  assert.deepEqual(
+    testCasesForReplace(
+      form({
+        replaceTestCases: "on",
+        testKind1: "public",
+        testInput1: "1",
+        testExpected1: "2",
+        testCases: JSON.stringify([{ input: "ignored" }]),
+      }),
+    ),
+    [{ kind: "public", input: "1", expectedOutput: "2", weight: 1, order: 0 }],
+    "structured rows still win when replacement is requested",
+  );
+});
+
+test("quiz edit renders one row per stored option with collision-free values", () => {
+  assert.ok(page.includes("name={`option${index + 1}`}"), "edit rows are generated per stored option");
+  assert.ok(page.includes("value={`option:${index}`}"), "correct option values are index-based");
+  assert.ok(page.includes("value={`raw:${currentCorrect}`}"), "custom correct option uses a raw sentinel");
+  assert.match(page, /name="replaceTestCases"/, "challenge edit submits an explicit replace marker");
+  assert.match(actions, /testCasesForReplace\(formData\)/, "update action reads the replace marker");
+  assert.match(actions, /if \(testCases !== null\)/, "explicit empty replaces instead of skipping");
 });
