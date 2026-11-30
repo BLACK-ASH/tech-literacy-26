@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import test from "node:test";
+import { mock, test } from "node:test";
+import { createParticipantPostHandler } from "../app/api/admin/sessions/[id]/participants/route";
 import {
   decideParticipantAdmission,
   parseParticipantIdentity,
@@ -14,6 +15,155 @@ function source(rel: string) {
 const route = source("../app/api/admin/sessions/[id]/participants/route.ts");
 const controlRoom = source("../components/admin/session-control-room.tsx");
 const monitor = source("../lib/admin-session-monitor.ts");
+
+// --- Runtime handler tests with injected dependencies ---
+
+type HandlerDeps = Parameters<typeof createParticipantPostHandler>[0];
+const routeContext = { params: Promise.resolve({ id: "s1" }) };
+
+function participantRequest(body: unknown = { rollNumber: "R1" }) {
+  return new Request("http://localhost/api/admin/sessions/s1/participants", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify(body),
+  });
+}
+
+type FixtureOptions = {
+  admin?: boolean;
+  sessionStatus?: string;
+  profile?: { id: string } | null;
+  registration?: { id: string; status: string } | null;
+  existingParticipant?: { id: string; status: string } | null;
+};
+
+function fixture(options: FixtureOptions = {}) {
+  const sessionFind = mock.fn(async () => ({
+    id: "s1",
+    eventId: "e1",
+    status: options.sessionStatus ?? "created",
+    passCode: "1234",
+    durationSeconds: 300,
+    remainingSeconds: 300,
+    createdBy: "admin1",
+    createdAt: new Date(),
+    startedAt: null,
+    pausedAt: null,
+    endedAt: null,
+  }));
+  const profileFind = mock.fn(async () => (
+    options.profile === undefined ? { id: "pl1", rollNumber: "R1" } : options.profile
+  ));
+  const registrationFind = mock.fn(async () => (
+    options.registration === undefined ? { id: "reg1", status: "active" } : options.registration
+  ));
+  const participantFind = mock.fn(async () => options.existingParticipant ?? null);
+  const participantCreate = mock.fn(async () => ({
+    id: "sp1",
+    sessionId: "s1",
+    playerId: "pl1",
+    status: options.sessionStatus === "live" || options.sessionStatus === "paused" ? "active" : "joined",
+    joinedAt: new Date(),
+  }));
+  const audit = mock.fn(async (...args: unknown[]) => {
+    void args;
+  });
+  const prisma = {
+    session: { findUnique: sessionFind },
+    playerProfile: { findUnique: profileFind },
+    eventRegistration: {
+      findUnique: registrationFind,
+      create: mock.fn(async () => ({ id: "reg2" })),
+      update: mock.fn(async () => ({ id: "reg1" })),
+    },
+    user: { findUnique: mock.fn(async () => ({ id: "u1" })), create: mock.fn(async () => ({ id: "u1" })) },
+    sessionParticipant: { findUnique: participantFind, create: participantCreate },
+  } as unknown as HandlerDeps["prisma"];
+  const deps: HandlerDeps = {
+    requireAdmin: async () => (options.admin === false ? null : { user: { id: "admin1" } }),
+    prisma,
+    auditLog: audit as unknown as HandlerDeps["auditLog"],
+  };
+  return { deps, sessionFind, profileFind, registrationFind, participantFind, participantCreate, audit };
+}
+
+test("runtime: auth failure is 403 before body parsing or any Prisma read", async () => {
+  const f = fixture({ admin: false });
+  const parse = mock.fn(() => {
+    throw new Error("body was parsed");
+  });
+  const request = { json: parse } as unknown as Request;
+
+  const res = await createParticipantPostHandler(f.deps)(request, routeContext);
+
+  assert.equal(res.status, 403);
+  assert.deepEqual(await res.json(), { error: "Forbidden" });
+  assert.equal(parse.mock.calls.length, 0, "request body was never parsed");
+  assert.equal(f.sessionFind.mock.calls.length, 0, "no session read");
+  assert.equal(f.profileFind.mock.calls.length, 0, "no profile read");
+  assert.equal(f.audit.mock.calls.length, 0, "no audit write");
+});
+
+test("runtime: eligible registered player is added with mapped status and one audit", async () => {
+  const f = fixture({ profile: { id: "pl1" }, registration: { id: "reg1", status: "active" } });
+
+  const res = await createParticipantPostHandler(f.deps)(participantRequest(), routeContext);
+
+  assert.equal(res.status, 201);
+  const body = await res.json();
+  assert.equal(body.duplicate, false);
+  assert.equal(body.participant.id, "sp1");
+  assert.equal(body.participant.status, "joined");
+  assert.equal(f.participantCreate.mock.calls.length, 1);
+  assert.equal(f.audit.mock.calls.length, 1);
+  const args = f.audit.mock.calls[0].arguments;
+  assert.equal(args[1], "session.participant.add");
+  assert.equal(args[3], "s1");
+  assert.deepEqual(args[4], {
+    sessionId: "s1",
+    playerId: "pl1",
+    actorId: "admin1",
+    walkIn: false,
+    status: "joined",
+  });
+});
+
+test("runtime: duplicate participant returns 200 with no second row or audit", async () => {
+  const f = fixture({ existingParticipant: { id: "sp-existing", status: "joined" } });
+
+  const res = await createParticipantPostHandler(f.deps)(participantRequest(), routeContext);
+
+  assert.equal(res.status, 200);
+  assert.deepEqual(await res.json(), {
+    participant: { id: "sp-existing", status: "joined" },
+    duplicate: true,
+  });
+  assert.equal(f.participantCreate.mock.calls.length, 0);
+  assert.equal(f.audit.mock.calls.length, 0);
+});
+
+test("runtime: identified unregistered player without walk-in data is 403 NOT_REGISTERED", async () => {
+  const f = fixture({ profile: { id: "pl1" }, registration: null });
+
+  const res = await createParticipantPostHandler(f.deps)(participantRequest(), routeContext);
+
+  assert.equal(res.status, 403);
+  assert.deepEqual(await res.json(), { error: "Not registered for this event", code: "NOT_REGISTERED" });
+  assert.equal(f.participantFind.mock.calls.length, 0, "no participant lookup");
+  assert.equal(f.participantCreate.mock.calls.length, 0);
+  assert.equal(f.audit.mock.calls.length, 0);
+});
+
+test("runtime: ended session is 409 SESSION_ENDED before identity checks", async () => {
+  const f = fixture({ sessionStatus: "ended" });
+
+  const res = await createParticipantPostHandler(f.deps)(participantRequest(), routeContext);
+
+  assert.equal(res.status, 409);
+  assert.deepEqual(await res.json(), { error: "Session has ended", code: "SESSION_ENDED" });
+  assert.equal(f.profileFind.mock.calls.length, 0, "no profile lookup");
+  assert.equal(f.audit.mock.calls.length, 0);
+});
 
 // --- Pure eligibility / validation logic ---
 
@@ -78,12 +228,12 @@ test("admission prefers an active registration, then explicit walk-in, then reje
 
 test("participant route is admin-only before any data access or body validation", () => {
   assert.ok(route.includes("export async function POST"), "route exports POST");
-  const auth = route.indexOf("requireAdmin");
+  const auth = route.indexOf("const admin = await requireAdmin();");
   const body = route.indexOf("request.json");
-  const db = route.indexOf("prisma.");
+  const db = route.indexOf("await prisma.session.findUnique");
   assert.ok(auth !== -1, "route calls requireAdmin");
-  assert.ok(body !== -1 && auth < body, "auth check precedes body validation");
-  assert.ok(db !== -1 && auth < db, "auth check precedes any data access");
+  assert.ok(body !== -1 && auth < body, "auth call precedes body validation");
+  assert.ok(db !== -1 && auth < db, "auth call precedes any data access");
   assert.match(route, /params: Promise<\{ id: string \}>/, "dynamic params are async in Next.js 16");
   assert.ok(route.includes("await params"), "params awaited before use");
 });
