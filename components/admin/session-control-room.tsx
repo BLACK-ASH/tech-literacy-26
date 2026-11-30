@@ -24,6 +24,16 @@ export function formatRemaining(seconds: number): string {
   return `${m}:${String(s).padStart(2, "0")}`;
 }
 
+export function liveScoreSummary(rows: Array<{ score: number }>) {
+  let total = 0;
+  let highest = 0;
+  for (const row of rows) {
+    total += row.score;
+    highest = Math.max(highest, row.score);
+  }
+  return { total, highest };
+}
+
 type MonitorPayload = {
   session: {
     id: string;
@@ -227,6 +237,7 @@ export function SessionControlRoom({ sessionId }: { sessionId: string }) {
   const announcements = data?.announcements ?? [];
   const activity = data?.activity ?? [];
   const totals = data?.totals;
+  const activeScores = liveScoreSummary(participants?.active ?? []);
 
   const canStart = session?.status === "created" || session?.status === "waiting";
   const canPause = session?.status === "live";
@@ -292,7 +303,7 @@ export function SessionControlRoom({ sessionId }: { sessionId: string }) {
         )}
       </div>
 
-      {stopConfirm && (
+      {stopConfirm && session?.status !== "ended" && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
           <div className="app-stage__dialog rounded-lg border border-white/20 bg-background-secondary p-6 w-full max-w-md">
             <p className="app-stage__eyebrow text-text-secondary uppercase text-xs tracking-wider mb-1">
@@ -308,7 +319,10 @@ export function SessionControlRoom({ sessionId }: { sessionId: string }) {
               <Button type="button" onClick={() => setStopConfirm(null)}>
                 Cancel
               </Button>
-              <form action={stopSessionAction}>
+              <form action={async (formData) => {
+                await stopSessionAction(formData);
+                setStopConfirm(null);
+              }}>
                 <input type="hidden" name="id" value={stopConfirm.id} />
                 <input type="hidden" name="confirm" value="on" />
                 <Button type="submit">Yes, end session</Button>
@@ -379,6 +393,16 @@ export function SessionControlRoom({ sessionId }: { sessionId: string }) {
 
         {/* Activity / announcements panel */}
         <div className="md:col-span-2 space-y-4">
+          <Card className="space-y-2">
+            <h2 className="mb-3 text-lg font-semibold">Live scores</h2>
+            <p className="text-sm text-text-secondary">
+              Active total: <span className="font-mono text-text-primary">{activeScores.total}</span>
+            </p>
+            <p className="text-sm text-text-secondary">
+              Highest active: <span className="font-mono text-text-primary">{activeScores.highest}</span>
+            </p>
+          </Card>
+
           <Card className="space-y-3">
             <h2 className="mb-3 text-lg font-semibold">Activity</h2>
             {activity.length === 0 ? (

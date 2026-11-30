@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   formatRemaining,
+  liveScoreSummary,
   pollingIntervalMs,
   statusLabel,
 } from "../components/admin/session-control-room";
@@ -32,6 +33,14 @@ test("statusLabel capitalizes a session status", () => {
   assert.equal(statusLabel("live"), "Live");
   assert.equal(statusLabel("paused"), "Paused");
   assert.equal(statusLabel("ended"), "Ended");
+});
+
+test("liveScoreSummary totals and ranks active scores", () => {
+  assert.deepEqual(liveScoreSummary([{ score: 10 }, { score: 25 }, { score: 0 }]), {
+    total: 35,
+    highest: 25,
+  });
+  assert.deepEqual(liveScoreSummary([]), { total: 0, highest: 0 });
 });
 
 // --- Source-structure tests (no React renderer available in this environment) ---
@@ -148,6 +157,32 @@ test("stop confirms with a consequence summary", () => {
 test("control room has an activity and score panel", () => {
   assert.ok(controlRoom.includes("activity"), "control room renders activity panel");
   assert.ok(controlRoom.includes("score"), "control room renders score panel");
+});
+
+test("control room renders an aggregate live-score panel from monitor data", () => {
+  assert.ok(controlRoom.includes("Live scores"), "aggregate score panel is labeled");
+  assert.match(
+    controlRoom,
+    /liveScoreSummary\(participants\?\.active \?\? \[\]\)/,
+    "aggregate panel derives from existing active monitor rows",
+  );
+  assert.ok(
+    controlRoom.includes("Active total") && controlRoom.includes("Highest active"),
+    "panel shows total and highest active scores",
+  );
+});
+
+test("stop dialog closes after confirmation and when the session is already ended", () => {
+  assert.match(
+    controlRoom,
+    /stopSessionAction\(formData\)[\s\S]{0,120}setStopConfirm\(null\)/,
+    "confirming dismisses the dialog once the action resolves",
+  );
+  assert.match(
+    controlRoom,
+    /\{stopConfirm && session\?\.status !== "ended"/,
+    "dialog is absent once polling reports an ended session",
+  );
 });
 
 test("control room has announcement composer and history", () => {
