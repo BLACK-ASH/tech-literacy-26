@@ -9,6 +9,10 @@ import { computeSessionResults } from "@/lib/results";
 import { lockTeamsForEvent } from "@/lib/teams";
 import { scoringConfigSchema, validationError } from "@/lib/validation";
 import { buildStartAnnouncement, writeStartAnnouncement } from "@/lib/session-start-announcement";
+import {
+  parseChallengeTestCases,
+  parseQuizFormFields,
+} from "@/lib/admin-challenge-form";
 
 async function adminOrThrow() {
   const admin = await requireAdmin();
@@ -197,16 +201,7 @@ export async function createChallengeAction(formData: FormData) {
   const eventId = str(formData, "eventId");
   const title = str(formData, "title");
   if (!eventId || !title) throw new Error("eventId and title required");
-  let testCases: Array<Record<string, unknown>> = [];
-  const raw = str(formData, "testCases");
-  if (raw) {
-    try {
-      const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed)) testCases = parsed;
-    } catch {
-      throw new Error("testCases must be JSON array");
-    }
-  }
+  const testCases = parseChallengeTestCases(formData);
   const challenge = await prisma.challenge.create({
     data: {
       eventId,
@@ -217,17 +212,7 @@ export async function createChallengeAction(formData: FormData) {
       points: Number(str(formData, "points")) || 100,
       order: Number(str(formData, "order")) || 0,
       content: {},
-      testCases: testCases.length
-        ? {
-            create: testCases.map((tc, index) => ({
-              kind: typeof tc.kind === "string" ? tc.kind : "public",
-              input: String(tc.input ?? ""),
-              expectedOutput: String(tc.expectedOutput ?? ""),
-              weight: Number(tc.weight) || 1,
-              order: Number(tc.order) || index,
-            })),
-          }
-        : undefined,
+      testCases: testCases.length ? { create: testCases } : undefined,
     },
   });
   await auditLog(admin.user.id, "challenge.create", "Challenge", challenge.id, { eventId, title });
@@ -245,26 +230,49 @@ export async function deleteChallengeAction(formData: FormData) {
   revalidatePath("/admin/challenges");
 }
 
+export async function updateChallengeAction(formData: FormData) {
+  const admin = await adminOrThrow();
+  const id = str(formData, "id");
+  if (!id) throw new Error("id required");
+  const challenge = await prisma.challenge.findUnique({ where: { id } });
+  if (!challenge) throw new Error("Challenge not found");
+  const title = str(formData, "title");
+  if (!title) throw new Error("title required");
+  const testCases = parseChallengeTestCases(formData);
+  const data = {
+    eventId: str(formData, "eventId") || challenge.eventId,
+    title,
+    type: str(formData, "type") || challenge.type,
+    description: str(formData, "description") || challenge.description,
+    difficulty: str(formData, "difficulty") || null,
+    points: Number(str(formData, "points")) || challenge.points,
+    order: Number(str(formData, "order")) || 0,
+  };
+  await prisma.$transaction(async (tx) => {
+    await tx.challenge.update({ where: { id }, data });
+    if (testCases.length) {
+      await tx.testCase.deleteMany({ where: { challengeId: id } });
+      for (const testCase of testCases) {
+        await tx.testCase.create({ data: { ...testCase, challengeId: id } });
+      }
+    }
+  });
+  await auditLog(admin.user.id, "challenge.update", "Challenge", id, { ...data, testCases: testCases.length });
+  revalidatePath("/admin/challenges");
+}
+
 export async function createQuizQuestionAction(formData: FormData) {
   const admin = await adminOrThrow();
   const eventId = str(formData, "eventId");
   const text = str(formData, "text");
   if (!eventId || !text) throw new Error("eventId and text required");
-  const optionsRaw = str(formData, "options");
-  let options: unknown = [];
-  if (optionsRaw) {
-    try {
-      options = JSON.parse(optionsRaw);
-    } catch {
-      options = optionsRaw.split("\n").map((s) => s.trim()).filter(Boolean);
-    }
-  }
+  const { options, correctOption } = parseQuizFormFields(formData);
   const question = await prisma.quizQuestion.create({
     data: {
       eventId,
       text,
       options: options as never,
-      correctOption: str(formData, "correctOption"),
+      correctOption,
       points: Number(str(formData, "points")) || 1,
       order: Number(str(formData, "order")) || 0,
     },
@@ -279,6 +287,28 @@ export async function deleteQuizQuestionAction(formData: FormData) {
   if (!id) throw new Error("id required");
   await prisma.quizQuestion.delete({ where: { id } });
   await auditLog(admin.user.id, "quizQuestion.delete", "QuizQuestion", id, {});
+  revalidatePath("/admin/challenges");
+}
+
+export async function updateQuizQuestionAction(formData: FormData) {
+  const admin = await adminOrThrow();
+  const id = str(formData, "id");
+  if (!id) throw new Error("id required");
+  const question = await prisma.quizQuestion.findUnique({ where: { id } });
+  if (!question) throw new Error("Question not found");
+  const text = str(formData, "text");
+  if (!text) throw new Error("text required");
+  const { options, correctOption } = parseQuizFormFields(formData);
+  const data = {
+    eventId: str(formData, "eventId") || question.eventId,
+    text,
+    options: options as never,
+    correctOption,
+    points: Number(str(formData, "points")) || question.points,
+    order: Number(str(formData, "order")) || 0,
+  };
+  await prisma.quizQuestion.update({ where: { id }, data });
+  await auditLog(admin.user.id, "quizQuestion.update", "QuizQuestion", id, { ...data, options });
   revalidatePath("/admin/challenges");
 }
 
@@ -303,13 +333,31 @@ export async function deleteTypingPassageAction(formData: FormData) {
   revalidatePath("/admin/challenges");
 }
 
+export async function updateTypingPassageAction(formData: FormData) {
+  const admin = await adminOrThrow();
+  const id = str(formData, "id");
+  if (!id) throw new Error("id required");
+  const passage = await prisma.typingPassage.findUnique({ where: { id } });
+  if (!passage) throw new Error("Passage not found");
+  const text = str(formData, "text");
+  if (!text) throw new Error("text required");
+  const data = {
+    eventId: str(formData, "eventId") || passage.eventId,
+    text,
+    order: Number(str(formData, "order")) || 0,
+  };
+  await prisma.typingPassage.update({ where: { id }, data });
+  await auditLog(admin.user.id, "typingPassage.update", "TypingPassage", id, data);
+  revalidatePath("/admin/challenges");
+}
+
 export async function upsertScoringConfigAction(formData: FormData) {
   const admin = await adminOrThrow();
   const eventId = str(formData, "eventId");
   const parsed = scoringConfigSchema.safeParse({
     eventId,
     partialCreditMode: str(formData, "partialCreditMode") || "ratio",
-    penaltyPerFailure: str(formData, "penaltyPerFailure") || "0",
+    penaltyPerFailure: str(formData, "penaltyPerFailure") || "2",
     quizNegativeMarking: str(formData, "quizNegativeMarking") || "0",
     timeTieBreak: str(formData, "timeTieBreak") || "asc",
     leaderboardVisible: formData.get("leaderboardVisible") === "on",
