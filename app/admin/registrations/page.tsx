@@ -1,7 +1,16 @@
 import { redirect } from "next/navigation";
+import Link from "next/link";
+import type { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/db";
 import { requireAdmin } from "@/lib/admin";
 import { Card, Button, Input } from "@/components/ui";
+import {
+  PAGE_SIZE,
+  TablePagination,
+  firstParam,
+  normalizePage,
+  pageHref,
+} from "@/components/admin/data-table";
 import {
   addRegistrationAction,
   deleteRegistrationAction,
@@ -9,27 +18,72 @@ import {
 
 export const dynamic = "force-dynamic";
 
-export default async function AdminRegistrationsPage() {
+type SearchParams = Promise<{ [key: string]: string | string[] | undefined }>;
+
+export default async function AdminRegistrationsPage({
+  searchParams,
+}: {
+  searchParams: SearchParams;
+}) {
   const admin = await requireAdmin();
   if (!admin) redirect("/dashboard");
 
-  const [events, registrations] = await Promise.all([
+  const query = await searchParams;
+  const q = firstParam(query.q).trim();
+  const eventId = firstParam(query.eventId);
+  const status = firstParam(query.status);
+
+  const where: Prisma.EventRegistrationWhereInput = {
+    ...(eventId ? { eventId } : {}),
+    ...(status ? { status } : {}),
+    ...(q
+      ? {
+          OR: [
+            { player: { playerName: { contains: q } } },
+            { player: { fullName: { contains: q } } },
+            { player: { rollNumber: { contains: q } } },
+            { player: { user: { email: { contains: q } } } },
+            { event: { name: { contains: q } } },
+          ],
+        }
+      : {}),
+  };
+
+  const [events, total] = await Promise.all([
     prisma.event.findMany({ orderBy: { name: "asc" } }),
-    prisma.eventRegistration.findMany({
-      include: {
-        event: { select: { id: true, name: true } },
-        player: { select: { id: true, fullName: true, playerName: true, rollNumber: true } },
-      },
-      orderBy: { registeredAt: "desc" },
-      take: 500,
-    }),
+    prisma.eventRegistration.count({ where }),
   ]);
+  const pageCount = Math.max(1, Math.ceil(total / PAGE_SIZE));
+  const page = Math.min(normalizePage(query.page), pageCount);
+
+  const registrations = await prisma.eventRegistration.findMany({
+    where,
+    include: {
+      event: { select: { id: true, name: true } },
+      player: {
+        select: {
+          fullName: true,
+          playerName: true,
+          rollNumber: true,
+          user: { select: { email: true } },
+        },
+      },
+    },
+    orderBy: { registeredAt: "desc" },
+    skip: (page - 1) * PAGE_SIZE,
+    take: PAGE_SIZE,
+  });
 
   return (
     <main className="mx-auto max-w-6xl px-6 py-12 space-y-8">
-      <h1 className="text-3xl font-bold">Registrations</h1>
+      <div className="flex flex-wrap items-center gap-4">
+        <h1 className="text-3xl font-bold">Registrations</h1>
+        <Link href="/admin/sessions" className="text-sm text-accent underline">
+          Manage live session participants
+        </Link>
+      </div>
 
-      <Card>
+      <Card aria-label="Add registration / walk-in">
         <h2 className="mb-3 text-lg font-semibold">Add Registration / Walk-in</h2>
         <form action={addRegistrationAction} className="grid gap-3 md:grid-cols-4">
           <select name="eventId" className="rounded-md border border-white/10 bg-background-secondary px-3 py-2 text-sm text-text-primary" required>
@@ -44,23 +98,84 @@ export default async function AdminRegistrationsPage() {
         </form>
       </Card>
 
-      <div className="space-y-2">
-        {registrations.map((registration) => (
-          <Card key={registration.id}>
-            <div className="flex items-center justify-between gap-4">
-              <div>
-                <p className="font-semibold">{registration.player.playerName} ({registration.player.rollNumber})</p>
-                <p className="text-sm text-text-secondary">
-                  {registration.event.name} · {registration.status} · {new Date(registration.registeredAt).toLocaleString()}
-                </p>
-              </div>
-              <form action={deleteRegistrationAction}>
-                <input type="hidden" name="id" value={registration.id} />
-                <Button type="submit">Remove</Button>
-              </form>
-            </div>
-          </Card>
-        ))}
+      <Card aria-label="Registration filters">
+        <form method="get" className="grid gap-3 md:grid-cols-4">
+          <Input
+            name="q"
+            defaultValue={q}
+            placeholder="Search player, roll number or email"
+            className="md:col-span-2"
+          />
+          <select name="eventId" defaultValue={eventId} className="rounded-md border border-white/10 bg-background-secondary px-3 py-2 text-sm text-text-primary" aria-label="Filter by event">
+            <option value="">All events</option>
+            {events.map((event) => (
+              <option key={event.id} value={event.id}>{event.name}</option>
+            ))}
+          </select>
+          <select name="status" defaultValue={status} className="rounded-md border border-white/10 bg-background-secondary px-3 py-2 text-sm text-text-primary" aria-label="Filter by status">
+            <option value="">All statuses</option>
+            <option value="active">Active</option>
+            <option value="cancelled">Cancelled</option>
+            {status && !["active", "cancelled"].includes(status) && (
+              <option value={status}>{status}</option>
+            )}
+          </select>
+          <Button type="submit">Filter</Button>
+        </form>
+      </Card>
+
+      <div className="space-y-3">
+        <p className="text-sm text-text-secondary">{total} registration{total === 1 ? "" : "s"}</p>
+        <Card className="p-0">
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm text-text-primary">
+              <thead>
+                <tr className="border-b border-white/10 text-left text-text-secondary">
+                  <th className="px-4 py-3">Player</th>
+                  <th className="px-4 py-3">Roll number</th>
+                  <th className="px-4 py-3">Event</th>
+                  <th className="px-4 py-3">Status</th>
+                  <th className="px-4 py-3">Registered</th>
+                  <th className="px-4 py-3">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {registrations.length === 0 ? (
+                  <tr>
+                    <td colSpan={6} className="px-4 py-6 text-center text-text-secondary">
+                      No registrations match these filters.
+                    </td>
+                  </tr>
+                ) : (
+                  registrations.map((registration) => (
+                    <tr key={registration.id} className="border-b border-white/5">
+                      <td className="px-4 py-3">
+                        {registration.player.playerName || registration.player.fullName}
+                      </td>
+                      <td className="px-4 py-3">{registration.player.rollNumber}</td>
+                      <td className="px-4 py-3">{registration.event.name}</td>
+                      <td className="px-4 py-3">{registration.status}</td>
+                      <td className="px-4 py-3">
+                        {new Date(registration.registeredAt).toLocaleString()}
+                      </td>
+                      <td className="px-4 py-3">
+                        <form action={deleteRegistrationAction}>
+                          <input type="hidden" name="id" value={registration.id} />
+                          <Button type="submit">Remove</Button>
+                        </form>
+                      </td>
+                    </tr>
+                  ))
+                )}
+              </tbody>
+            </table>
+          </div>
+        </Card>
+        <TablePagination
+          page={page}
+          pageCount={pageCount}
+          hrefFor={(next) => pageHref("/admin/registrations", { q, eventId, status }, next)}
+        />
       </div>
     </main>
   );
