@@ -23,6 +23,23 @@
   z-index: 1;
 }
 
+.detail-back-link {
+  display: inline-flex;
+  width: fit-content;
+  margin: 0 0 1.25rem;
+  color: var(--text-secondary);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.detail-back-link:hover,
+.detail-back-link:focus-visible {
+  color: var(--event-accent);
+}
+
 .detail-kicker,
 .detail-panel__eyebrow,
 .detail-section-label {
@@ -289,33 +306,11 @@
   padding-top: 2rem;
 }
 
-.event-roster__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.75rem 1.5rem;
-}
-
 .event-roster__heading {
   margin: 0;
   font-size: clamp(1.25rem, 2vw, 1.6rem);
   font-weight: 700;
   letter-spacing: -0.03em;
-}
-
-.event-roster__back {
-  color: var(--event-accent);
-  font-family: var(--font-geist-mono), monospace;
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  text-decoration: none;
-  text-transform: uppercase;
-}
-
-.event-roster__back:hover,
-.event-roster__back:focus-visible {
-  text-decoration: underline;
 }
 
 .event-roster__list {

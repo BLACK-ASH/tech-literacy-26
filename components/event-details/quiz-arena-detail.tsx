@@ -39,6 +39,7 @@ export function QuizArenaDetail({ data }: { data: EventDetailData }) {
 
   return (
     <main ref={rootRef} data-detail="tech-quiz-arena" className="event-detail event-detail--signal" style={eventAccentStyle(design)}>
+      <Link href="/events" className="detail-back-link">← Back to events</Link>
       <header className="detail-hero detail-hero--signal">
         <span aria-hidden="true" className="detail-signal-number">{design.number}</span>
         <div className="detail-signal-copy">

@@ -46,6 +46,7 @@ export function CodeRushDetail({ data }: { data: EventDetailData }) {
 
   return (
     <main ref={rootRef} data-detail="code-rush" className="event-detail event-detail--terminal" style={eventAccentStyle(design)}>
+      <Link href="/events" className="detail-back-link">← Back to events</Link>
       <header className="detail-hero detail-hero--terminal">
         <div className="detail-terminal-copy">
           <p data-reveal className="detail-kicker">01 / EXECUTABLE BRIEF</p>

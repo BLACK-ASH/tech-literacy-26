@@ -39,6 +39,7 @@ export function BugHuntDetail({ data }: { data: EventDetailData }) {
 
   return (
     <main ref={rootRef} data-detail="bug-hunt" className="event-detail event-detail--case" style={eventAccentStyle(design)}>
+      <Link href="/events" className="detail-back-link">← Back to events</Link>
       <header className="detail-hero detail-hero--case">
         <div className="case-stamp" data-reveal>CASE {design.number}</div>
         <div className="case-summary">

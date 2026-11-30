@@ -47,6 +47,7 @@ export function UiBattleDetail({ data }: { data: EventDetailData }) {
       className="event-detail event-detail--brief"
       style={eventAccentStyle(design)}
     >
+      <Link href="/events" className="detail-back-link">← Back to events</Link>
       <header className="detail-hero--brief">
         <div data-reveal className="brief-masthead">
           <span>{design.number} / DESIGN BRIEF</span>

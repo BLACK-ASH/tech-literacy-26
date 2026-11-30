@@ -22,8 +22,7 @@ test("public roster renders only registered display names", () => {
 
   assert.match(html, /Registered players/);
   assert.match(html, /Arena One/);
-  assert.match(html, /Back to events/);
-  assert.match(html, /href="\/events"/);
+  assert.doesNotMatch(html, /Back to events/);
   assert.doesNotMatch(html, /Display names of players registered for this event/);
   assert.doesNotMatch(html, /Real Person/);
   assert.doesNotMatch(html, /real@example\.com/);
@@ -36,5 +35,4 @@ test("public roster renders only registered display names", () => {
 test("public roster shows a neutral empty state", () => {
   const html = renderToStaticMarkup(EventRoster({ players: [] }));
   assert.match(html, /No players have registered yet/);
-  assert.match(html, /Back to events/);
 });

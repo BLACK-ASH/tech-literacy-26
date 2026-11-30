@@ -47,6 +47,7 @@ export function KeyboardNinjasDetail({ data }: { data: EventDetailData }) {
       className="event-detail event-detail--cadence"
       style={eventAccentStyle(design)}
     >
+      <Link href="/events" className="detail-back-link">← Back to events</Link>
       <header className="detail-hero--cadence">
         <p data-reveal className="detail-kicker">{design.number} / CADENCE TEST</p>
         <h1 data-reveal>{event.name}</h1>

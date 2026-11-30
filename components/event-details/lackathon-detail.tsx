@@ -45,6 +45,7 @@ export function LackathonDetail({ data }: { data: EventDetailData }) {
 
   return (
     <main ref={rootRef} data-detail="lackathon" className="event-detail event-detail--blueprint" style={eventAccentStyle(design)}>
+      <Link href="/events" className="detail-back-link">← Back to events</Link>
       <header className="detail-hero--blueprint">
         <div className="detail-hero__copy">
           <p data-reveal className="detail-kicker">06 / BUILD LOG — {event.category}</p>
