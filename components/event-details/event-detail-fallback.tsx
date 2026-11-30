@@ -5,10 +5,11 @@ import { formatDuration } from "@/lib/home-content";
 import { eventDetailsContent } from "@/lib/event-details-content";
 import { EventDetailSections } from "./event-detail-sections";
 import { EventRoster } from "./event-roster";
+import { TeamSummary } from "@/components/team-summary";
 import type { EventDetailData } from "@/lib/event-page-data";
 
 export function EventDetailFallback({ data }: { data: EventDetailData }) {
-  const { event, authenticated, registered, announcements, registeredPlayers } = data;
+  const { event, authenticated, registered, announcements, registeredPlayers, teamSummary } = data;
 
   return (
     <main className="mx-auto max-w-4xl px-6 py-12" data-detail={event.slug}>
@@ -21,10 +22,11 @@ export function EventDetailFallback({ data }: { data: EventDetailData }) {
         </p>
         <EventDetailSections sections={eventDetailsContent[event.slug] ?? []} />
         {event.participationType.toLowerCase().includes("team") && (
-          <Link href="/dashboard/teams" className="text-sm font-semibold text-accent-highlight">
+          <Link href="/dashboard#teams" className="text-sm font-semibold text-accent-highlight">
             Manage team
           </Link>
         )}
+        {teamSummary && <TeamSummary summary={teamSummary} />}
         <Card>
           <p className="text-sm">{event.registrationOpen ? "Registration is open." : "Registration Closed"}</p>
           <div className="mt-3">
@@ -52,7 +54,10 @@ export function EventDetailFallback({ data }: { data: EventDetailData }) {
             </ul>
           )}
         </Card>
-        <EventRoster players={registeredPlayers} />
+        <EventRoster
+          players={registeredPlayers}
+          heading={event.participationType.toLowerCase().includes("team") ? "Registered teams" : undefined}
+        />
       </div>
     </main>
   );

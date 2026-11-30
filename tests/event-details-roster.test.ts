@@ -18,15 +18,15 @@ test("event detail data exposes a narrow registeredPlayers contract", () => {
   );
   assert.match(
     text,
-    /registeredPlayers:\s*registeredPlayers\.map/,
-    "getEventDetailData must return the public roster",
+    /registeredPlayers:\s*eventRosterLabels\(/,
+    "getEventDetailData must build the public roster with team-aware labels",
   );
 });
 
 test("roster query selects only the player display name", () => {
   const text = source();
   const query =
-    text.match(/const registeredPlayers = await prisma\.eventRegistration[\s\S]*?\.catch\(\(\) => \[\]\);/)?.[0] ?? "";
+    text.match(/const registrations = await prisma\.eventRegistration[\s\S]*?\.catch\(\(\) => \[\]\);/)?.[0] ?? "";
 
   assert.ok(query, "expected an eventRegistration.findMany roster query");
   assert.match(query, /status:\s*"active"/, "roster must use active registrations");

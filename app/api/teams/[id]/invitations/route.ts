@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { getCurrentPlayer } from "@/lib/player";
+import { TEAM_MAX_SIZE } from "@/lib/teams";
 
 export async function POST(request: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -11,11 +12,17 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
   const inviteeIdFromBody = typeof body.inviteeId === "string" ? body.inviteeId : "";
   const rollNumber = typeof body.rollNumber === "string" ? body.rollNumber.trim() : "";
 
-  const team = await prisma.team.findUnique({ where: { id }, include: { members: true, event: true } });
+  const team = await prisma.team.findUnique({
+    where: { id },
+    include: { members: true, invitations: true, event: true },
+  });
   if (!team) return NextResponse.json({ error: "Team not found" }, { status: 404 });
   if (team.leaderId !== current.profile.id) return NextResponse.json({ error: "Only leader can invite" }, { status: 403 });
   if (!team.event.registrationOpen) return NextResponse.json({ error: "Registration closed" }, { status: 403 });
-  if (team.members.length >= 4) return NextResponse.json({ error: "Team is full" }, { status: 409 });
+  const pendingInvitations = team.invitations.filter((invitation) => invitation.status === "pending").length;
+  if (team.members.length + pendingInvitations >= TEAM_MAX_SIZE) {
+    return NextResponse.json({ error: "Team is full" }, { status: 409 });
+  }
 
   let invitee = null;
   if (inviteeIdFromBody) {
@@ -24,13 +31,6 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
     invitee = await prisma.playerProfile.findUnique({ where: { rollNumber } });
   }
   if (!invitee) return NextResponse.json({ error: "Invitee not found" }, { status: 404 });
-
-  const inviteeRegistration = await prisma.eventRegistration.findUnique({
-    where: { eventId_playerId: { eventId: team.eventId, playerId: invitee.id } },
-  });
-  if (!inviteeRegistration || inviteeRegistration.status !== "active") {
-    return NextResponse.json({ error: "Invitee must be registered for event" }, { status: 403 });
-  }
 
   const alreadyMember = team.members.some((m) => m.playerId === invitee.id);
   if (alreadyMember) return NextResponse.json({ error: "Already a member" }, { status: 409 });

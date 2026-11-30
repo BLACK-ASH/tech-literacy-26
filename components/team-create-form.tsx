@@ -3,11 +3,15 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Button, Input } from "@/components/ui";
+import { PlayerSearch, type PlayerOption } from "@/components/player-search";
+import { TEAM_MAX_SIZE, TEAM_MIN_SIZE } from "@/lib/teams";
 
-export function TeamCreateForm({ eventId }: { eventId: string }) {
+export function TeamCreateForm({ eventId, leaderId }: { eventId: string; leaderId: string }) {
   const router = useRouter();
   const [name, setName] = useState("");
+  const [members, setMembers] = useState<PlayerOption[]>([]);
   const [status, setStatus] = useState("");
+  const memberIds = members.map((member) => member.id);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -15,7 +19,7 @@ export function TeamCreateForm({ eventId }: { eventId: string }) {
     const res = await fetch("/api/teams", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ eventId, name }),
+      body: JSON.stringify({ eventId, name, inviteeIds: memberIds }),
     });
     if (!res.ok) {
       const data = await res.json().catch(() => ({}));
@@ -23,14 +27,29 @@ export function TeamCreateForm({ eventId }: { eventId: string }) {
       return;
     }
     setName("");
+    setMembers([]);
     setStatus("Created");
     router.refresh();
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex gap-2">
-      <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="Team name" required />
-      <Button type="submit">Create Team</Button>
+    <form onSubmit={handleSubmit} className="space-y-2">
+      <div className="flex gap-2">
+        <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="Team name" required />
+        <Button type="submit">Create Team</Button>
+      </div>
+      <PlayerSearch
+        excludeIds={[leaderId, ...memberIds]}
+        onSelect={(player) =>
+          setMembers((current) => (current.some((member) => member.id === player.id) ? current : [...current, player]))
+        }
+      />
+      <p className="text-sm text-text-secondary">
+        Team rules: 2–4 players (minimum {TEAM_MIN_SIZE}, maximum {TEAM_MAX_SIZE}) including the leader. {members.length} teammate(s) selected.
+      </p>
+      {members.length > 0 && (
+        <p className="text-sm text-text-secondary">Selected: {members.map((member) => member.playerName).join(", ")}</p>
+      )}
       {status && <span className="text-sm text-text-secondary">{status}</span>}
     </form>
   );

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { getCurrentPlayer } from "@/lib/player";
+import { TEAM_MAX_SIZE } from "@/lib/teams";
 
 export async function POST(_request: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -23,7 +24,7 @@ export async function POST(_request: Request, { params }: { params: Promise<{ id
   if (!invitation.team.event.registrationOpen) {
     return NextResponse.json({ error: "Registration closed" }, { status: 403 });
   }
-  if (invitation.team.members.length >= 4) {
+  if (invitation.team.members.length >= TEAM_MAX_SIZE) {
     return NextResponse.json({ error: "Team is full" }, { status: 409 });
   }
 
