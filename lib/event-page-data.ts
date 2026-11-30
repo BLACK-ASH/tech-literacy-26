@@ -1,7 +1,7 @@
 import { prisma } from "@/lib/db";
 import { getSession } from "@/lib/session";
 import { getOrCreatePlayerProfile, type AuthUser } from "@/lib/player";
-import { isTeamEvent, teamSummary as buildTeamSummary, type TeamSummary } from "@/lib/teams";
+import { eventRosterLabels, isTeamEvent, teamSummary as buildTeamSummary, type TeamSummary } from "@/lib/teams";
 
 export type EventDetailEvent = {
   id: string;
@@ -49,13 +49,33 @@ export async function getEventDetailData(slug: string): Promise<EventDetailData 
     })
     .catch(() => []);
 
-  const registeredPlayers = await prisma.eventRegistration
+  const registrations = await prisma.eventRegistration
     .findMany({
       where: { eventId: event.id, status: "active" },
-      select: { id: true, player: { select: { playerName: true } } },
+      select: { id: true, playerId: true, player: { select: { playerName: true } } },
       orderBy: { registeredAt: "asc" },
     })
     .catch(() => []);
+
+  const rosterLinks = isTeamEvent(event.participationType)
+    ? await Promise.all([
+        prisma.teamMember
+          .findMany({
+            where: { playerId: { in: registrations.map((registration) => registration.playerId) }, team: { eventId: event.id } },
+            select: { playerId: true, team: { select: { id: true, name: true } } },
+          })
+          .catch(() => []),
+        prisma.teamInvitation
+          .findMany({
+            where: { inviteeId: { in: registrations.map((registration) => registration.playerId) }, team: { eventId: event.id } },
+            select: { inviteeId: true, team: { select: { id: true, name: true } } },
+          })
+          .catch(() => []),
+      ]).then(([memberships, invitations]) => [
+        ...memberships,
+        ...invitations.map((invitation) => ({ playerId: invitation.inviteeId, team: invitation.team })),
+      ])
+    : [];
 
   const session = await getSession().catch(() => null);
   let registered = false;
@@ -113,10 +133,7 @@ export async function getEventDetailData(slug: string): Promise<EventDetailData 
       body: item.body,
       publishedAt: item.publishedAt.toISOString(),
     })),
-    registeredPlayers: registeredPlayers.map((registration) => ({
-      id: registration.id,
-      playerName: registration.player.playerName,
-    })),
+    registeredPlayers: eventRosterLabels(isTeamEvent(event.participationType), registrations, rosterLinks),
     teamSummary: teamSummaryData,
   };
 }

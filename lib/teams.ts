@@ -77,6 +77,36 @@ export function teamSummary(team: TeamSummaryInput, playerId: string): TeamSumma
   };
 }
 
+type RosterRegistration = {
+  id: string;
+  playerId: string;
+  player: { playerName: string };
+};
+
+type RosterTeamLink = {
+  playerId: string;
+  team: { id: string; name: string };
+};
+
+export function eventRosterLabels(
+  teamEvent: boolean,
+  registrations: RosterRegistration[],
+  links: RosterTeamLink[],
+): { id: string; playerName: string }[] {
+  if (!teamEvent) {
+    return registrations.map((registration) => ({ id: registration.id, playerName: registration.player.playerName }));
+  }
+
+  const seen = new Set<string>();
+  return registrations.flatMap((registration) => {
+    const link = links.find((entry) => entry.playerId === registration.playerId);
+    const key = link ? `team:${link.team.id}` : `player:${registration.playerId}`;
+    if (seen.has(key)) return [];
+    seen.add(key);
+    return [{ id: registration.id, playerName: link?.team.name ?? registration.player.playerName }];
+  });
+}
+
 export async function lockTeamsForEvent(eventId: string) {
   const teams = await prisma.team.findMany({
     where: { eventId, status: "open" },

@@ -14,7 +14,8 @@ The outcome is that team events are registered only by complete teams, players c
 - Provide player-name search during team creation/invitation and prevent selecting the same player more than once.
 - Allow registration while invitations are pending, but keep the team and its members ineligible for arena participation until every required member has accepted and the configured minimum team size is reached.
 - Show the player's team name and a compact team summary on the team event detail page, during team creation, and in the dashboard team/registration sections.
-- Add automated tests covering these registration, visibility, and eligibility rules.
+- Show team names instead of individual player names in the public registration roster for team events.
+- Add automated tests covering these registration, visibility, roster, and eligibility rules.
 
 Non-goals: changing the public event's editorial copy, changing authentication, changing scoring, enabling live arena operations, or redesigning team management beyond making its existing destination reachable and showing team identity/status.
 

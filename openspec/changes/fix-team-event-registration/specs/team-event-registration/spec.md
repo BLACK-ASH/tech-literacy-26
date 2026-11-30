@@ -80,3 +80,8 @@ Team event screens SHALL show the player's team name and a compact team summary 
 
 - **WHEN** a player opens the dashboard with a team registration or an existing team
 - **THEN** the registration or team card shows the team name, leader, accepted members, pending invitations, and eligibility status
+
+#### Scenario: Team event roster shows team names
+
+- **WHEN** a player views the public registration roster for a team event
+- **THEN** each team registration is listed by its team name instead of an individual player name, with one entry per team

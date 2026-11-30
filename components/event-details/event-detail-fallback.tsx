@@ -54,7 +54,10 @@ export function EventDetailFallback({ data }: { data: EventDetailData }) {
             </ul>
           )}
         </Card>
-        <EventRoster players={registeredPlayers} />
+        <EventRoster
+          players={registeredPlayers}
+          heading={event.participationType.toLowerCase().includes("team") ? "Registered teams" : undefined}
+        />
       </div>
     </main>
   );

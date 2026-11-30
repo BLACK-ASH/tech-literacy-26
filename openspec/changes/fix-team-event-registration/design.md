@@ -38,7 +38,9 @@ The implementation is a focused bug fix in an existing Next.js/Prisma applicatio
 
 6. **One compact team summary surface.** Event detail, team creation, and dashboard SHALL reuse the same summary fields: team name, leader, accepted members, pending invitations, and eligibility. Alternative considered: showing different fields per surface; rejected because players would see conflicting team status.
 
-7. **No destructive data change.** Existing registrations and teams remain as-is. If invalid prior registrations exist, they are reported rather than silently deleted.
+7. **Team event rosters use team identity.** The public roster SHALL be derived from active registrations but SHALL display the associated team name for team events, deduplicated by team, while individual events keep player display names. Existing `TeamMember` and `TeamInvitation` rows provide the association; no registration schema change is needed. Alternative considered: exposing every player name; rejected because the requested team registration result is ambiguous when several members register for one team.
+
+8. **No destructive data change.** Existing registrations and teams remain as-is. If invalid prior registrations exist, they are reported rather than silently deleted.
 
 ## Risks / Trade-offs
 

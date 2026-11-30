@@ -78,7 +78,7 @@ export function LackathonDetail({ data }: { data: EventDetailData }) {
           )}
           {teamSummary && <TeamSummary summary={teamSummary} />}
         </section>
-        <EventRoster players={registeredPlayers} />
+        <EventRoster players={registeredPlayers} heading={teamEvent ? "Registered teams" : undefined} />
       </div>
 
       <section className="detail-announcements detail-announcements--blueprint">
