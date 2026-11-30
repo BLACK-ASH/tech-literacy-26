@@ -8,6 +8,7 @@ import { finalizeQuizSession } from "@/lib/quiz";
 import { computeSessionResults } from "@/lib/results";
 import { lockTeamsForEvent } from "@/lib/teams";
 import { scoringConfigSchema, validationError } from "@/lib/validation";
+import { buildStartAnnouncement, writeStartAnnouncement } from "@/lib/session-start-announcement";
 
 async function adminOrThrow() {
   const admin = await requireAdmin();
@@ -381,13 +382,14 @@ export async function startSessionAction(formData: FormData) {
   const id = str(formData, "id");
   if (!id) throw new Error("id required");
   await prisma.$transaction(async (tx) => {
-    const session = await tx.session.findUnique({ where: { id } });
+    const session = await tx.session.findUnique({ where: { id }, include: { event: true } });
     if (!session) throw new Error("Session not found");
     if (session.status !== "created" && session.status !== "waiting") throw new Error("Session cannot be started");
     const live = await tx.session.findFirst({ where: { eventId: session.eventId, status: "live", NOT: { id } } });
     if (live) throw new Error("Another session is already live for this event");
     const remaining = session.remainingSeconds > 0 ? session.remainingSeconds : session.durationSeconds;
     await tx.session.update({ where: { id }, data: { status: "live", startedAt: new Date(), pausedAt: null, remainingSeconds: remaining } });
+    await writeStartAnnouncement(tx, buildStartAnnouncement(id, session.event.slug, session.event.name));
   });
   await auditLog(admin.user.id, "session.start", "Session", id, {});
   revalidatePath("/admin/sessions");

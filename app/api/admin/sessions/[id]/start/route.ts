@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { requireAdmin, auditLog } from "@/lib/admin";
+import { buildStartAnnouncement, writeStartAnnouncement } from "@/lib/session-start-announcement";
 
 export async function POST(_request: Request, { params }: { params: Promise<{ id: string }> }) {
   const admin = await requireAdmin();
@@ -9,7 +10,7 @@ export async function POST(_request: Request, { params }: { params: Promise<{ id
 
   try {
     const result = await prisma.$transaction(async (tx) => {
-      const session = await tx.session.findUnique({ where: { id } });
+      const session = await tx.session.findUnique({ where: { id }, include: { event: true } });
       if (!session) throw new Error("Session not found");
       if (session.status !== "created" && session.status !== "waiting") {
         throw new Error("Session cannot be started");
@@ -30,6 +31,7 @@ export async function POST(_request: Request, { params }: { params: Promise<{ id
           remainingSeconds: remaining,
         },
       });
+      await writeStartAnnouncement(tx, buildStartAnnouncement(id, session.event.slug, session.event.name));
       return updated;
     });
 
