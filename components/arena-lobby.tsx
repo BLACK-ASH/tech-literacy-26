@@ -31,15 +31,20 @@ export type LobbyPayload = {
 
 export type LobbyState = "waiting" | "paused" | "ended" | "live";
 
-export function lobbyState(status: string): LobbyState {
+export function isTerminalParticipant(status: string | undefined): boolean {
+  return status === "finished" || status === "terminated";
+}
+
+export function lobbyState(status: string, participantStatus?: string): LobbyState {
+  if (isTerminalParticipant(participantStatus)) return "ended";
   if (status === "paused") return "paused";
   if (status === "ended") return "ended";
   if (status === "live") return "live";
   return "waiting";
 }
 
-export function lobbyStatusLabel(status: string): string {
-  switch (lobbyState(status)) {
+export function lobbyStatusLabel(status: string, participantStatus?: string): string {
+  switch (lobbyState(status, participantStatus)) {
     case "paused": return "Session paused";
     case "ended": return "Session ended";
     case "live": return "Session live";
@@ -121,10 +126,18 @@ export function ArenaLobby({
     };
   }, [fetchData]);
 
+  const participant = data?.participant;
+  const terminal = isTerminalParticipant(participant?.status);
   const status = data?.session.status ?? initialStatus;
   const remainingSeconds = data?.session.remainingSeconds ?? initialRemainingSeconds;
   const announcements = data?.announcements ?? [];
-  const state = lobbyState(status);
+  const state = lobbyState(status, participant?.status);
+
+  useEffect(() => {
+    if (!terminal) return;
+    if (intervalRef.current) clearInterval(intervalRef.current);
+    if (abortRef.current) abortRef.current.abort();
+  }, [terminal]);
 
   useEffect(() => {
     const transitioned = isLiveTransition(statusRef.current, status);
@@ -139,7 +152,7 @@ export function ArenaLobby({
     <Card className="mx-auto max-w-2xl">
       <p className="app-stage__eyebrow">DIGITAL ARENA / LOBBY</p>
       <h1 className="app-stage__title">{data?.session.eventName ?? eventName}</h1>
-      <p className="mt-4 text-text-secondary" role="status">{lobbyStatusLabel(status)}</p>
+      <p className="mt-4 text-text-secondary" role="status">{lobbyStatusLabel(status, participant?.status)}</p>
 
       {state === "waiting" && (
         <p className="mt-1 text-text-secondary">Waiting for the admin to start the session. This page updates automatically.</p>
@@ -148,7 +161,12 @@ export function ArenaLobby({
         <p className="mt-1 text-text-secondary">The session is paused. Your work is saved; waiting for the admin to resume.</p>
       )}
       {state === "ended" && (
-        <p className="mt-1 text-text-secondary">This session has ended.</p>
+        <>
+          <p className="mt-1 text-text-secondary">Your participation in this session has ended.</p>
+          {participant?.terminatedReason && (
+            <p className="mt-1 text-sm text-text-secondary">Reason: {participant.terminatedReason}</p>
+          )}
+        </>
       )}
       {state === "live" && (
         <p className="mt-1 text-text-secondary">The session is live. Opening the arena…</p>

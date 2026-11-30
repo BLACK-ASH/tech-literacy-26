@@ -4,6 +4,7 @@ import test from "node:test";
 import {
   LOBBY_POLL_INTERVAL_MS,
   isLiveTransition,
+  isTerminalParticipant,
   lobbyState,
   lobbyStatusLabel,
   mergeAnnouncements,
@@ -27,6 +28,18 @@ test("lobbyState distinguishes waiting, paused, ended and live", () => {
   assert.equal(lobbyStatusLabel("paused"), "Session paused");
   assert.notEqual(lobbyStatusLabel("paused"), lobbyStatusLabel("waiting"));
   assert.equal(lobbyStatusLabel("ended"), "Session ended");
+});
+
+test("terminal participant statuses override the session status with an ended state", () => {
+  assert.equal(isTerminalParticipant("finished"), true);
+  assert.equal(isTerminalParticipant("terminated"), true);
+  assert.equal(isTerminalParticipant("joined"), false);
+  assert.equal(isTerminalParticipant("active"), false);
+  assert.equal(isTerminalParticipant(undefined), false);
+  assert.equal(lobbyState("waiting", "terminated"), "ended");
+  assert.equal(lobbyState("live", "finished"), "ended");
+  assert.equal(lobbyStatusLabel("waiting", "finished"), "Session ended");
+  assert.notEqual(lobbyStatusLabel("waiting", "joined"), lobbyStatusLabel("waiting", "terminated"));
 });
 
 test("mergeAnnouncements dedupes by id, sorts newest first and stays bounded", () => {
@@ -80,14 +93,39 @@ test("lobby renders recent announcements and explicit waiting, paused and ended 
   assert.ok(lobby.includes("remainingSeconds"), "re-syncs countdown from server payload");
 });
 
-test("lobby refreshes exactly once on a live transition", () => {
+test("lobby refreshes exactly once on a live transition, including a fresh session", () => {
   assert.ok(lobby.includes("isLiveTransition(statusRef.current, status)"), "detects the live transition");
-  assert.ok(lobby.includes("refreshedRef.current"), "refreshed-once guard");
+  assert.match(lobby, /const refreshedRef = useRef\(false\);/, "each lobby instance starts with an unused refresh guard");
   assert.ok(lobby.includes("router.refresh()"), "refreshes the server-rendered arena");
   assert.match(
     lobby,
     /isLiveTransition\(statusRef\.current, status\)[\s\S]{0,240}router\.refresh\(\)/,
     "refresh is gated on the live transition",
+  );
+  assert.match(
+    page,
+    /<ArenaLobby\s+key=\{sessionId\}[\s\S]{0,300}initialStatus=\{session\.status\}/,
+    "a new session id remounts the lobby with fresh status and refresh refs",
+  );
+  assert.equal(isLiveTransition("waiting", "live"), true, "a fresh session still detects its own start");
+});
+
+test("a terminal participant observed while polling shows ended copy and stops polling", () => {
+  assert.match(lobby, /isTerminalParticipant\(participant\?\.status\)/, "terminal detection uses the polled participant");
+  assert.match(
+    lobby,
+    /lobbyStatusLabel\(status, participant\?\.status\)/,
+    "the label uses the polled participant status, not only the stale session status",
+  );
+  assert.match(
+    lobby,
+    /if \(!terminal\) return;[\s\S]{0,240}clearInterval\(intervalRef\.current\)/,
+    "terminal participants stop the polling interval",
+  );
+  assert.match(
+    lobby,
+    /state === "ended" && \([\s\S]{0,360}terminatedReason/,
+    "ended copy includes the polled termination reason",
   );
 });
 

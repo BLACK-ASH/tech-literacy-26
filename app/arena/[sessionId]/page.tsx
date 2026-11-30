@@ -63,6 +63,7 @@ export default async function ArenaPage({ params }: { params: Promise<{ sessionI
     return (
       <div className="app-stage app-stage--arena" style={stageStyle}>
         <ArenaLobby
+          key={sessionId}
           sessionId={sessionId}
           eventName={session.event.name}
           initialStatus={session.status}
