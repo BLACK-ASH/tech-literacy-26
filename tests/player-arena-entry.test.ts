@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import { joinFailure } from "../app/join/page";
 
 const source = (path: string) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 
@@ -32,10 +33,33 @@ test("join page keeps pass-code flow and adds back and authentication paths", ()
   assert.match(page, /:\s*"Join"/, "Join CTA must remain");
   assert.ok(page.includes('href="/dashboard"'), "join page needs a back path to dashboard");
   assert.ok(page.includes('href="/login"'), "unauthenticated players need a login link");
-  assert.ok(page.includes("res.status === 401 || res.status === 403"));
-  assert.ok(page.includes("Sign in to join this session"));
-  assert.match(page, /setNeedsAuth\(true\)/);
+  assert.match(
+    page,
+    /if \(!res\.ok\) \{\s*const failure = joinFailure\(res\.status, data\.error\);\s*setError\(failure\.message\);\s*setNeedsAuth\(failure\.needsAuth\);\s*return;\s*\}/,
+    "join errors must flow through the status-aware helper",
+  );
+  assert.doesNotMatch(page, /res\.status === 401 \|\| res\.status === 403/, "401 and 403 must not share one message");
+  assert.match(page, /\{needsAuth && \(/, "login guidance only renders when the helper requests it");
   assert.doesNotMatch(page, /setPassCode\(""\)/, "auth errors must not clear the pass code");
   assert.ok(page.includes("router.push(`/arena/${data.session.id}`)"));
   assert.doesNotMatch(page, /href=["'`{}]*\/arena/, "join page must not bypass the join API");
+});
+
+test("join failures distinguish missing auth from registration errors", () => {
+  assert.deepEqual(joinFailure(401, "Unauthorized"), {
+    message: "Sign in to join this session.",
+    needsAuth: true,
+  });
+  assert.deepEqual(joinFailure(403, "Not registered for this event"), {
+    message: "Not registered for this event",
+    needsAuth: false,
+  });
+  assert.deepEqual(joinFailure(403, undefined), {
+    message: "Not registered for this event",
+    needsAuth: false,
+  });
+  assert.deepEqual(joinFailure(404, "Invalid pass code"), {
+    message: "Invalid pass code",
+    needsAuth: false,
+  });
 });

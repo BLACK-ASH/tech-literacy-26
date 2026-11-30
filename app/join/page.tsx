@@ -5,6 +5,17 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Card, Button, Input } from "@/components/ui";
 
+export function joinFailure(status: number, apiError: unknown) {
+  if (status === 401) {
+    return { message: "Sign in to join this session.", needsAuth: true };
+  }
+  const fallback = status === 403 ? "Not registered for this event" : "Join failed";
+  return {
+    message: typeof apiError === "string" && apiError ? apiError : fallback,
+    needsAuth: false,
+  };
+}
+
 export default function JoinPage() {
   const router = useRouter();
   const [passCode, setPassCode] = useState("");
@@ -22,16 +33,13 @@ export default function JoinPage() {
         body: JSON.stringify({ passCode }),
       });
       const data = await res.json();
-      if (res.status === 401 || res.status === 403) {
-        setNeedsAuth(true);
-        setError("Sign in to join this session.");
+      if (!res.ok) {
+        const failure = joinFailure(res.status, data.error);
+        setError(failure.message);
+        setNeedsAuth(failure.needsAuth);
         return;
       }
       setNeedsAuth(false);
-      if (!res.ok) {
-        setError(data.error || "Join failed");
-        return;
-      }
       router.push(`/arena/${data.session.id}`);
     } catch {
       setNeedsAuth(false);
