@@ -32,7 +32,9 @@ export default async function DashboardPage() {
         { participants: { some: { playerId: profile.id } } },
       ],
     },
-    include: {
+    select: {
+      id: true,
+      status: true,
       event: { select: { name: true, slug: true } },
       participants: { where: { playerId: profile.id }, select: { id: true }, take: 1 },
     },

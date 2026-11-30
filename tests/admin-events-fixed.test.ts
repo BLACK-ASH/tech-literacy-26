@@ -3,6 +3,7 @@ import test from "node:test";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { CANONICAL_EVENT_SLUGS, isCanonicalEventSlug } from "../lib/event-seed-data";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, "..");
@@ -33,6 +34,36 @@ test("canonical event seed data contains all six fixed slugs", () => {
     assert.ok(SEED.includes(`slug: "${slug}"`), `seed data must contain canonical slug ${slug}`);
   }
   assert.equal((SEED.match(/slug: "/g) ?? []).length, 6, "seed data must define exactly six slugs");
+});
+
+test("canonical slug guard exposes exactly the six fixed slugs", () => {
+  assert.deepEqual(CANONICAL_EVENT_SLUGS, CANONICAL_SLUGS);
+  for (const slug of CANONICAL_SLUGS) assert.equal(isCanonicalEventSlug(slug), true);
+  for (const slug of ["legacy-event", "", null, undefined]) {
+    assert.equal(isCanonicalEventSlug(slug), false, `non-canonical slug ${String(slug)} is rejected`);
+  }
+});
+
+test("every admin event surface filters to canonical slugs", () => {
+  const pageQuery = PAGE.slice(PAGE.indexOf("prisma.event.findMany"), PAGE.indexOf("return ("));
+  const apiFindMany = ROUTE.indexOf("prisma.event.findMany");
+  const apiQuery = ROUTE.slice(apiFindMany, ROUTE.indexOf("return NextResponse", apiFindMany));
+  const patch = ID_ROUTE.slice(ID_ROUTE.indexOf("export async function PATCH"), ID_ROUTE.indexOf("export async function DELETE"));
+  const del = ID_ROUTE.slice(ID_ROUTE.indexOf("export async function DELETE"));
+  const updateAction = ACTIONS.slice(
+    ACTIONS.indexOf("export async function updateEventAction"),
+    ACTIONS.indexOf("export async function addRegistrationAction"),
+  );
+
+  for (const [label, source] of [
+    ["admin events page", pageQuery],
+    ["events API GET", apiQuery],
+    ["events API PATCH", patch],
+    ["events API DELETE", del],
+    ["updateEventAction", updateAction],
+  ] as const) {
+    assert.match(source, /CANONICAL_EVENT_SLUGS|isCanonicalEventSlug/, `${label} applies the canonical-slug filter`);
+  }
 });
 
 test("admin events page has no create-event form or controls", () => {

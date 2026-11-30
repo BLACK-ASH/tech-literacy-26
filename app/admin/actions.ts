@@ -8,6 +8,7 @@ import { finalizeQuizSession } from "@/lib/quiz";
 import { computeSessionResults } from "@/lib/results";
 import { lockTeamsForEvent } from "@/lib/teams";
 import { scoringConfigSchema, validationError } from "@/lib/validation";
+import { isCanonicalEventSlug } from "@/lib/event-seed-data";
 import { buildStartAnnouncement, writeStartAnnouncement } from "@/lib/session-start-announcement";
 import {
   parseChallengeTestCases,
@@ -94,7 +95,7 @@ export async function updateEventAction(formData: FormData) {
   const id = str(formData, "id");
   if (!id) throw new Error("id required");
   const event = await prisma.event.findUnique({ where: { id } });
-  if (!event) throw new Error("Event not found");
+  if (!event || !isCanonicalEventSlug(event.slug)) throw new Error("Event not found");
 
   const data: Record<string, unknown> = {};
   const description = str(formData, "description");
@@ -494,8 +495,11 @@ export async function stopSessionAction(formData: FormData) {
 export async function extendSessionAction(formData: FormData) {
   const admin = await adminOrThrow();
   const id = str(formData, "id");
-  const seconds = Number(str(formData, "seconds")) || 0;
-  if (!id || seconds <= 0) throw new Error("id and positive seconds required");
+  const rawSeconds = str(formData, "seconds");
+  const seconds = Number(rawSeconds);
+  if (!id || !rawSeconds || !Number.isInteger(seconds) || seconds <= 0) {
+    throw new Error("id and positive seconds required");
+  }
   const session = await prisma.session.findUnique({ where: { id } });
   if (!session) throw new Error("Session not found");
   if (session.status === "ended") throw new Error("Session ended");

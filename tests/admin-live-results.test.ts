@@ -106,19 +106,19 @@ test("provisionalResultRows is pure and returns nothing for an empty monitor", (
 test("aggregate and label keep provisional attempts distinct from final Result totals", () => {
   const now = new Date("2026-11-30T10:05:00Z");
   const inputs = {
+    eventSlug: "code-rush",
     sessionStatus: "live",
-    submissions: [{ challengeId: "c1", points: 100, passedTests: 2, totalTests: 2, status: "completed" }],
-    quizAttempts: [{ score: 8, finalizedReason: "submitted", submittedAt: now }],
-    typingAttempts: [{ wpm: 20, accuracy: 100, passageCompleted: true, completedAt: now }],
+    submissions: [{ challengeId: "c1", scoreDelta: 100, completedAt: now }],
+    quizAttempts: [{ score: 8, finalizedReason: "submitted" }],
+    typingAttempts: [{ passageId: "t1", passageCompleted: true }],
     challengeIds: ["c1"],
     quizQuestionCount: 5,
     typingPassageCount: 2,
-    config: { penaltyPerFailure: 2 },
     results: [{ totalScore: 999 }],
   };
   const provisional = computeParticipantAggregate(inputs);
   assert.equal(provisional.final, false, "a Result row must not make a live session final");
-  assert.equal(provisional.score, 128, "live score comes from attempts, not Result.totalScore");
+  assert.equal(provisional.score, 108, "live score sums stored scoreDelta and finalized quiz scores, not Result.totalScore");
   assert.equal(resultStateLabel({ final: provisional.final }), "PROVISIONAL");
 
   const final = computeParticipantAggregate({ ...inputs, sessionStatus: "ended" });
@@ -137,16 +137,15 @@ test("aggregate and label keep provisional attempts distinct from final Result t
 });
 
 test("typing contributes progress without inventing a numeric subscore", () => {
-  const now = new Date("2026-11-30T10:05:00Z");
   const out = computeParticipantAggregate({
+    eventSlug: "keyboard-ninjas",
     sessionStatus: "paused",
     submissions: [],
     quizAttempts: [],
-    typingAttempts: [{ wpm: 0, accuracy: 0, passageCompleted: true, completedAt: now }],
+    typingAttempts: [{ passageId: "t1", passageCompleted: true }],
     challengeIds: [],
     quizQuestionCount: 0,
     typingPassageCount: 2,
-    config: {},
     results: [],
   });
   assert.equal(out.final, false);
@@ -161,24 +160,23 @@ test("typing contributes progress without inventing a numeric subscore", () => {
   assert.equal(row.final, false);
 });
 
-test("nonzero typing score is suppressed for keyboard-ninjas while progress remains visible", () => {
-  const now = new Date("2026-11-30T10:05:00Z");
+test("nonzero legacy typing score is suppressed for keyboard-ninjas while progress remains visible", () => {
   const out = computeParticipantAggregate({
+    eventSlug: "keyboard-ninjas",
     sessionStatus: "live",
     submissions: [],
     quizAttempts: [],
-    typingAttempts: [{ wpm: 40, accuracy: 100, passageCompleted: true, completedAt: now }],
+    typingAttempts: [{ passageId: "t1", passageCompleted: true }],
     challengeIds: [],
     quizQuestionCount: 0,
     typingPassageCount: 2,
-    config: {},
     results: [],
   });
-  assert.equal(out.score, 40, "the existing aggregate does produce a nonzero typing subscore");
+  assert.equal(out.score, 0, "typing only moves progress now");
 
   const payload = livePayload();
   payload.session.eventSlug = "keyboard-ninjas";
-  payload.participants.active = [monitorRow("typer", "active", out.score, out.progress.completed, out.progress.total)];
+  payload.participants.active = [monitorRow("typer", "active", 40, out.progress.completed, out.progress.total)];
   const [row] = provisionalResultRows(payload).filter((candidate) => candidate.id === "typer");
   assert.equal(row.score, 40, "helper preserves the monitor value; suppression happens at display time");
   assert.deepEqual(row.progress, { completed: 1, total: 2 });
@@ -186,7 +184,7 @@ test("nonzero typing score is suppressed for keyboard-ninjas while progress rema
   assert.equal(
     provisionalScoreDisplay(payload.session.eventSlug, row.score),
     "—",
-    "keyboard-ninjas provisional score is suppressed even when the input score is nonzero",
+    "keyboard-ninjas provisional score is suppressed even when a nonzero score reaches the display",
   );
   assert.equal(
     provisionalScoreDisplay("code-rush", row.score),
@@ -287,6 +285,13 @@ test("results page labels final rows and keeps explicit publish, recompute, and 
   assert.match(resultsPage, /name="totalScore"/, "manual score edits are preserved");
   assert.match(resultsPage, /name="status"/, "manual status edits are preserved");
   assert.match(resultsPage, /name="remarks"/, "manual remarks edits are preserved");
+});
+
+test("results page bounds live-session fan-out and discloses truncation", () => {
+  assert.match(resultsPage, /const liveSessionLimit = 20/, "fan-out is capped at 20 monitor calls");
+  assert.match(resultsPage, /take: liveSessionLimit \+ 1/, "one extra row detects truncation without unbounded loading");
+  assert.match(resultsPage, /slice\(0, liveSessionLimit\)/, "only the capped set is polled");
+  assert.match(resultsPage, /Showing first \{liveSessionLimit\}/, "truncated lists say what is shown");
 });
 
 test("control room labels its live score panel as provisional during live/paused sessions", () => {

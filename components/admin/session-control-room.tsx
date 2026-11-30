@@ -110,10 +110,9 @@ type MonitorPayload = {
   announcements: Array<{ id: string; message: string; createdAt: Date }>;
   activity: Array<{
     id: string;
+    at: Date;
     kind: string;
-    participantId: string | null;
-    playerName: string | null;
-    createdAt: Date;
+    description: string;
   }>;
   generatedAt: Date;
 };
@@ -296,7 +295,7 @@ export function SessionControlRoom({ sessionId }: { sessionId: string }) {
             {canExtend && (
               <form action={extendSessionAction} className="flex items-center gap-2">
                 <input type="hidden" name="id" value={session.id} />
-                <Input name="seconds" placeholder="seconds" type="number" className="w-24" />
+                <Input name="seconds" type="number" min="1" required placeholder="seconds" className="w-24" />
                 <Button type="submit">Extend</Button>
               </form>
             )}
@@ -478,9 +477,8 @@ export function SessionControlRoom({ sessionId }: { sessionId: string }) {
               <div className="space-y-2 max-h-[300px] overflow-y-auto">
                 {activity.map((ev) => (
                   <div key={ev.id} className="text-xs text-text-secondary border-b border-white/5 pb-1 last:border-0">
-                    <span className="font-mono">{statusLabel(ev.kind)}</span>{" "}
-                    {ev.playerName ? `· ${ev.playerName}` : ""} ·{" "}
-                    {new Date(ev.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
+                    <span className="font-mono">{statusLabel(ev.kind)}</span> · {ev.description} ·{" "}
+                    {new Date(ev.at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
                   </div>
                 ))}
               </div>

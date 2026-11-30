@@ -159,6 +159,21 @@ test("control room has an activity and score panel", () => {
   assert.ok(controlRoom.includes("score"), "control room renders score panel");
 });
 
+test("activity panel renders the binding at/description shape", () => {
+  assert.match(controlRoom, /new Date\(ev\.at\)\.toLocaleTimeString/, "activity timestamp comes from `at`");
+  assert.match(controlRoom, /\{ev\.description\}/, "activity copy comes from `description`");
+  assert.doesNotMatch(controlRoom, /ev\.playerName/, "old playerName field is gone");
+  assert.doesNotMatch(controlRoom, /ev\.createdAt/, "old createdAt field is gone");
+});
+
+test("extend form requires a positive number on the client", () => {
+  assert.match(
+    controlRoom,
+    /<Input[^>]*name="seconds"[^>]*type="number"[^>]*min="1"[^>]*required/,
+    "extend input constraints prevent empty/negative submissions",
+  );
+});
+
 test("control room renders an aggregate live-score panel from monitor data", () => {
   assert.ok(controlRoom.includes("Live scores"), "aggregate score panel is labeled");
   assert.match(

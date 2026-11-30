@@ -21,6 +21,10 @@ test("dashboard offers a bounded active-session Join Arena entry for eligible pl
     "direct arena entry requires an existing participant row; everyone else uses pass-code join",
   );
   assert.doesNotMatch(page, /passCode/, "dashboard must not expose session pass codes");
+  const sessionQuery = page.slice(page.indexOf("prisma.session.findMany"), page.indexOf("const teams"));
+  assert.match(sessionQuery, /select:\s*\{/, "active sessions use a narrow select, not include");
+  assert.match(sessionQuery, /status:\s*true/);
+  assert.doesNotMatch(sessionQuery, /include:/, "no root scalars such as passCode are over-fetched");
 });
 
 test("join page keeps pass-code flow and adds back and authentication paths", () => {

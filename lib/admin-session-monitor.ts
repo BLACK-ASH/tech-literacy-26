@@ -1,7 +1,6 @@
 import type { PrismaClient } from "@prisma/client";
 import { prisma } from "./db";
 import { computeRemaining } from "./sessions";
-import { scoreCodeChallenge, scoreTyping } from "./results";
 
 export const MONITOR_CAPS = {
   participantsPerBucket: 200,
@@ -46,10 +45,9 @@ export type MonitorAnnouncement = {
 
 export type MonitorActivity = {
   id: string;
+  at: Date;
   kind: "submission" | "quiz" | "typing" | "join" | "termination" | "announcement" | "audit";
-  participantId: string | null;
-  playerName: string | null;
-  createdAt: Date;
+  description: string;
 };
 
 export type MonitorPayload = {
@@ -83,22 +81,40 @@ export type MonitorParticipantInput = {
 };
 
 export type AggregateInputs = {
+  eventSlug: string;
   sessionStatus: string;
-  submissions: Array<{
-    challengeId: string;
-    points: number;
-    passedTests: number;
-    totalTests: number;
-    status: string;
-  }>;
-  quizAttempts: Array<{ score: number; finalizedReason: string | null; submittedAt: Date }>;
-  typingAttempts: Array<{ wpm: number; accuracy: number; passageCompleted: boolean; completedAt: Date }>;
+  submissions: Array<{ challengeId: string; scoreDelta: number; completedAt: Date | null }>;
+  quizAttempts: Array<{ score: number; finalizedReason: string | null }>;
+  typingAttempts: Array<{ passageId: string; passageCompleted: boolean }>;
   challengeIds: string[];
   quizQuestionCount: number;
   typingPassageCount: number;
-  config: { penaltyPerFailure?: number | null; quizNegativeMarking?: number | null };
   results: Array<{ totalScore: number }>;
 };
+
+export type ProgressCounts = {
+  completedSubmissions: number;
+  quizAttempts: number;
+  completedPassages: number;
+  challengeIds: string[];
+  quizQuestionCount: number;
+  typingPassageCount: number;
+};
+
+/** Only the active event's entity count is a valid progress denominator. */
+export function progressForEvent(eventSlug: string, counts: ProgressCounts): { completed: number; total: number } {
+  switch (eventSlug) {
+    case "code-rush":
+    case "bug-hunt":
+      return { completed: counts.completedSubmissions, total: counts.challengeIds.length };
+    case "tech-quiz-arena":
+      return { completed: counts.quizAttempts, total: counts.quizQuestionCount };
+    case "keyboard-ninjas":
+      return { completed: counts.completedPassages, total: counts.typingPassageCount };
+    default:
+      return { completed: 0, total: 0 };
+  }
+}
 
 export type AggregateResult = { score: number; progress: { completed: number; total: number }; final: boolean };
 
@@ -226,14 +242,15 @@ export function pickMonitorRow(
 }
 
 /**
- * Compute a participant's score/progress.
- * While the session is live/paused the score is provisional (computed from
- * attempts/submissions). After the session stops, the final score comes from
- * Result.totalScore when a result exists. The provisional/final distinction is
- * visible through `session.status` (live/paused = provisional, ended = final).
+ * Compute a participant's score/progress. Provisional score is
+ * sum(Submission.scoreDelta) + sum(QuizAttempt.score) over finalized attempts;
+ * no de-duplication is applied because each stored attempt is a distinct
+ * graded answer sheet. Typing contributes progress only. After the session
+ * stops, the final score comes from Result.totalScore when a result exists.
  */
 export function computeParticipantAggregate(inputs: AggregateInputs): AggregateResult {
   const {
+    eventSlug,
     sessionStatus,
     submissions,
     quizAttempts,
@@ -241,55 +258,30 @@ export function computeParticipantAggregate(inputs: AggregateInputs): AggregateR
     challengeIds,
     quizQuestionCount,
     typingPassageCount,
-    config,
     results,
   } = inputs;
-  const penalty = config.penaltyPerFailure ?? 2;
   const result = results[0];
-  const ended = sessionStatus === "ended";
-  const final = ended && !!result;
+  const final = sessionStatus === "ended" && !!result;
 
-  const byChallenge = new Map<string, Array<{ points: number; passedTests: number; totalTests: number }>>();
-  for (const s of submissions) {
-    if (s.status !== "completed") continue;
-    const group = byChallenge.get(s.challengeId) ?? [];
-    group.push({ points: s.points, passedTests: s.passedTests, totalTests: s.totalTests });
-    byChallenge.set(s.challengeId, group);
-  }
-  let codeScore = 0;
-  for (const group of byChallenge.values()) {
-    codeScore += scoreCodeChallenge(group, penalty).score;
-  }
-
+  const codeScore = submissions.reduce((sum, s) => sum + s.scoreDelta, 0);
   const finalized = quizAttempts.filter((a) => a.finalizedReason !== null);
-  let quizScore = 0;
-  if (finalized.length) {
-    finalized.sort((a, b) => b.submittedAt.getTime() - a.submittedAt.getTime());
-    quizScore = finalized[0].score;
-  }
+  const quizScore = finalized.reduce((sum, a) => sum + a.score, 0);
+  const provisionalScore = codeScore + quizScore;
 
-  let typingScore = 0;
-  for (const t of typingAttempts) {
-    const s = scoreTyping(t.wpm, t.accuracy);
-    if (s > typingScore) typingScore = s;
-  }
+  const progress = progressForEvent(eventSlug, {
+    completedSubmissions: new Set(
+      submissions.filter((s) => s.completedAt !== null).map((s) => s.challengeId),
+    ).size,
+    quizAttempts: finalized.length,
+    completedPassages: new Set(
+      typingAttempts.filter((t) => t.passageCompleted).map((t) => t.passageId),
+    ).size,
+    challengeIds,
+    quizQuestionCount,
+    typingPassageCount,
+  });
 
-  const provisionalScore = codeScore + quizScore + typingScore;
-
-  const completedChallenges = new Set(
-    submissions.filter((s) => s.status === "completed").map((s) => s.challengeId),
-  ).size;
-  const quizCompleted = quizAttempts.some((a) => a.finalizedReason !== null) ? 1 : 0;
-  const typingCompleted = typingAttempts.some((t) => t.passageCompleted) ? 1 : 0;
-
-  return {
-    score: final ? Number(result.totalScore) : provisionalScore,
-    progress: {
-      completed: completedChallenges + quizCompleted + typingCompleted,
-      total: challengeIds.length + quizQuestionCount + typingPassageCount,
-    },
-    final,
-  };
+  return { score: final ? Number(result.totalScore) : provisionalScore, progress, final };
 }
 
 /**
@@ -324,20 +316,18 @@ export async function getAdminSessionMonitor(
   const participants = session.participants ?? [];
   const sessionStatus = session.status;
 
-  const [registrations, submissions, quizAttempts, typingAttempts, challenges, questions, config, results, auditLogs] =
+  const [registrations, submissions, quizAttempts, typingAttempts, challenges, questions, results, auditLogs] =
     await Promise.all([
       db.eventRegistration.count({ where: { eventId: event.id } }),
       db.submission.findMany({
         where: { sessionId },
         take: 500,
         orderBy: { createdAt: "desc" },
-        include: { challenge: { select: { points: true } } },
       }),
       db.quizAttempt.findMany({ where: { sessionId }, take: 500, orderBy: { submittedAt: "desc" } }),
       db.typingAttempt.findMany({ where: { sessionId }, take: 500, orderBy: { completedAt: "desc" } }),
       db.challenge.findMany({ where: { eventId: event.id } }),
       db.quizQuestion.findMany({ where: { eventId: event.id } }),
-      db.scoringConfig.findUnique({ where: { eventId: event.id } }),
       db.result.findMany({ where: { sessionId } }),
       db.auditLog.findMany({ where: { entityId: sessionId }, take: 50, orderBy: { createdAt: "desc" } }),
     ]);
@@ -376,24 +366,20 @@ export async function getAdminSessionMonitor(
     const g = byParticipant.get(p.id) ?? { submissions: [], quizAttempts: [], typingAttempts: [], results: [] };
     const { score, progress } = computeParticipantAggregate({
       sessionStatus,
+      eventSlug: event.slug,
       submissions: g.submissions.map((s) => ({
         challengeId: s.challengeId,
-        points: s.challenge?.points ?? 0,
-        passedTests: s.passedTests,
-        totalTests: s.totalTests,
-        status: s.status,
+        scoreDelta: s.scoreDelta,
+        completedAt: s.completedAt,
       })),
-      quizAttempts: g.quizAttempts.map((a) => ({ score: a.score, finalizedReason: a.finalizedReason, submittedAt: a.submittedAt })),
+      quizAttempts: g.quizAttempts.map((a) => ({ score: a.score, finalizedReason: a.finalizedReason })),
       typingAttempts: g.typingAttempts.map((t) => ({
-        wpm: Number(t.wpm),
-        accuracy: Number(t.accuracy),
+        passageId: t.passageId,
         passageCompleted: t.passageCompleted,
-        completedAt: t.completedAt,
       })),
       challengeIds,
       quizQuestionCount,
       typingPassageCount,
-      config: config ?? {},
       results: g.results.map((r) => ({ totalScore: r.totalScore })),
     });
     if ((p.warningsCount ?? 0) > 0) warned++;
@@ -412,62 +398,56 @@ export async function getAdminSessionMonitor(
     createdAt: a.createdAt,
   }));
 
+  const nameOf = (participantId: string) => playerById.get(participantId)?.player?.playerName ?? "Unknown player";
   const activity: MonitorActivity[] = [];
   for (const s of submissions) {
-    const p = playerById.get(s.participantId);
     activity.push({
       id: `sub:${s.id}`,
+      at: s.createdAt,
       kind: "submission",
-      participantId: s.participantId,
-      playerName: p?.player?.playerName ?? null,
-      createdAt: s.createdAt,
+      description: `${nameOf(s.participantId)} submitted a solution`,
     });
   }
   for (const a of quizAttempts) {
-    const p = playerById.get(a.participantId);
     activity.push({
       id: `quiz:${a.id}`,
+      at: a.submittedAt,
       kind: "quiz",
-      participantId: a.participantId,
-      playerName: p?.player?.playerName ?? null,
-      createdAt: a.submittedAt,
+      description: `${nameOf(a.participantId)} submitted a quiz attempt`,
     });
   }
   for (const t of typingAttempts) {
-    const p = playerById.get(t.participantId);
     activity.push({
       id: `typing:${t.id}`,
+      at: t.completedAt,
       kind: "typing",
-      participantId: t.participantId,
-      playerName: p?.player?.playerName ?? null,
-      createdAt: t.completedAt,
+      description: `${nameOf(t.participantId)} recorded a typing attempt`,
     });
   }
   for (const p of participants) {
-    activity.push({
-      id: `join:${p.id}`,
-      kind: "join",
-      participantId: p.id,
-      playerName: p.player?.playerName ?? null,
-      createdAt: p.joinedAt,
-    });
+    const name = p.player?.playerName ?? "Unknown player";
+    activity.push({ id: `join:${p.id}`, at: p.joinedAt, kind: "join", description: `${name} joined the session` });
     if (p.status === "terminated") {
       activity.push({
         id: `term:${p.id}`,
+        at: p.joinedAt,
         kind: "termination",
-        participantId: p.id,
-        playerName: p.player?.playerName ?? null,
-        createdAt: p.joinedAt,
+        description: `${name} was removed from the session${p.terminatedReason ? ` (${p.terminatedReason})` : ""}`,
       });
     }
   }
   for (const a of session.announcements ?? []) {
-    activity.push({ id: `ann:${a.id}`, kind: "announcement", participantId: null, playerName: null, createdAt: a.createdAt });
+    activity.push({ id: `ann:${a.id}`, at: a.createdAt, kind: "announcement", description: `Announcement: ${a.message}` });
   }
   for (const al of auditLogs ?? []) {
-    activity.push({ id: `audit:${al.id}`, kind: "audit", participantId: null, playerName: null, createdAt: al.createdAt });
+    activity.push({
+      id: `audit:${al.id}`,
+      at: al.createdAt,
+      kind: "audit",
+      description: `Audit ${al.action} on ${al.entityType}`,
+    });
   }
-  activity.sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
+  activity.sort((a, b) => b.at.getTime() - a.at.getTime());
   activity.length = Math.min(activity.length, MONITOR_CAPS.activity);
 
   return {
@@ -486,7 +466,7 @@ export async function getAdminSessionMonitor(
     participants: buckets,
     totals: {
       registered: registrations,
-      joined: participants.length,
+      joined: buckets.waiting.length + buckets.active.length + buckets.finished.length + buckets.terminated.length,
       submissions: session._count.submissions ?? 0,
       warned,
     },

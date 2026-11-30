@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/db";
 import { requireAdmin } from "@/lib/admin";
+import { CANONICAL_EVENT_SLUGS } from "@/lib/event-seed-data";
 import { Card, Button, Input } from "@/components/ui";
 import { updateEventAction } from "../actions";
 
@@ -14,6 +15,7 @@ export default async function AdminEventsPage() {
   if (!admin) redirect("/dashboard");
 
   const events = await prisma.event.findMany({
+    where: { slug: { in: CANONICAL_EVENT_SLUGS } },
     include: { _count: { select: { registrations: true, teams: true } } },
     orderBy: { createdAt: "asc" },
   });

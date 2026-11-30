@@ -12,11 +12,13 @@ import { publishSessionResultsAction, recomputeResultsAction, updateResultAction
 
 export const dynamic = "force-dynamic";
 
+const liveSessionLimit = 20;
+
 export default async function AdminResultsPage() {
   const admin = await requireAdmin();
   if (!admin) redirect("/dashboard");
 
-  const [results, liveSessions] = await Promise.all([
+  const [results, liveSessionRows] = await Promise.all([
     prisma.result.findMany({
       include: {
         participant: { include: { player: true } },
@@ -28,8 +30,11 @@ export default async function AdminResultsPage() {
       where: { status: { in: ["live", "paused"] } },
       select: { id: true },
       orderBy: { startedAt: "desc" },
+      take: liveSessionLimit + 1,
     }),
   ]);
+  const showingFirst = liveSessionRows.length > liveSessionLimit;
+  const liveSessions = liveSessionRows.slice(0, liveSessionLimit);
 
   const provisionalGroups = (await Promise.all(
     liveSessions.map((session) => getAdminSessionMonitor(session.id)),
@@ -58,6 +63,11 @@ export default async function AdminResultsPage() {
           Live and paused sessions only. Scores and progress come from current attempts and submissions;
           nothing here is published.
         </p>
+        {showingFirst && (
+          <p className="mt-1 text-sm text-text-secondary">
+            Showing first {liveSessionLimit} live sessions (newest first).
+          </p>
+        )}
         {provisionalGroups.length === 0 && (
           <p className="mt-3 text-sm text-text-secondary">No live or paused sessions.</p>
         )}
