@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/db";
 import { requireAdmin } from "@/lib/admin";
@@ -56,6 +57,11 @@ export default async function AdminSessionsPage() {
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 className="font-semibold">{session.event.name}</h2>
+                <p className="mt-1 text-sm text-accent">
+                  <Link href={`/admin/sessions/${session.id}`} className="underline-offset-4 hover:underline">
+                    Open control room
+                  </Link>
+                </p>
                 <p className="text-sm text-text-secondary">
                   Pass: <span className="font-mono">{session.passCode}</span> · Status: {session.status} · Remaining: {computeRemaining(session)}s · Participants: {session._count.participants}
                 </p>
