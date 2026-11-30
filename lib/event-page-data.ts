@@ -28,6 +28,15 @@ export type EventAnnouncement = {
   publishedAt: string;
 };
 
+export type EventTeamManagement = {
+  id: string;
+  leaderId: string;
+  eventId: string;
+  registrationOpen: boolean;
+  members: { playerId: string; playerName: string; rollNumber: string }[];
+  invitations: { inviteeId: string; playerName: string }[];
+};
+
 export type EventDetailData = {
   event: EventDetailEvent;
   authenticated: boolean;
@@ -35,6 +44,8 @@ export type EventDetailData = {
   announcements: EventAnnouncement[];
   registeredPlayers: { id: string; playerName: string }[];
   teamSummary: TeamSummary | null;
+  teamManagement: EventTeamManagement | null;
+  playerId: string | null;
 };
 
 export async function getEventDetailData(slug: string): Promise<EventDetailData | null> {
@@ -80,9 +91,12 @@ export async function getEventDetailData(slug: string): Promise<EventDetailData 
   const session = await getSession().catch(() => null);
   let registered = false;
   let teamSummaryData: TeamSummary | null = null;
+  let teamManagement: EventTeamManagement | null = null;
+  let playerId: string | null = null;
   if (session?.user) {
     try {
       const profile = await getOrCreatePlayerProfile(session.user as AuthUser);
+      playerId = profile.id;
       const registration = await prisma.eventRegistration.findUnique({
         where: { eventId_playerId: { eventId: event.id, playerId: profile.id } },
       });
@@ -99,11 +113,32 @@ export async function getEventDetailData(slug: string): Promise<EventDetailData 
           }),
         ]);
         const team = membership?.team ?? invitation?.team;
-        if (team) teamSummaryData = buildTeamSummary(team, profile.id);
+        if (team) {
+          teamSummaryData = buildTeamSummary(team, profile.id);
+          if (team.members.some((member) => member.playerId === profile.id)) {
+            teamManagement = {
+              id: team.id,
+              leaderId: team.leaderId,
+              eventId: event.id,
+              registrationOpen: event.registrationOpen,
+              members: team.members.map((member) => ({
+                playerId: member.playerId,
+                playerName: member.player.playerName,
+                rollNumber: member.player.rollNumber,
+              })),
+              invitations: team.invitations.map((inv) => ({
+                inviteeId: inv.inviteeId,
+                playerName: inv.invitee.playerName,
+              })),
+            };
+          }
+        }
       }
     } catch {
       registered = false;
       teamSummaryData = null;
+      teamManagement = null;
+      playerId = null;
     }
   }
 
@@ -135,5 +170,7 @@ export async function getEventDetailData(slug: string): Promise<EventDetailData 
     })),
     registeredPlayers: eventRosterLabels(isTeamEvent(event.participationType), registrations, rosterLinks),
     teamSummary: teamSummaryData,
+    teamManagement,
+    playerId,
   };
 }

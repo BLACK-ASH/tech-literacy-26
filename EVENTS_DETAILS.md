@@ -1,352 +1,507 @@
-# TECH LITERACY DAY — Confirmed Event Details
+# TECH LITERACY DAY — Event Details, Rules & Regulations
 
 **Event date:** 2 December 2026  
-**Document:** Confirmed event descriptions, formats and workflows
+**Event lineup:** Seven events  
+**Document purpose:** Participant-facing event descriptions, formats, rules, preparation information and judging guidelines.
 
-This document records the six events retained in the current TECH LITERACY DAY lineup. Digital Escape Room was discussed and subsequently removed from the event scope.
+This document describes what each event is, how participants take part, and the rules they must follow. It intentionally excludes website, software, Digital Arena and implementation specifications.
 
-## Event lineup
+> **Schedule note:** The event date is recorded as 2 December 2026. Exact reporting times and venues should be announced by the organizers. CODEQUEST will take place in the computer lab. Other venue allocations should be confirmed in the final event schedule.
 
-| # | Event | Participation | Duration | Format |
-|---|---|---|---|---|
-| 1 | Code Rush | Individual | 30 minutes | Digital Arena |
-| 2 | Bug Hunt | Individual | 30 minutes | Digital Arena |
-| 3 | Tech Quiz Arena | Individual | 30 minutes | Digital Arena |
-| 4 | Keyboard Ninjas | Individual | 30 minutes | Digital Arena |
-| 5 | UI Battle | Individual | 30 minutes | Offline competition and judging |
-| 6 | Hackathon — Lackathon | Individual or team of 2–4 | 1 day of preparation + 30-minute presentation | Offline competition and judging |
+## Event lineup at a glance
+
+| No. | Event | Participation | Duration | Format / Location |
+|---:|---|---|---|---|
+| 1 | Code Rush | Individual | 30 minutes | Programming challenge |
+| 2 | Bug Hunt | Individual | 30 minutes | Debugging challenge |
+| 3 | Tech Quiz Arena | Individual | 30 minutes | Technical MCQ quiz |
+| 4 | Keyboard Ninjas | Individual | 30 minutes | Typing speed and accuracy |
+| 5 | UI Battle | Individual | 30 minutes | Offline design challenge |
+| 6 | Lackathon | Individual or team of 2–4 | One day of preparation + 30-minute presentation | Offline project challenge |
+| 7 | CODEQUEST — Tech Treasure Relay | Team-based | Total duration and turn length to be announced | Indoor investigation game in the computer lab |
 
 ---
 
-## 1. Code Rush
+# 1. Code Rush
 
 **Category:** Competitive Programming  
-**Participation:** Individual (Solo)  
-**Duration:** 30 minutes  
-**Platform:** Digital Arena
+**Participation:** Individual (solo)  
+**Duration:** 30 minutes
 
-### Description
+## About the event
 
-Code Rush is a timed programming competition in which participants solve coding problems using their programming knowledge, logical thinking and problem-solving skills. Participants write and test code under time pressure. Solutions are evaluated automatically against test cases.
+Code Rush is a timed programming competition in which participants solve coding problems using programming knowledge, logical reasoning and problem-solving skills. Participants must understand each problem, develop a working solution and complete as many challenges as possible within the time limit.
 
-### How the competition works
+## How it works
 
-1. The participant enters the Code Rush session using the session pass and waits in the waiting room.
-2. The host starts the session. The official 30-minute timer begins for the session.
-3. All configured problems become available. Participants can choose problems in any order.
-4. Each problem provides a statement, constraints and visible sample inputs and outputs.
-5. The participant selects a supported programming language and writes a solution in the built-in code editor.
-6. The participant selects **Run** to execute the code against visible sample inputs. Running sample tests can be repeated and does not affect the score.
-7. When ready, the participant selects **Submit**. The system evaluates the solution against hidden test cases.
-8. The participant can continue to another problem or retry a solution while the session remains active.
-9. When the session ends, submissions are finalized and the results are prepared for admin review.
+1. Participants receive access to the set of programming problems when the competition begins.
+2. Each problem includes a description, constraints and sample input/output examples.
+3. Participants may choose the order in which they solve the problems.
+4. They write and test a solution using one of the programming languages announced by the organizers.
+5. Sample tests can be used to check the basic behavior of a solution.
+6. When ready, participants submit their solution for evaluation against the challenge's test cases.
+7. Participants may move to another problem or improve a previous solution while time remains.
+8. All work must be submitted before the 30-minute deadline.
 
-### Editor and code execution
+## Rules and regulations
 
-- **Editor:** Monaco Editor.
-- **Execution and judging:** Self-hosted Judge0 Community Edition (Judge0 CE).
-- Code is executed by the arena's server-side execution service; participants do not need to install a compiler or IDE.
-- The administrator configures the supported programming languages for the session.
-- Sample tests are visible to participants; hidden test cases are not exposed.
+- Participation is strictly individual. Discussion or collaboration with other participants is not allowed.
+- Participants must solve the announced problems during the competition.
+- Only the programming languages announced for the event may be used.
+- Participants may attempt the problems in any order.
+- Sample tests may be used for practice; passing the samples alone does not guarantee a correct solution.
+- Solutions must satisfy the problem requirements, including relevant edge cases.
+- Compilation errors, runtime errors and incorrect outputs count as unsuccessful submissions.
+- Participants must not share solutions, copy another participant's code or seek help from another person.
+- External assistance, messaging, answer sharing or the use of another person's completed solution is not allowed.
+- Submissions made after the deadline will not be considered unless the organizers announce an event-wide extension.
 
-### Evaluation and time
+## Evaluation and ranking
 
-- A solution that passes all hidden tests receives the full available challenge points.
-- A partially correct solution can receive partial points based on passed tests.
-- A failed submission loses points according to the configured penalty.
-- Compilation and runtime failures count as failed submissions.
-- Submission attempts are unlimited; there is no attempt quota. Failed submissions still incur the configured point loss.
-- Actual time spent solving and retrying is naturally included in the session time. Time taken is recorded and considered in the result.
-- The exact point values and failed-submission deductions are configured for the event; no fixed numerical formula has been selected yet.
+- Each problem has an assigned point value.
+- A fully correct solution receives the available points for that problem.
+- Partial credit may be awarded according to the proportion of test cases passed.
+- The best evaluated attempt is used for the correctness portion of a problem's score.
+- Under the current scoring rule, each failed submission deducts 2 points from that problem's score; the score for a problem cannot fall below zero.
+- Final ranking is based on total score. Completion time and submission time may be used as tie-breakers.
 
-### Admin preparation and operation
+## Participant preparation
 
-The administrator can create problems manually or bulk-import them, add problem descriptions and constraints, provide sample inputs and outputs, configure hidden test cases, select supported languages, set challenge points and configure scoring. During the session, the administrator can monitor activity and use the common session controls to start, pause, resume, extend or stop the session.
+- Revise programming fundamentals, conditionals, loops, arrays/strings, functions and basic problem-solving patterns.
+- Be comfortable reading a problem statement and testing boundary cases.
+- Arrive at the assigned venue before the reporting time and follow the invigilator's instructions.
 
 ---
 
-## 2. Bug Hunt
+# 2. Bug Hunt
 
 **Category:** Debugging and Programming  
-**Participation:** Individual (Solo)  
-**Duration:** 30 minutes  
-**Platform:** Digital Arena
+**Participation:** Individual (solo)  
+**Duration:** 30 minutes
 
-### Description
+## About the event
 
-Bug Hunt is a practical debugging competition. Participants receive programs containing intentional errors and must inspect, correct and test the code so that it behaves as expected. The challenges test code reading, debugging, logical thinking and programming fundamentals.
+Bug Hunt is a practical debugging competition. Participants receive programs containing intentional errors and must inspect, correct and test the code so that it behaves as expected. The event tests code reading, debugging ability, logical thinking and understanding of programming fundamentals.
 
-### Challenge structure
+## Challenge format
 
-- Each challenge is a separate, independent buggy program.
-- Challenges can contain a mixture of syntax, logical, runtime, conditional, loop, calculation and edge-case errors.
-- Each challenge describes the expected behaviour and provides visible sample inputs and outputs.
-- Programming languages are configured separately for Bug Hunt; they do not have to match the languages enabled for Code Rush.
+Each challenge is an independent buggy program. A challenge may contain one or more of the following:
 
-### How the competition works
+- Syntax errors.
+- Logical errors.
+- Incorrect conditions or comparisons.
+- Loop and iteration mistakes.
+- Calculation or operator errors.
+- Runtime errors.
+- Edge-case handling problems.
 
-1. The participant enters the Bug Hunt session using the session pass and waits in the waiting room.
-2. The host starts the session and the official 30-minute timer begins.
-3. Multiple independent debugging challenges become available.
-4. The participant selects a challenge and examines its buggy source code.
-5. The participant edits the code in the built-in editor to fix the problem.
-6. The participant selects **Run** to test against visible sample cases. This can be repeated without affecting the score.
-7. The participant selects **Submit** when ready. The system evaluates the fix against hidden test cases.
-8. The participant can retry or move to another independent challenge while the session remains active.
-9. At the end of the session, submissions are finalized and results are prepared for admin review.
+Each challenge explains the expected behavior and may include sample input/output examples.
 
-### Editor and evaluation
+## How it works
 
-Bug Hunt reuses the Code Rush editor and execution service:
+1. Participants receive multiple independent debugging challenges when the competition begins.
+2. They select a challenge and inspect the provided source code.
+3. They identify the defect or defects and modify the code to correct its behavior.
+4. They may test the corrected program against the provided sample cases.
+5. When ready, they submit the corrected solution for evaluation.
+6. Participants may retry a challenge or move to another one while time remains.
+7. All work must be submitted before the 30-minute deadline.
 
-- **Editor:** Monaco Editor.
-- **Execution and judging:** Self-hosted Judge0 CE.
-- **Run:** Executes the edited program against visible sample cases.
-- **Submit:** Evaluates the program against hidden test cases.
-- Participants see compilation/execution status and the number of passed and failed tests.
-- Hidden test inputs and expected outputs remain concealed.
-- Full success receives the available challenge points; partial success can receive partial points.
-- Failed submissions, including compilation or runtime failures, incur configured point deductions.
-- Submission attempts are unlimited, but failed submissions still lose points.
-- Time taken is recorded and considered in the result.
+## Rules and regulations
 
-### Admin preparation and operation
+- Participation is strictly individual. Collaboration and sharing fixes are not allowed.
+- Participants must correct the supplied program rather than replace the task with an unrelated solution.
+- The corrected program must produce the behavior described in the challenge.
+- Only the languages announced for Bug Hunt may be used.
+- Participants may attempt the challenges in any order.
+- Compilation errors, runtime errors and incorrect outputs count as unsuccessful submissions.
+- Participants must not copy another participant's correction or obtain outside help.
+- External messaging, answer sharing and unauthorized assistance are prohibited.
+- Submissions after the deadline will not be considered unless the organizers announce an extension.
 
-The administrator can create or bulk-import independent debugging challenges, add the intentionally buggy source code, define expected behaviour, configure sample and hidden test cases, select Bug Hunt programming languages, assign challenge points and configure scoring. The administrator can monitor the session and use the common session controls.
+## Evaluation and ranking
+
+- Each challenge has an assigned point value.
+- Full points are awarded when the corrected program passes all evaluation cases.
+- Partial credit may be awarded based on the proportion of cases passed.
+- The best evaluated attempt is used for the correctness portion of a challenge's score.
+- Under the current scoring rule, each failed submission deducts 2 points from that challenge's score; the score cannot fall below zero.
+- Final ranking is based on total score. Completion time and submission time may be used as tie-breakers.
+
+## Participant preparation
+
+- Revise syntax, conditions, loops, functions, arrays/strings and common programming mistakes.
+- Practice reading unfamiliar code and tracing its execution.
+- Focus on finding the cause of a defect, not just changing code until it appears to work.
 
 ---
 
-## 3. Tech Quiz Arena
+# 3. Tech Quiz Arena
 
 **Category:** Technical Knowledge and Trivia  
-**Participation:** Individual (Solo)  
-**Duration:** 30 minutes  
-**Platform:** Digital Arena
+**Participation:** Individual (solo)  
+**Duration:** 30 minutes
 
-### Description
+## About the event
 
-Tech Quiz Arena is an individual technical knowledge competition. Participants answer multiple-choice questions covering technology and computing topics. The competition focuses on knowledge, accuracy and completing the quiz within the overall time limit.
+Tech Quiz Arena is an individual quiz that tests participants' knowledge of technology and computing. Questions are presented in multiple-choice format and cover a mix of technical concepts, computing fundamentals and general technology awareness.
 
-### Question format and presentation
+## Question format
 
 - Multiple-choice questions (MCQs) only.
-- All questions are displayed together in the quiz interface.
-- One overall session timer applies; questions are not submitted one at a time or round by round.
-- Participants can navigate between questions and change selected answers before final submission.
+- Each question has a set of answer options and one correct answer.
+- All questions are made available together.
+- Participants may move between questions and revise their selections before final submission.
 
-### How the competition works
+## How it works
 
-1. The participant enters the Tech Quiz Arena session using the session pass and waits in the waiting room.
-2. The host starts the session and the overall 30-minute timer begins.
-3. All questions become available together.
-4. The participant selects answers and can revisit questions before submitting.
-5. The participant submits the complete answer sheet once, as a single submission.
-6. The system automatically evaluates the submitted answers.
-7. When the session ends, results are prepared for admin review and approval before publication.
+1. The complete question set is presented when the competition begins.
+2. Participants read each question and select an answer.
+3. They may leave a question unanswered and return to it later.
+4. They may change their selected answers while the competition is open.
+5. Participants submit the complete answer sheet once, before the deadline.
+6. Answers are evaluated after submission or when the competition closes, according to the organizer's instructions.
 
-### Admin preparation and operation
+## Rules and regulations
 
-The administrator can create questions manually or bulk-import them, add answer options, define the correct answer, assign points and prepare the quiz session. During the competition, the administrator can monitor the session and use the common session controls. Results are reviewed before they are published.
+- Participation is strictly individual.
+- Participants must answer the questions independently.
+- Only one final answer sheet is accepted from each participant.
+- Answers may be changed before final submission, but not after the answer sheet has been finalized.
+- Participants must not communicate answers, share question content with other participants or seek outside assistance.
+- Phones, search engines, notes and other reference material are not allowed unless explicitly permitted by the organizers.
+- Unanswered questions receive no points.
+- The complete answer sheet must be submitted within the 30-minute limit.
+
+## Evaluation and ranking
+
+- Each question carries the point value announced by the organizers.
+- Correct answers receive their assigned points.
+- Incorrect and unanswered answers receive zero points under the default no-negative-marking rule.
+- Final ranking is based on the total score. Earlier final submission may be used as a tie-breaker when scores are equal.
+
+## Participant preparation
+
+Review computing fundamentals, programming concepts, operating systems, databases, networking, cybersecurity, internet technologies and notable technology developments.
 
 ---
 
-## 4. Keyboard Ninjas
+# 4. Keyboard Ninjas
 
 **Category:** Typing Speed and Accuracy  
-**Participation:** Individual (Solo)  
-**Duration:** 30 minutes  
-**Platform:** Digital Arena
+**Participation:** Individual (solo)  
+**Duration:** 30 minutes
 
-### Description
+## About the event
 
 Keyboard Ninjas is a typing competition that measures how quickly and accurately participants can type provided passages. It tests typing speed, precision, concentration and consistency.
 
-### Passage format
+## Passage format
 
-- Participants receive the same passages in the same order.
-- The competition contains multiple shorter passages rather than one continuous passage.
-- Participants can continue typing without correcting every mistake.
-- Mistakes are recorded and affect accuracy and scoring.
+- All participants receive the same passages in the same order.
+- The competition uses multiple shorter passages rather than one continuous passage.
+- Participants should type the displayed text as accurately as possible.
+- Typing errors are recorded and affect the accuracy score.
+- Participants may continue typing without correcting every mistake; errors still count toward accuracy.
 
-### How the competition works
+## How it works
 
-1. The participant enters the Keyboard Ninjas session using the session pass and waits in the waiting room.
-2. The host starts the session and the official 30-minute timer begins.
-3. The first typing passage appears with a text input area.
-4. The participant types the passage. The system tracks typed characters, errors, speed and accuracy.
-5. The participant progresses through the passages in the configured order.
-6. The system records passage progress and overall performance until the session ends.
-7. Results are calculated automatically and prepared for admin review.
+1. The first passage is displayed when the competition begins.
+2. Participants type the passage in the provided typing area.
+3. Once a passage is completed, the next passage becomes available.
+4. Participants continue through the passages in the announced order while time remains.
+5. Typing speed, accuracy, errors and passage progress are recorded for evaluation.
+6. The competition ends after 30 minutes, and the results are calculated.
 
-### Evaluation
+## Rules and regulations
 
-The system records and calculates:
+- Participation is strictly individual.
+- All participants must type the same passage sequence.
+- Participants must type the displayed passages themselves.
+- Copying and pasting text, using scripts, macros, automated typing tools or another person's assistance is prohibited.
+- Participants must not interfere with another participant's workstation.
+- Accuracy matters as well as speed; typing unrelated or random characters will not improve the result.
+- Participants must follow the passage order and stop when the competition ends.
+
+## Evaluation and ranking
+
+The event records:
 
 - Words per minute (WPM).
 - Typing accuracy.
-- Total errors.
-- Passage progress and completion.
-- Time taken.
+- Number of incorrect characters.
+- Passage completion and progress.
 
-Both speed and accuracy contribute to the result. The exact scoring formula has not yet been specified.
+The effective typing score is calculated as:
 
-### Admin preparation and operation
+**Effective WPM = WPM × (Accuracy ÷ 100)**
 
-The administrator can create or bulk-import passages, arrange their order, configure the session duration and configure event scoring. All participants receive the same passage sequence.
+The displayed result is rounded to the nearest whole number. Participants are ranked by effective WPM, with higher accuracy used as a tie-breaker if required.
+
+## Participant preparation
+
+Practice typing ordinary paragraphs with attention to both speed and accuracy. Participants should use a comfortable typing posture and avoid sacrificing accuracy for raw speed.
 
 ---
 
-## 5. UI Battle
+# 5. UI Battle
 
 **Category:** UI/UX Design and Creativity  
-**Participation:** Individual (Solo)  
+**Participation:** Individual (solo)  
 **Duration:** 30 minutes  
-**Platform:** Offline competition; registration and announcements are supported by the website
+**Format:** Offline design competition
 
-### Description
+## About the event
 
-UI Battle is a rapid interface-design competition. Participants receive a design brief and independently create an attractive, functional and user-friendly interface within the allotted time. The event tests creativity, design thinking, layout, usability and visual communication.
+UI Battle is a rapid interface-design competition. Participants receive a surprise design brief and independently create an attractive, clear and user-friendly interface within the allotted time. The event tests creativity, design thinking, layout, usability and visual communication.
 
-### How the competition works
+## How it works
 
-1. Students register for UI Battle through the event website.
-2. Organizers provide the surprise design brief at the start of the competition.
-3. Participants work independently using their preferred design tools.
-4. Participants have 30 minutes to complete their design.
-5. Designs are presented or submitted to the organizers outside the Digital Arena.
-6. Evaluation is conducted manually outside the platform.
+1. Participants report to the assigned venue before the competition begins.
+2. Organizers reveal the design brief at the start of the event.
+3. Participants review the brief and plan their approach.
+4. Each participant creates a design independently using an allowed design tool or method.
+5. Participants must complete and submit or present their work within 30 minutes.
+6. Judges review the submitted designs after the competition.
 
-### Event rules
+## Rules and regulations
 
-- Individual participation.
-- The brief is revealed at the start of the competition.
-- Participants must create their design within the allotted time.
-- Participants should not use a pre-made design specifically created for the announced challenge.
-- Design tools and supporting assets may be used as permitted by the organizers.
-- Work must be presented or handed in by the competition deadline.
+- Participation is strictly individual.
+- The design brief is revealed only at the start of the competition.
+- Participants must create their response within the allotted 30 minutes.
+- A pre-made design specifically created for the announced challenge must not be submitted as original work.
+- Design software and supporting assets may be used as permitted by the organizers.
+- Participants must not copy another participant's work.
+- Work must be submitted or presented using the method announced by the organizers before the competition starts.
+- Late submissions may be disqualified unless the organizers announce an extension.
+- Judges' decisions on the evaluation are final, subject to the event's announced review process.
 
-### Platform involvement
+## Suggested judging criteria
 
-The website provides event information, registration and announcements. There is no dedicated online design workspace, digital competition session or in-arena judging workflow for UI Battle.
+Judges should evaluate the work consistently using the following criteria:
+
+- **Brief adherence:** Does the design address the announced problem and requirements?
+- **Visual hierarchy and layout:** Is the information organized clearly?
+- **Usability:** Is the interface understandable and easy to navigate?
+- **Creativity:** Does the design show thoughtful and original ideas?
+- **Completeness and presentation:** Is the submission sufficiently developed and clearly presented?
+
+The organizers should announce any score weights before judging begins.
+
+## Participant preparation
+
+Be familiar with at least one design tool or a permitted sketching method. Practice layout, typography, spacing, color selection, visual hierarchy and basic usability principles.
 
 ---
 
-## 6. Hackathon — Lackathon
+# 6. Lackathon
 
 **Category:** Innovation, Development and Problem Solving  
 **Participation:** Individual or team of 2–4 members  
-**Duration:** 1 day of preparation + 30-minute presentation  
-**Platform:** Offline competition; registration and team management are supported by the website
+**Duration:** One day of preparation + 30-minute presentation  
+**Format:** Offline development and presentation
 
-### Description
+## About the event
 
-Lackathon is a development and innovation competition in which participants receive a problem statement one day before the event. They use the preparation period to design and build a solution, then present and demonstrate their work on event day. The competition focuses on problem-solving, creativity, implementation and the ability to explain technical decisions.
+Lackathon is a development and innovation competition. Participants receive a problem statement one day before the event, use the preparation period to design and build a solution, and present and demonstrate their work on event day. The event focuses on problem-solving, creativity, implementation and the ability to explain technical decisions.
 
-### How the competition works
+## How it works
 
-**Phase 1 — Problem release**
+### Phase 1 — Problem release
 
 - Organizers release the problem statement one day before the event.
 - Participants receive the requirements and competition guidelines.
-- Participants may compete individually or in teams of 2–4 members.
+- Participants compete individually or in teams of 2–4 members.
 
-**Phase 2 — Preparation and development**
+### Phase 2 — Preparation and development
 
-- Participants work on their solutions during the preparation period.
-- They can build a prototype, application, website, automation or another suitable technical solution.
-- Participants use their own development environment and permitted tools.
+- Participants use the preparation period to plan and develop a solution for the announced problem.
+- Suitable submissions may include a prototype, application, website, automation or another relevant technical solution.
+- Participants may use their own development environment and permitted tools.
 
-**Phase 3 — Presentation and demonstration**
+### Phase 3 — Presentation and demonstration
 
 - Participants attend their assigned presentation slot on event day.
-- Each participant or team has a 30-minute presentation slot.
+- Each participant or team receives a 30-minute slot.
 - They explain the problem, proposed solution, implementation and important technical decisions.
-- They demonstrate their working solution and answer questions from the evaluators.
-- Judging and evaluation take place manually outside the Digital Arena.
+- They demonstrate the working solution and answer questions from the evaluators.
+- Evaluation is conducted manually by the judges.
 
-### Team registration and management
+## Team rules
 
-- A student creates a team and becomes its leader.
-- The leader invites other registered players through the website.
-- Invited students accept or reject the invitations.
-- Team registration can happen before all members have joined.
-- The leader can invite, remove or replace members while registration is open.
-- Team membership is locked when registration closes.
-- The final team must contain 2–4 members before the competition.
-- Students can belong to different teams for different events.
+- A team must contain 2–4 members.
+- One member must be identified as the team leader or primary contact.
+- The final team membership must be confirmed before registration closes.
+- Team members should contribute to the project and understand the work being presented.
+- Each member should be able to explain their own contribution and relevant parts of the solution.
+- Team membership changes after the announced registration deadline require organizer approval.
 
-### Event rules
+## Event rules and regulations
 
-- The problem statement is released one day before the event.
-- The solution must be developed for the announced challenge.
-- Completed projects created before the challenge announcement should not be presented as the solution.
-- Frameworks, libraries, APIs and development tools may be used.
-- AI tools may be used, but participants must be able to explain their use and the resulting implementation.
-- Participants must be ready to demonstrate their solution.
-- Team members should contribute and be able to explain their respective roles.
-- Presentation and manual evaluation take place outside the Digital Arena.
+- The solution must address the problem statement released by the organizers.
+- A completed project created before the problem announcement must not be presented as though it was developed for the announced challenge.
+- Existing frameworks, libraries, APIs and development tools may be used.
+- AI tools may be used, but participants must disclose their use when asked and explain the resulting implementation.
+- Participants must ensure that they have permission to use any external assets, code or services included in their project.
+- The project must be ready for demonstration during the assigned slot.
+- Teams must not misrepresent the work or contributions of their members.
+- Judges may ask questions about the implementation, design choices, limitations and individual contributions.
+- Presentation and evaluation take place outside the Digital Arena.
 
-### Platform involvement
+## Suggested judging criteria
 
-The website supports event information, individual or team registration, invitations, announcements and schedule information. Development, presentation, project demonstration and judging remain offline; no dedicated online hackathon workspace or in-arena judging workflow is required.
+- **Problem understanding:** How well does the solution address the announced problem?
+- **Functionality:** Does the proposed solution work, and can the important features be demonstrated?
+- **Creativity and usefulness:** Is the approach thoughtful and useful?
+- **Technical execution:** Are the implementation and technical choices appropriate?
+- **Presentation and explanation:** Can the participant or team communicate the solution clearly and answer questions?
+- **Team contribution:** For team entries, can members explain and demonstrate their contributions?
 
----
+The organizers should announce score weights and any presentation-time allocation before the presentation sessions.
 
-## Shared Digital Arena Rules
+## Participant preparation
 
-These rules apply to Code Rush, Bug Hunt, Tech Quiz Arena and Keyboard Ninjas.
-
-### Session access and operation
-
-- The administrator creates a session; creating it does not start the competition.
-- A unique shared session pass is generated for each session.
-- Eligible registered participants enter the pass and join the waiting room.
-- The administrator explicitly starts the session.
-- The administrator can pause, resume, increase the remaining time or stop the session.
-- A pause freezes the official timer and suspends participant interaction.
-- Stopping a session requires an admin confirmation step.
-- The official timer is controlled by the server.
-
-### Leaving and suspicious activity
-
-- Players who voluntarily leave an active arena must use the exit flow and type `EXIT` to confirm. The current work is submitted before leaving.
-- Tab switching or leaving fullscreen is treated as a suspicious interruption, not an immediate voluntary exit.
-- The agreed escalation is a warning for the first incident, a final warning for the second and automatic submission plus termination on the third.
-- A 15-second away-from-arena grace period applies. If the player does not return within that period, current work is automatically submitted and their participation in that session ends.
-- A normal website can detect browser visibility and focus changes but cannot fully prevent operating-system-level application switching. Stronger lockdown requires managed lab computers and kiosk-mode controls.
-
-### Saving and reconnection
-
-- Player progress should be saved automatically where possible.
-- Reconnecting should restore the participant to the same session and preserve saved work.
-- Browser refresh must not reset the official session timer.
-- Network disconnection is not automatically classified as cheating.
-
-### Results
-
-- Automatic results are reviewed by the administrator before publication.
-- Live leaderboard visibility is configurable per event.
-- Public rankings use player names rather than full student names.
-- Published results can show score, rank, time taken, submission status and relevant judge remarks.
+Prepare a development environment, verify that the project can run, and keep the demonstration ready. Teams should agree on responsibilities and ensure that every member understands the submitted solution.
 
 ---
 
-## Final Scope Summary
+# 7. CODEQUEST — Tech Treasure Relay
 
-### Digital Arena events
+**Category:** Team Investigation, Logic and Puzzle Solving  
+**Participation:** Teams  
+**Location:** Computer lab  
+**Format:** Indoor, station-based treasure hunt with timed player rotation  
+**Total duration:** To be announced  
+**Turn duration:** To be announced
 
-1. Code Rush — built-in code editor, Run and Submit, hidden test evaluation.
-2. Bug Hunt — independent buggy programs, code correction, Run and Submit, hidden test evaluation.
-3. Tech Quiz Arena — MCQ-only quiz with one overall timer and one final answer-sheet submission.
-4. Keyboard Ninjas — multiple common typing passages, with automatic speed and accuracy tracking.
+## About the event
 
-### Offline events supported by the website
+CODEQUEST is a team-based treasure hunt in which participants investigate a mystery by finding, decoding and connecting a series of clues. The activity combines logical reasoning, observation, general knowledge, technology-related puzzles and real-world clues.
 
-5. UI Battle — individual 30-minute design competition, manually evaluated outside the platform.
-6. Hackathon — Lackathon — individual or team of 2–4, one-day preparation and a 30-minute presentation, manually evaluated outside the platform.
+The competition follows a relay format: only one member of a team actively investigates at a time. Each active player gets a limited turn to search the permitted area, examine clues, solve puzzles and bring information back to the team. The team then hands over to the next member. A team may switch players before the turn ends if it wants to change its strategy.
 
-**Removed from scope:** Digital Escape Room.
+The event is designed for a small indoor space. It emphasizes observation, reasoning, memory, communication and teamwork rather than running or physical speed.
 
-**Not yet fixed:** Exact numerical scoring formulas, exact penalty values, exact event start times, venue details and the final question bank/challenge content. These should be decided by the organizers during event preparation.
+## Core objective
 
+Work together to uncover the connected clues and solve the final mystery. The final answer may be a code, phrase, location within the lab, identity, or another solution defined in the event briefing.
 
+## How it works
+
+1. Teams report to the computer lab and receive the event briefing, team identification and starting instructions.
+2. The organizers explain the boundaries of the investigation area, the relay procedure, the turn duration and how answers must be submitted.
+3. The first team member begins the investigation while the remaining members stay at the designated team area.
+4. The active member searches only the permitted zones, observes the supplied objects and clue materials, solves available puzzles and records or relays useful information to the team.
+5. When the turn ends, the active member returns and hands over to the next teammate.
+6. A team may request an early switch through the announced handover method. The next member becomes active only after the handover is acknowledged by the organizer.
+7. Teammates combine information from earlier turns, identify connections between clues and plan the next investigation.
+8. The relay continues until the team solves the final mystery or the overall event time ends.
+9. The team submits its final answer in the format and at the location specified in the briefing.
+
+## Relay rules
+
+- Participation is team-based. Only one member per team may actively investigate at any moment.
+- A player may investigate only during their own active turn.
+- Teammates who are not active may think, discuss information already discovered and guide the active player from the designated team area, but they must not enter the investigation zones or search for clues themselves.
+- Early switching is allowed. The outgoing player must complete the handover before the next player begins.
+- Teams must follow the announced turn limit and rotation procedure.
+- Teams may choose their own rotation order unless the organizers announce a fixed order.
+- A player must not continue searching after their turn has ended.
+
+## Investigation and clue rules
+
+- Clues may be placed on cards, in printed materials, on designated objects or at marked investigation stations.
+- Teams may inspect only the areas and materials identified by the organizers as part of the game.
+- Participants must not force open, move, damage or tamper with furniture, computer equipment, lab equipment, doors, cabinets or other room property.
+- Participants must not remove a clue or object from its marked location unless the instructions explicitly permit it.
+- Any clue cards or objects that are permitted to be collected must be returned or handed in as instructed.
+- Teams must not enter another team's designated area, interfere with another team's materials or intentionally reveal answers to other teams.
+- No running, pushing, shouting over other teams or unsafe movement is permitted.
+- Phones, internet searches, outside help and personal reference materials are not permitted unless the organizers explicitly allow them in the briefing.
+- Participants must not use lab computers or equipment for activities unrelated to the announced puzzles.
+
+## Team conduct and fairness
+
+- Teams must work only with their registered members.
+- Only the active player may physically investigate the designated clue area.
+- Teams may communicate with one another internally, but may not receive hints or answers from spectators or other teams.
+- Participants must not conceal, alter, destroy or relocate clues to gain an advantage.
+- Organizers may invalidate a clue, answer or team attempt if materials have been tampered with or rules have been breached.
+- The organizers' instructions regarding safety, room boundaries and clue handling must be followed at all times.
+
+## Suggested scoring and winner selection
+
+The organizers should use a simple, announced scoring sheet:
+
+- Award points for correctly solved clue checkpoints or puzzles.
+- Award additional points for the correct final mystery solution.
+- Do not deduct points for an incorrect answer unless a penalty has been announced before the event.
+- If teams finish with the same score, the earliest verified correct final submission may be used as the tie-breaker.
+- If hints are part of the game, announce any hint-related scoring effect before the competition starts.
+
+The final score should reward correct reasoning and clue connections. Speed should be used only as a tie-breaker, not as a reason to encourage rushing around the lab.
+
+## Lab setup and materials
+
+**Recommended organizer preparation:**
+
+- A clearly marked starting and team area for each team.
+- Clearly identified investigation zones and safe movement paths.
+- Numbered or labeled clue cards, puzzle sheets and permitted objects.
+- A team answer sheet or clue-recording sheet.
+- A visible timer or an announced signal for turn changes.
+- A controlled handover point so that only one member per team is active at a time.
+- A final answer submission point and a scoring sheet for judges.
+- A pre-event check to ensure clues do not interfere with lab equipment, electrical connections, safety exits or other restricted areas.
+
+**Recommended participant preparation:** Bring a pen and be ready to observe, take notes, communicate clearly and solve clues as a team. The organizers should confirm the team-size limit and whether any additional stationery is required.
+
+## Details to announce before registration or briefing
+
+The activity concept is defined, but the following operational details have not yet been confirmed and should be published by the organizers:
+
+- Minimum and maximum team size. **Suggested starting point: 3–4 members per team.**
+- Total event duration.
+- Length of each player's turn.
+- Number of investigation zones and clue checkpoints.
+- Whether teams start simultaneously or in staggered slots.
+- Exact scoring values and any hint policy.
+- Whether the final answer is submitted verbally, on paper or to a judge.
+
+---
+
+# General Rules for All Events
+
+These rules apply unless an event-specific rule above says otherwise.
+
+1. Participants must complete registration and follow the organizers' reporting instructions.
+2. Participants must arrive at the assigned venue before their event begins. Late entry is subject to the organizers' decision and may reduce available participation time.
+3. Participants must follow instructions from event coordinators, judges and invigilators.
+4. Cheating, plagiarism, impersonation, unauthorized collaboration, deliberate disruption and interference with another participant's work are prohibited.
+5. Participants must use only the tools, materials and assistance permitted for their event.
+6. Participants must respect college property, lab equipment, event materials and other participants.
+7. Mobile phones and internet access may be restricted depending on the event. The event-specific rules and briefing take priority.
+8. Organizers may disqualify a participant or team for serious or repeated violations, subject to a clear explanation of the violation.
+9. Any technical, material or safety issue must be reported to the event coordinator immediately. Participants should not attempt to resolve equipment or electrical issues themselves.
+10. Event-specific deadlines and submission instructions announced by the organizers must be followed.
+11. Judges' scoring should follow the announced criteria. The organizers should communicate the procedure for raising a scoring concern before results are finalized.
+12. The organizers may clarify rules before an event begins. Any clarification that affects scoring or eligibility must be communicated to all affected participants.
+
+---
+
+# Organizer Checklist Before Publishing the Final Schedule
+
+The following details should be confirmed and communicated to participants:
+
+- Exact start times, reporting times and venues for each event.
+- Registration deadlines and any participant or team-size limits not already specified.
+- Programming languages available for Code Rush and Bug Hunt.
+- Number of problems/challenges and point values for Code Rush and Bug Hunt.
+- Number of questions and per-question points for Tech Quiz Arena.
+- UI Battle submission method and judging weights.
+- Lackathon problem-release time, presentation slots and judging weights.
+- CODEQUEST team-size limit, total duration, player turn length, clue-zone boundaries and scoring sheet.
+- Any event-specific equipment, stationery or materials participants must bring.
+- The procedure for resolving technical problems, late arrival, ties and judging queries.
+
+**Important:** Do not publish an unconfirmed time, venue, team-size limit, score weight or turn duration as a final rule. Announce those details before the relevant event begins.

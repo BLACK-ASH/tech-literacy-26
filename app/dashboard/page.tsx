@@ -3,10 +3,7 @@ import { prisma } from "@/lib/db";
 import { getCurrentPlayer } from "@/lib/player";
 import { eventAccentStyle, getEventDesign } from "@/lib/event-design";
 import { ProfileForm } from "@/components/profile-form";
-import { TeamCreateForm } from "@/components/team-create-form";
-import { InviteForm } from "@/components/invite-form";
 import { InvitationActions } from "@/components/invitation-actions";
-import { MemberRemoveButton } from "@/components/member-remove-button";
 import { TeamSummary as TeamSummaryCard } from "@/components/team-summary";
 import { teamSummary } from "@/lib/teams";
 import { Card, Button } from "@/components/ui";
@@ -24,15 +21,6 @@ export default async function DashboardPage() {
     where: { playerId: profile.id },
     include: { event: true },
     orderBy: { registeredAt: "desc" },
-  });
-
-  const teamEvents = await prisma.event.findMany({
-    where: {
-      published: true,
-      registrationOpen: true,
-      participationType: { contains: "team" },
-    },
-    orderBy: { scheduleStart: "asc" },
   });
 
   const teams = await prisma.team.findMany({
@@ -63,7 +51,6 @@ export default async function DashboardPage() {
     take: 10,
   });
 
-  const openTeamEvents = teamEvents.filter((event) => !teams.some((team) => team.eventId === event.id));
   const teamByEventId = new Map(teams.map((team) => [team.eventId, team]));
 
   return (
@@ -84,25 +71,6 @@ export default async function DashboardPage() {
           rollNumber: profile.rollNumber,
         }}
       />
-
-      <section>
-        <h2 className="mb-3 text-xl font-semibold">Create a Team</h2>
-        {openTeamEvents.length === 0 ? (
-          <Card><p className="text-text-secondary">No open team events.</p></Card>
-        ) : (
-          <div className="grid gap-3">
-            {openTeamEvents.map((event) => (
-              <Card key={event.id}>
-                <h3 className="font-semibold">{event.name}</h3>
-                <p className="text-sm text-text-secondary">{event.category} · {event.participationType}</p>
-                <div className="mt-3">
-                  <TeamCreateForm eventId={event.id} leaderId={profile.id} />
-                </div>
-              </Card>
-            ))}
-          </div>
-        )}
-      </section>
 
       <section>
         <h2 className="mb-3 text-xl font-semibold">My Registrations</h2>
@@ -150,30 +118,11 @@ export default async function DashboardPage() {
                 <div className="mt-2">
                   <TeamSummaryCard summary={teamSummary(team, profile.id)} />
                 </div>
-                {team.leaderId === profile.id && team.event.registrationOpen && team.members.some((m) => m.playerId !== profile.id) && (
-                  <div className="mt-2 space-y-1 text-sm">
-                    {team.members
-                      .filter((m) => m.playerId !== profile.id)
-                      .map((m) => (
-                        <div key={m.id} className="flex items-center justify-between gap-2">
-                          <span>{m.player.playerName} ({m.player.rollNumber})</span>
-                          <MemberRemoveButton teamId={team.id} playerId={m.playerId} />
-                        </div>
-                      ))}
-                  </div>
-                )}
-                {team.leaderId === profile.id && team.event.registrationOpen && (
-                  <div className="mt-3">
-                    <InviteForm
-                      teamId={team.id}
-                      excludeIds={[
-                        profile.id,
-                        ...team.members.map((m) => m.playerId),
-                        ...team.invitations.map((inv) => inv.inviteeId),
-                      ]}
-                    />
-                  </div>
-                )}
+                <div className="mt-3">
+                  <Link href={`/events/${team.event.slug}`} className="text-sm font-semibold text-accent-highlight">
+                    Manage on event page →
+                  </Link>
+                </div>
               </Card>
             ))}
           </div>

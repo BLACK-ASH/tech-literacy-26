@@ -27,14 +27,14 @@ test("team summary reports leader, members, pending invitations and eligibility"
   assert.equal(teamSummary(team, "p3").eligible, false);
 });
 
-test("team event detail pages render the shared team summary", () => {
+test("team event detail pages render team management on the event page", () => {
   for (const path of [
     "components/event-details/lackathon-detail.tsx",
+    "components/event-details/codequest-detail.tsx",
     "components/event-details/event-detail-fallback.tsx",
   ]) {
     const source = readFileSync(path, "utf8");
-    assert.match(source, /teamSummary/, `${path} must render the current player's team summary`);
-    assert.match(source, /TeamSummary/, `${path} must use the shared team summary component`);
+    assert.match(source, /TeamEventPanel/, `${path} must render team management on the event page`);
   }
 });
 

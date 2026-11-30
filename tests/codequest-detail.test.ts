@@ -11,13 +11,11 @@ test("codequest detail route uses its own shell", () => {
 test("codequest detail shell keeps registration, roster, announcements and identity", () => {
   const shell = readFileSync("components/event-details/codequest-detail.tsx", "utf8");
   for (const pattern of [
-    /<EventRegistration\s/,
-    /Login to register/,
+    /<TeamEventPanel\s/,
     /<EventRoster\s+players=\{registeredPlayers\}/,
     /detail-announcements/,
     /href="\/events"/,
     /Back to events/,
-    /\/dashboard\/teams/,
     /getEventDesign\("codequest"\)/,
     /<CodequestArt\s+variant="detail"\s*\/>/,
     /formatEventDuration\(event\)/,

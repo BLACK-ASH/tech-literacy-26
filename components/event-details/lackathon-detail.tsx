@@ -3,13 +3,12 @@
 import Link from "next/link";
 import { useRef } from "react";
 import gsap from "gsap";
-import { EventRegistration } from "@/components/event-registration";
 import { LackathonArt } from "@/components/public/event-art/lackathon-art";
 import { useScopedMotion } from "@/components/public/motion/use-scoped-motion";
 import { EventFact } from "@/components/event-details/event-fact";
+import { TeamEventPanel } from "@/components/team-event-panel";
 import { EventDetailSections } from "./event-detail-sections";
 import { EventRoster } from "./event-roster";
-import { TeamSummary } from "@/components/team-summary";
 import { eventDetailsContent } from "@/lib/event-details-content";
 import { eventAccentStyle, getEventDesign } from "@/lib/event-design";
 import type { EventDetailData } from "@/lib/event-page-data";
@@ -18,7 +17,7 @@ import { formatDuration } from "@/lib/home-content";
 export function LackathonDetail({ data }: { data: EventDetailData }) {
   const rootRef = useRef<HTMLElement>(null);
   const design = getEventDesign("lackathon")!;
-  const { event, authenticated, registered, announcements, registeredPlayers, teamSummary } = data;
+  const { event, authenticated, registered, announcements, registeredPlayers, teamSummary, teamManagement, playerId } = data;
   const teamEvent = event.participationType.toLowerCase().includes("team");
 
   useScopedMotion(rootRef, (media, root) => {
@@ -64,20 +63,15 @@ export function LackathonDetail({ data }: { data: EventDetailData }) {
 
       <div className="detail-content">
         <EventDetailSections sections={eventDetailsContent[event.slug] ?? []} />
-        <section className="detail-panel detail-panel--actions">
-          <p className="detail-panel__eyebrow">Registration</p>
-          <h2>Claim your slot</h2>
-          <p className="detail-state">{event.registrationOpen ? "Registration open" : "Registration closed"}</p>
-          {authenticated ? (
-            <EventRegistration eventId={event.id} registered={registered} />
-          ) : (
-            <Link href="/login" className="detail-login">Login to register</Link>
-          )}
-          {teamEvent && (
-            <Link href="/dashboard#teams" className="detail-link">Manage your team →</Link>
-          )}
-          {teamSummary && <TeamSummary summary={teamSummary} />}
-        </section>
+        <TeamEventPanel
+          eventId={event.id}
+          authenticated={authenticated}
+          registered={registered}
+          registrationOpen={event.registrationOpen}
+          playerId={playerId}
+          teamSummary={teamSummary}
+          teamManagement={teamManagement}
+        />
         <EventRoster players={registeredPlayers} heading={teamEvent ? "Registered teams" : undefined} />
       </div>
 

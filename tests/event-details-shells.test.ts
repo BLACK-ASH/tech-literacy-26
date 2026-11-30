@@ -32,14 +32,18 @@ test("event detail shells preserve identity, registration controls and announcem
 
     assert.match(source, /getEventDesign\(/, `${path} must keep its event accent`);
     assert.match(source, /variant="detail"/, `${path} must keep its detail artwork`);
-    assert.match(source, /<EventRegistration\s/, `${path} must keep registration controls`);
-    assert.match(source, /Login to register/, `${path} must keep the login CTA`);
+    assert.match(source, /<EventRegistration\s|<TeamEventPanel\s/, `${path} must keep registration controls`);
+    if (/<EventRegistration\s/.test(source)) {
+      assert.match(source, /Login to register/, `${path} must keep the login CTA`);
+    } else {
+      assert.match(source, /TeamEventPanel/, `${path} must keep team registration controls`);
+    }
     assert.match(source, /detail-announcements/, `${path} must keep announcements`);
     assert.ok(!source.includes("instructionSteps("), `${path} must drop the condensed instruction panel`);
   }
 
   const fallback = readFileSync(SHELLS[7], "utf8");
-  assert.match(fallback, /<EventRegistration\s/, "fallback must keep registration controls");
+  assert.match(fallback, /<EventRegistration\s|<TeamEventPanel\s/, "fallback must keep registration controls");
   assert.match(fallback, /Login to register/, "fallback must keep the login CTA");
   assert.match(fallback, /Announcements/, "fallback must keep announcements");
 });
