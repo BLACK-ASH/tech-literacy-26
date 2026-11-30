@@ -1,24 +1,26 @@
 # Docker Deployment
 
-This repo now includes a root `Dockerfile` and `docker-compose.yml` for multi-service deployment.
+**Source of truth:** root `docker-compose.yml`. Deploy agents should use this file, not ad-hoc/old configs.
 
 ## Services
 
-- `app`: Next.js app (runs `prisma migrate deploy` on start, then `next start`).
+- `app`: Next.js app (runs `prisma migrate deploy` on start, then `next start`). Exposed on `${APP_PORT:-21226}:3000`.
 - `db`: PostgreSQL for the app.
 - `judge0-server`, `judge0-workers`, `judge0-db`, `judge0-redis`: optional Judge0 stack under compose profile `arena`.
 
-## Promotion + Registration Only (recommended now)
+## Production (promotion + registration)
 
 Arena/session ops are still WIP. Deploy only app+db:
 
 ```bash
 cp .env.docker.example .env
-# edit .env: set strong BETTER_AUTH_SECRET, POSTGRES_PASSWORD, public URLs
+# edit .env: set strong BETTER_AUTH_SECRET, POSTGRES_PASSWORD, public URLs, APP_PORT=21226
 docker compose up -d --build db app
 docker compose exec app npm run db:seed
-curl -s http://localhost:${APP_PORT:-3000}/api/health
+curl -sf http://localhost:${APP_PORT:-21226}/api/health
 ```
+
+`db:seed` is idempotent and required to ensure all 7 confirmed events (including CODEQUEST) exist in the target DB.
 
 Do **not** run `npm run db:seed:arena` in production.
 
