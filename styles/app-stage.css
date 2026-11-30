@@ -106,8 +106,7 @@
     #17131f;
 }
 
-.app-stage .rounded-lg,
-.app-stage .rounded-md {
+.app-stage .rounded-lg {
   border: 1px solid rgb(255 255 255 / 12%);
   border-radius: 0;
   background: linear-gradient(160deg, rgb(23 19 31 / 96%), rgb(13 11 18 / 96%));

@@ -3,12 +3,12 @@
 ## ADDED Requirements
 
 ### Requirement: Login access without email verification
-The system SHALL retain email verification status on accounts but SHALL NOT require a verified email for login or normal session participation. Valid credentials SHALL create a secure session for verified and unverified registered accounts alike.
+The system SHALL NOT require email verification for login and SHALL NOT send verification emails. Valid credentials SHALL create a secure session for registered accounts regardless of `emailVerified`.
 
 #### Scenario: Unverified account signs in
-- **WHEN** an unverified registered player submits valid email and password credentials
+- **WHEN** a registered player with `emailVerified=false` submits valid email and password credentials
 - **THEN** a secure session is created and the player is signed in.
 
-#### Scenario: Unverified account enters a session
-- **WHEN** an unverified registered player joins a published arena session with a valid pass code
-- **THEN** entry is allowed and the player can participate.
+#### Scenario: No verification email is sent
+- **WHEN** an account registers or signs in
+- **THEN** the system does not send or log a verification email link.

@@ -21,7 +21,7 @@ export function EventsIndex({ events }: { events: HomeEvent[] }) {
   const bySlug = new Map(events.map((event) => [event.slug, event]));
 
   return (
-    <main className="events-index" data-page="events-index" id="main-content">
+    <div className="events-index" data-page="events-index">
       <section className="events-index__hero" aria-labelledby="events-title">
         <p className="events-index__date">{EVENT_DATE}</p>
         <h1 id="events-title">EVENTS</h1>
@@ -71,6 +71,6 @@ export function EventsIndex({ events }: { events: HomeEvent[] }) {
           })}
         </ol>
       </section>
-    </main>
+    </div>
   );
 }

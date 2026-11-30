@@ -36,7 +36,7 @@ export type EventDetailData = {
 };
 
 export async function getEventDetailData(slug: string): Promise<EventDetailData | null> {
-  const event = await prisma.event.findUnique({ where: { slug } }).catch(() => null);
+  const event = await prisma.event.findFirst({ where: { slug, published: true } }).catch(() => null);
   if (!event) return null;
 
   const announcements = await prisma.announcement

@@ -7,7 +7,7 @@ Self-hosted Linux host, no reverse proxy. App listens on `PORT` (default 3000) a
 1. Install pinned Node.js, PostgreSQL 16 and Docker.
 2. Clone the repo to `/opt/tech-literacy`; `npm ci`.
 3. Create `.env` from `.env.example` (`chmod 600 .env`), set a long `BETTER_AUTH_SECRET`, production URLs, `DATABASE_URL` and `JUDGE0_URL`.
-4. `npx prisma migrate deploy`, `npm run db:seed` to publish the six confirmed events on the public homepage, and create the first admin via signup, then set `role="admin"` and `emailVerified=true` in the database.
+4. `npx prisma migrate deploy`, `npm run db:seed` to publish the six confirmed events on the public homepage, and create the first admin via signup, then set `role="admin"` in the database. Email verification is not required for login.
 
 Public visual prerequisites: the six seeded events are required for the homepage event worlds and `/events/<slug>` detail designs; the visual system uses only custom CSS/SVG artwork and has no external image assets to deploy or cache.
 

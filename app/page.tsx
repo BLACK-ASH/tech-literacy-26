@@ -21,7 +21,7 @@ export default async function HomePage() {
   const bySlug = new Map(events.map((event) => [event.slug, event]));
 
   return (
-    <main className="landing-page" id="main-content">
+    <div className="landing-page">
       <HomeHero />
       <HomeIntro />
       {bySlug.has("code-rush") && <CodeRushSection event={bySlug.get("code-rush")!} />}
@@ -33,6 +33,6 @@ export default async function HomePage() {
       <HomeSchedule events={events} />
       <HomeFinalCta />
       <HomeFooter />
-    </main>
+    </div>
   );
 }

@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import gsap from "gsap";
+import { authClient } from "@/lib/auth-client";
 import { NAV_LINKS } from "@/lib/home-content";
 
 type NavOverlayProps = {
@@ -17,6 +19,15 @@ export function NavOverlay({ authHref, authLabel, secondaryHref, secondaryLabel 
   const overlayRef = useRef<HTMLDivElement>(null);
   const linksRef = useRef<HTMLDivElement>(null);
   const controlsId = useId();
+  const router = useRouter();
+  const signedIn = authLabel !== "Login";
+
+  async function handleSignOut() {
+    await authClient.signOut();
+    setOpen(false);
+    router.push("/");
+    router.refresh();
+  }
 
   useEffect(() => {
     const overlay = overlayRef.current;
@@ -70,15 +81,26 @@ export function NavOverlay({ authHref, authLabel, secondaryHref, secondaryLabel 
           <Link href="/" className="text-sm font-bold tracking-[0.18em] text-text-primary">
             TECH LITERACY DAY
           </Link>
-          <button
-            type="button"
-            aria-expanded={open}
-            aria-controls={controlsId}
-            onClick={() => setOpen(true)}
-            className="rounded-full border border-white/20 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-text-primary hover:border-accent-highlight hover:text-accent-highlight"
-          >
-            Menu
-          </button>
+          <div className="flex items-center gap-3">
+            {signedIn && (
+              <button
+                type="button"
+                onClick={handleSignOut}
+                className="rounded-full border border-white/20 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-text-primary hover:border-accent-highlight hover:text-accent-highlight"
+              >
+                SIGN OUT
+              </button>
+            )}
+            <button
+              type="button"
+              aria-expanded={open}
+              aria-controls={controlsId}
+              onClick={() => setOpen(true)}
+              className="rounded-full border border-white/20 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-text-primary hover:border-accent-highlight hover:text-accent-highlight"
+            >
+              Menu
+            </button>
+          </div>
         </nav>
       </header>
 
