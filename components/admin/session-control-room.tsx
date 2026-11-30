@@ -449,7 +449,9 @@ export function SessionControlRoom({ sessionId }: { sessionId: string }) {
         {/* Activity / announcements panel */}
         <div className="md:col-span-2 space-y-4">
           <Card className="space-y-2">
-            <h2 className="mb-3 text-lg font-semibold">Live scores</h2>
+            <h2 className="mb-3 text-lg font-semibold">
+              Live scores{session?.status === "live" || session?.status === "paused" ? " (provisional)" : ""}
+            </h2>
             <p className="text-sm text-text-secondary">
               Active total: <span className="font-mono text-text-primary">{activeScores.total}</span>
             </p>

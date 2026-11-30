@@ -102,6 +102,47 @@ export type AggregateInputs = {
 
 export type AggregateResult = { score: number; progress: { completed: number; total: number }; final: boolean };
 
+export type ProvisionalResultRow = {
+  id: string;
+  participantId: string;
+  playerName: string | null;
+  rollNumber: string | null;
+  bucket: MonitorBucket;
+  score: number;
+  progress: { completed: number; total: number };
+  final: false;
+};
+
+/** Flatten bounded monitor buckets for display; scoring stays in the aggregate. */
+export function provisionalResultRows(payload: MonitorPayload): ProvisionalResultRow[] {
+  const rows: ProvisionalResultRow[] = [];
+  for (const bucket of ["waiting", "active", "finished", "terminated"] as const) {
+    for (const participant of payload.participants[bucket]) {
+      rows.push({
+        id: participant.id,
+        participantId: participant.playerId,
+        playerName: participant.playerName,
+        rollNumber: participant.rollNumber,
+        bucket,
+        score: participant.score,
+        progress: participant.progress,
+        final: false,
+      });
+    }
+  }
+  return rows;
+}
+
+/** Publication needs a stored Result with a timestamp, not just a status string. */
+export function resultStateLabel(row: {
+  final?: boolean;
+  status?: string | null;
+  publishedAt?: Date | null;
+}): "PROVISIONAL" | "FINAL" | "PUBLISHED" {
+  if (!row.final) return "PROVISIONAL";
+  return row.status === "published" && row.publishedAt ? "PUBLISHED" : "FINAL";
+}
+
 export type ParticipantIdentity = { rollNumber: string; fullName?: string; year?: string };
 
 export type ParticipantAdmission =
