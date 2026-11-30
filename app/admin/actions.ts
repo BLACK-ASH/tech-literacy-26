@@ -83,36 +83,6 @@ export async function deletePlayerAction(formData: FormData) {
   revalidatePath("/admin/players");
 }
 
-export async function createEventAction(formData: FormData) {
-  const admin = await adminOrThrow();
-  const name = str(formData, "name");
-  const description = str(formData, "description");
-  if (!name || !description) throw new Error("name and description required");
-  const slugInput = str(formData, "slug");
-  const slug = (slugInput || name).toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-
-  const event = await prisma.event.create({
-    data: {
-      slug,
-      name,
-      category: str(formData, "category") || "General",
-      mode: str(formData, "mode") || "online",
-      participationType: str(formData, "participationType") || "individual",
-      durationMinutes: Number(str(formData, "durationMinutes")) || 60,
-      description,
-      rules: str(formData, "rules"),
-      instructions: str(formData, "instructions"),
-      prepDescription: str(formData, "prepDescription") || null,
-      venue: str(formData, "venue") || null,
-      registrationOpen: formData.get("registrationOpen") === "on",
-      scheduleStart: str(formData, "scheduleStart") ? new Date(str(formData, "scheduleStart")) : null,
-      scheduleEnd: str(formData, "scheduleEnd") ? new Date(str(formData, "scheduleEnd")) : null,
-    },
-  });
-  await auditLog(admin.user.id, "event.create", "Event", event.id, { name, slug });
-  revalidatePath("/admin/events");
-}
-
 export async function updateEventAction(formData: FormData) {
   const admin = await adminOrThrow();
   const id = str(formData, "id");
@@ -121,25 +91,8 @@ export async function updateEventAction(formData: FormData) {
   if (!event) throw new Error("Event not found");
 
   const data: Record<string, unknown> = {};
-  const name = str(formData, "name");
-  if (name) data.name = name;
-  const slug = str(formData, "slug");
-  if (slug) data.slug = slug.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-  const category = str(formData, "category");
-  if (category) data.category = category;
-  const mode = str(formData, "mode");
-  if (mode) data.mode = mode;
-  const participationType = str(formData, "participationType");
-  if (participationType) data.participationType = participationType;
-  const durationMinutes = str(formData, "durationMinutes");
-  if (durationMinutes) data.durationMinutes = Number(durationMinutes) || event.durationMinutes;
   const description = str(formData, "description");
   if (description) data.description = description;
-  const rules = str(formData, "rules");
-  if (rules) data.rules = rules;
-  const instructions = str(formData, "instructions");
-  if (instructions) data.instructions = instructions;
-  data.prepDescription = str(formData, "prepDescription") || null;
   data.venue = str(formData, "venue") || null;
   data.registrationOpen = formData.get("registrationOpen") === "on";
   const scheduleStart = str(formData, "scheduleStart");
@@ -150,17 +103,6 @@ export async function updateEventAction(formData: FormData) {
   await prisma.event.update({ where: { id }, data });
   if (data.registrationOpen === false) await lockTeamsForEvent(id);
   await auditLog(admin.user.id, "event.update", "Event", id, data);
-  revalidatePath("/admin/events");
-}
-
-export async function deleteEventAction(formData: FormData) {
-  const admin = await adminOrThrow();
-  const id = str(formData, "id");
-  if (!id) throw new Error("id required");
-  const event = await prisma.event.findUnique({ where: { id } });
-  if (!event) throw new Error("Event not found");
-  await prisma.event.delete({ where: { id } });
-  await auditLog(admin.user.id, "event.delete", "Event", id, { name: event.name });
   revalidatePath("/admin/events");
 }
 
