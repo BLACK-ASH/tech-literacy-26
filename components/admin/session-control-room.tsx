@@ -34,6 +34,11 @@ export function liveScoreSummary(rows: Array<{ score: number }>) {
   return { total, highest };
 }
 
+/** v1 typing has no stored numeric score, so the monitor hides it for keyboard-ninjas. */
+export function hideTypingScore(eventSlug: string): boolean {
+  return eventSlug === "keyboard-ninjas";
+}
+
 type MonitorPayload = {
   session: {
     id: string;
@@ -130,10 +135,12 @@ function SessionTable({
   title,
   rows,
   emptyMessage,
+  suppressScore,
 }: {
   title: string;
   rows: ParticipantRow[];
   emptyMessage: string;
+  suppressScore: boolean;
 }) {
   return (
     <section className="space-y-2">
@@ -161,7 +168,7 @@ function SessionTable({
                 <tr key={row.id} className="border-b border-white/5">
                   <td className="px-3 py-2 text-text-primary">{row.playerName ?? "—"}</td>
                   <td className="px-3 py-2 font-mono text-text-secondary">{row.rollNumber ?? "—"}</td>
-                  <td className="px-3 py-2 font-mono text-text-primary">{row.score}</td>
+                  <td className="px-3 py-2 font-mono text-text-primary">{suppressScore ? "—" : row.score}</td>
                   <td className="px-3 py-2 font-mono text-text-secondary">
                     {row.progress.completed}/{row.progress.total}
                   </td>
@@ -241,6 +248,7 @@ export function SessionControlRoom({ sessionId }: { sessionId: string }) {
   const activity = data?.activity ?? [];
   const totals = data?.totals;
   const activeScores = liveScoreSummary(participants?.active ?? []);
+  const suppressTypingScore = hideTypingScore(session?.eventSlug ?? "");
 
   const canStart = session?.status === "created" || session?.status === "waiting";
   const canPause = session?.status === "live";
@@ -438,11 +446,13 @@ export function SessionControlRoom({ sessionId }: { sessionId: string }) {
             title="Waiting room"
             rows={participants?.waiting ?? []}
             emptyMessage="No players waiting."
+            suppressScore={hideTypingScore(session?.eventSlug ?? "")}
           />
           <SessionTable
             title="Live participants"
             rows={participants?.active ?? []}
             emptyMessage="No live participants."
+            suppressScore={hideTypingScore(session?.eventSlug ?? "")}
           />
         </div>
 
@@ -453,10 +463,10 @@ export function SessionControlRoom({ sessionId }: { sessionId: string }) {
               Live scores{session?.status === "live" || session?.status === "paused" ? " (provisional)" : ""}
             </h2>
             <p className="text-sm text-text-secondary">
-              Active total: <span className="font-mono text-text-primary">{activeScores.total}</span>
+              Active total: <span className="font-mono text-text-primary">{suppressTypingScore ? "—" : activeScores.total}</span>
             </p>
             <p className="text-sm text-text-secondary">
-              Highest active: <span className="font-mono text-text-primary">{activeScores.highest}</span>
+              Highest active: <span className="font-mono text-text-primary">{suppressTypingScore ? "—" : activeScores.highest}</span>
             </p>
           </Card>
 

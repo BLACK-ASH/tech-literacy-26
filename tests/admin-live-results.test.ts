@@ -4,11 +4,13 @@ import test from "node:test";
 import {
   computeParticipantAggregate,
   provisionalResultRows,
+  provisionalScoreDisplay,
   resultStateLabel,
   type MonitorBucket,
   type MonitorParticipantRow,
   type MonitorPayload,
 } from "../lib/admin-session-monitor";
+import { hideTypingScore } from "../components/admin/session-control-room";
 
 function source(rel: string) {
   return readFileSync(new URL(rel, import.meta.url), "utf8");
@@ -159,6 +161,57 @@ test("typing contributes progress without inventing a numeric subscore", () => {
   assert.equal(row.final, false);
 });
 
+test("nonzero typing score is suppressed for keyboard-ninjas while progress remains visible", () => {
+  const now = new Date("2026-11-30T10:05:00Z");
+  const out = computeParticipantAggregate({
+    sessionStatus: "live",
+    submissions: [],
+    quizAttempts: [],
+    typingAttempts: [{ wpm: 40, accuracy: 100, passageCompleted: true, completedAt: now }],
+    challengeIds: [],
+    quizQuestionCount: 0,
+    typingPassageCount: 2,
+    config: {},
+    results: [],
+  });
+  assert.equal(out.score, 40, "the existing aggregate does produce a nonzero typing subscore");
+
+  const payload = livePayload();
+  payload.session.eventSlug = "keyboard-ninjas";
+  payload.participants.active = [monitorRow("typer", "active", out.score, out.progress.completed, out.progress.total)];
+  const [row] = provisionalResultRows(payload).filter((candidate) => candidate.id === "typer");
+  assert.equal(row.score, 40, "helper preserves the monitor value; suppression happens at display time");
+  assert.deepEqual(row.progress, { completed: 1, total: 2 });
+
+  assert.equal(
+    provisionalScoreDisplay(payload.session.eventSlug, row.score),
+    "—",
+    "keyboard-ninjas provisional score is suppressed even when the input score is nonzero",
+  );
+  assert.equal(
+    provisionalScoreDisplay("code-rush", row.score),
+    40,
+    "other events keep their provisional numeric score",
+  );
+  assert.deepEqual(row.progress, { completed: 1, total: 2 }, "progress survives score suppression");
+});
+
+test("control-room score suppression applies only to keyboard-ninjas", () => {
+  assert.equal(hideTypingScore("keyboard-ninjas"), true);
+  assert.equal(hideTypingScore("code-rush"), false);
+
+  const suppressedTables = controlRoom.match(/suppressScore=\{hideTypingScore\(session\?\.eventSlug \?\? ""\)\}/g);
+  assert.equal(suppressedTables?.length, 2, "both participant tables apply the same score decision");
+  assert.match(controlRoom, /\{suppressScore \? "—" : row\.score\}/, "score cell is suppressed, progress is not");
+  assert.match(
+    controlRoom,
+    /\{row\.progress\.completed\}\/\{row\.progress\.total\}/,
+    "progress cell is unchanged for keyboard-ninjas",
+  );
+  assert.match(controlRoom, /\{suppressTypingScore \? "—" : activeScores\.total\}/, "aggregate total is suppressed");
+  assert.match(controlRoom, /\{suppressTypingScore \? "—" : activeScores\.highest\}/, "aggregate highest is suppressed");
+});
+
 // --- Source: results page behavior markers ---
 
 test("results page shows a provisional live/paused section with score, progress, and status", () => {
@@ -184,6 +237,28 @@ test("results page shows a provisional live/paused section with score, progress,
     "every provisional row is explicitly labeled provisional via the shared helper",
   );
   assert.ok(!provisionalSection.includes("Action"), "no publish/recompute/edit actions in provisional rows");
+});
+
+test("results page suppresses keyboard-ninjas score from the monitor eventSlug", () => {
+  const provisionalSection = resultsPage.slice(
+    resultsPage.indexOf("Provisional results"),
+    resultsPage.indexOf("Final results"),
+  );
+  assert.match(
+    resultsPage,
+    /eventSlug: payload\.session\.eventSlug/,
+    "provisional group carries the monitor event slug",
+  );
+  assert.match(
+    provisionalSection,
+    /provisionalScoreDisplay\(group\.eventSlug, row\.score\)/,
+    "score cell applies the event-specific display decision",
+  );
+  assert.match(
+    provisionalSection,
+    /\{row\.progress\.completed\}\/\{row\.progress\.total\}/,
+    "progress still renders for suppressed typing rows",
+  );
 });
 
 test("results page labels final rows and keeps explicit publish, recompute, and manual edits", () => {

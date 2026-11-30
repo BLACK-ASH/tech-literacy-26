@@ -143,6 +143,11 @@ export function resultStateLabel(row: {
   return row.status === "published" && row.publishedAt ? "PUBLISHED" : "FINAL";
 }
 
+/** v1 typing has no stored numeric score; hide the derived subscore for keyboard-ninjas. */
+export function provisionalScoreDisplay(eventSlug: string, score: number): number | "—" {
+  return eventSlug === "keyboard-ninjas" ? "—" : score;
+}
+
 export type ParticipantIdentity = { rollNumber: string; fullName?: string; year?: string };
 
 export type ParticipantAdmission =

@@ -1,7 +1,12 @@
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/db";
 import { requireAdmin } from "@/lib/admin";
-import { getAdminSessionMonitor, provisionalResultRows, resultStateLabel } from "@/lib/admin-session-monitor";
+import {
+  getAdminSessionMonitor,
+  provisionalResultRows,
+  provisionalScoreDisplay,
+  resultStateLabel,
+} from "@/lib/admin-session-monitor";
 import { Card, Button, Input } from "@/components/ui";
 import { publishSessionResultsAction, recomputeResultsAction, updateResultAction } from "../actions";
 
@@ -31,6 +36,7 @@ export default async function AdminResultsPage() {
   )).map((payload) => ({
     sessionId: payload.session.id,
     eventName: payload.session.eventName,
+    eventSlug: payload.session.eventSlug,
     status: payload.session.status,
     rows: provisionalResultRows(payload),
   }));
@@ -85,7 +91,7 @@ export default async function AdminResultsPage() {
                       <td className="px-3 py-2 font-medium">{row.playerName ?? "—"}</td>
                       <td className="px-3 py-2 font-mono text-text-secondary">{row.rollNumber ?? "—"}</td>
                       <td className="px-3 py-2 text-text-secondary">{row.bucket}</td>
-                      <td className="px-3 py-2 font-mono">{row.score}</td>
+                      <td className="px-3 py-2 font-mono">{provisionalScoreDisplay(group.eventSlug, row.score)}</td>
                       <td className="px-3 py-2 font-mono">{row.progress.completed}/{row.progress.total}</td>
                       <td className="px-3 py-2 text-text-secondary">{resultStateLabel({ final: false })}</td>
                     </tr>
