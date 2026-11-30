@@ -61,3 +61,22 @@ A player with a pending team invitation MAY complete event registration, but the
 
 - **WHEN** a player has accepted their invitation and their team has at least the minimum team size of accepted members
 - **THEN** that player is allowed to join the live session
+
+### Requirement: Team identity and status are visible
+
+Team event screens SHALL show the player's team name and a compact team summary wherever the player creates, reviews, or manages a team registration.
+
+#### Scenario: Team event detail shows the player's team
+
+- **WHEN** an authenticated player with a team views a team event detail page
+- **THEN** the page shows their team name, leader, accepted members, pending invitations, and eligibility status
+
+#### Scenario: Team creation explains the team being formed
+
+- **WHEN** a player opens team creation for a team event
+- **THEN** the form shows the team name field, the selected teammates, and the minimum/maximum team size rule
+
+#### Scenario: Dashboard shows team identity and status
+
+- **WHEN** a player opens the dashboard with a team registration or an existing team
+- **THEN** the registration or team card shows the team name, leader, accepted members, pending invitations, and eligibility status

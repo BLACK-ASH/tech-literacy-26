@@ -3,13 +3,15 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Button, Input } from "@/components/ui";
-import { PlayerSearch } from "@/components/player-search";
+import { PlayerSearch, type PlayerOption } from "@/components/player-search";
+import { TEAM_MAX_SIZE, TEAM_MIN_SIZE } from "@/lib/teams";
 
 export function TeamCreateForm({ eventId, leaderId }: { eventId: string; leaderId: string }) {
   const router = useRouter();
   const [name, setName] = useState("");
-  const [memberIds, setMemberIds] = useState<string[]>([]);
+  const [members, setMembers] = useState<PlayerOption[]>([]);
   const [status, setStatus] = useState("");
+  const memberIds = members.map((member) => member.id);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -25,7 +27,7 @@ export function TeamCreateForm({ eventId, leaderId }: { eventId: string; leaderI
       return;
     }
     setName("");
-    setMemberIds([]);
+    setMembers([]);
     setStatus("Created");
     router.refresh();
   }
@@ -38,9 +40,16 @@ export function TeamCreateForm({ eventId, leaderId }: { eventId: string; leaderI
       </div>
       <PlayerSearch
         excludeIds={[leaderId, ...memberIds]}
-        onSelect={(player) => setMemberIds((current) => (current.includes(player.id) ? current : [...current, player.id]))}
+        onSelect={(player) =>
+          setMembers((current) => (current.some((member) => member.id === player.id) ? current : [...current, player]))
+        }
       />
-      {memberIds.length > 0 && <p className="text-sm text-text-secondary">{memberIds.length} teammate(s) selected</p>}
+      <p className="text-sm text-text-secondary">
+        Team rules: 2–4 players (minimum {TEAM_MIN_SIZE}, maximum {TEAM_MAX_SIZE}) including the leader. {members.length} teammate(s) selected.
+      </p>
+      {members.length > 0 && (
+        <p className="text-sm text-text-secondary">Selected: {members.map((member) => member.playerName).join(", ")}</p>
+      )}
       {status && <span className="text-sm text-text-secondary">{status}</span>}
     </form>
   );

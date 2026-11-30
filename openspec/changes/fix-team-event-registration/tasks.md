@@ -28,6 +28,11 @@
 
 - [x] 6.1 Owner: OpenCode agent. Dependencies: 2.2, 3.2, 4.2, 5.2. Affected files: entire repository. Verified `npm test` (75 pass, 0 fail), `npm run lint` (ESLint: No issues found), `npm run build` (compiled successfully; 75 routes generated; only pre-existing middleware deprecation/default BetterAuth secret build-time logs), `openspec validate fix-team-event-registration --strict` (valid), `openspec status --change fix-team-event-registration` (4/4 artifacts complete), `git diff --check` (clean), and `openspec instructions apply` (state `ready`, 10/10 tasks complete). Review found and fixed the missing first-team entry point: dashboard now lists open published team events and offers team creation there; `npx tsx --test tests/team-management.test.ts` (3 pass).
 
+## 7. Team identity and status visibility
+
+- [x] 7.1 Owner: OpenCode agent. Dependencies: 1.1, 2.2, 4.2, 5.2. Affected files: `tests/team-visibility.test.ts`. Wrote four failing tests for the shared summary helper, event detail rendering, team creation details, and dashboard team visibility; `npx tsx --test tests/team-visibility.test.ts` produced 4 expected failures before implementation.
+- [x] 7.2 Owner: OpenCode agent. Dependencies: 7.1. Affected files: `components/team-summary.tsx`, `components/event-details/lackathon-detail.tsx`, `components/event-details/event-detail-fallback.tsx`, `components/team-create-form.tsx`, `components/player-search.tsx`, `app/dashboard/page.tsx`, `lib/event-page-data.ts`, `lib/teams.ts`, `tests/team-visibility.test.ts`. Implemented the compact shared team summary from existing team data and the eligibility helper; event detail pages show the current player's team summary, team creation explains the 2–4 rule and lists selected names, registrations show team name, and team cards use the shared summary. Verified `npx tsx --test tests/team-visibility.test.ts` (4 pass), `npm test` (81 pass, 0 fail), `npm run lint` (No issues found), `npm run build` (compiled successfully; pre-existing middleware deprecation warning only), and `openspec validate fix-team-event-registration --strict` (valid). Reviewed all callers.
+
 ## Workflow follow-up
 
 - Request code review before integration.

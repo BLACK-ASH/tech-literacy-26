@@ -5,10 +5,11 @@ import { formatDuration } from "@/lib/home-content";
 import { eventDetailsContent } from "@/lib/event-details-content";
 import { EventDetailSections } from "./event-detail-sections";
 import { EventRoster } from "./event-roster";
+import { TeamSummary } from "@/components/team-summary";
 import type { EventDetailData } from "@/lib/event-page-data";
 
 export function EventDetailFallback({ data }: { data: EventDetailData }) {
-  const { event, authenticated, registered, announcements, registeredPlayers } = data;
+  const { event, authenticated, registered, announcements, registeredPlayers, teamSummary } = data;
 
   return (
     <main className="mx-auto max-w-4xl px-6 py-12" data-detail={event.slug}>
@@ -25,6 +26,7 @@ export function EventDetailFallback({ data }: { data: EventDetailData }) {
             Manage team
           </Link>
         )}
+        {teamSummary && <TeamSummary summary={teamSummary} />}
         <Card>
           <p className="text-sm">{event.registrationOpen ? "Registration is open." : "Registration Closed"}</p>
           <div className="mt-3">

@@ -52,6 +52,31 @@ export async function teamParticipationErrorForPlayer(eventId: string, participa
   return teamParticipationError(participationType, playerId, membership?.team.members ?? []);
 }
 
+export type TeamSummaryInput = {
+  name: string;
+  leaderId: string;
+  members: { playerId: string; player: { playerName: string } }[];
+  invitations?: { inviteeId: string; status: string; invitee: { playerName: string } }[];
+};
+
+export type TeamSummary = {
+  name: string;
+  leader: string;
+  members: string[];
+  pending: string[];
+  eligible: boolean;
+};
+
+export function teamSummary(team: TeamSummaryInput, playerId: string): TeamSummary {
+  return {
+    name: team.name,
+    leader: team.members.find((member) => member.playerId === team.leaderId)?.player.playerName ?? "Unknown",
+    members: team.members.map((member) => member.player.playerName),
+    pending: (team.invitations ?? []).filter((invitation) => invitation.status === "pending").map((invitation) => invitation.invitee.playerName),
+    eligible: teamParticipationError("team", playerId, team.members) === null,
+  };
+}
+
 export async function lockTeamsForEvent(eventId: string) {
   const teams = await prisma.team.findMany({
     where: { eventId, status: "open" },

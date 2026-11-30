@@ -9,6 +9,7 @@ import { useScopedMotion } from "@/components/public/motion/use-scoped-motion";
 import { EventFact } from "@/components/event-details/event-fact";
 import { EventDetailSections } from "./event-detail-sections";
 import { EventRoster } from "./event-roster";
+import { TeamSummary } from "@/components/team-summary";
 import { eventDetailsContent } from "@/lib/event-details-content";
 import { eventAccentStyle, getEventDesign } from "@/lib/event-design";
 import type { EventDetailData } from "@/lib/event-page-data";
@@ -17,7 +18,7 @@ import { formatDuration } from "@/lib/home-content";
 export function LackathonDetail({ data }: { data: EventDetailData }) {
   const rootRef = useRef<HTMLElement>(null);
   const design = getEventDesign("lackathon")!;
-  const { event, authenticated, registered, announcements, registeredPlayers } = data;
+  const { event, authenticated, registered, announcements, registeredPlayers, teamSummary } = data;
   const teamEvent = event.participationType.toLowerCase().includes("team");
 
   useScopedMotion(rootRef, (media, root) => {
@@ -75,6 +76,7 @@ export function LackathonDetail({ data }: { data: EventDetailData }) {
           {teamEvent && (
             <Link href="/dashboard#teams" className="detail-link">Manage your team →</Link>
           )}
+          {teamSummary && <TeamSummary summary={teamSummary} />}
         </section>
         <EventRoster players={registeredPlayers} />
       </div>

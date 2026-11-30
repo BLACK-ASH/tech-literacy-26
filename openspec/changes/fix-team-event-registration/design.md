@@ -14,13 +14,14 @@ The implementation is a focused bug fix in an existing Next.js/Prisma applicatio
 - Reuse existing event, registration, team, invitation, and participant data.
 - Reuse existing dashboard and team UI patterns rather than adding a parallel flow.
 - Keep pending invitations compatible with registration while blocking participation until eligibility is satisfied.
+- Show team identity and status consistently on event detail, team creation, and dashboard surfaces.
 - Cover each behavior change with automated tests.
 
 **Non-Goals:**
 
 - No schema migration unless root-cause investigation proves persisted state is missing.
 - No new admin event creation/deletion flow.
-- No public event-detail redesign or auth changes.
+- No broad public event-detail redesign or auth changes; adding the team summary to the existing team event detail shell is in scope.
 - No arena feature rollout, scoring changes, or Judge0 work.
 
 ## Decisions
@@ -35,7 +36,9 @@ The implementation is a focused bug fix in an existing Next.js/Prisma applicatio
 
 5. **Display-name search uses existing user data.** Team creation/invitation SHALL query existing player display names and return stable identifiers alongside them. Duplicate selection SHALL be filtered or rejected at both UI and server validation. Alternative considered: introducing a separate player directory; rejected as unnecessary.
 
-6. **No destructive data change.** Existing registrations and teams remain as-is. If invalid prior registrations exist, they are reported rather than silently deleted.
+6. **One compact team summary surface.** Event detail, team creation, and dashboard SHALL reuse the same summary fields: team name, leader, accepted members, pending invitations, and eligibility. Alternative considered: showing different fields per surface; rejected because players would see conflicting team status.
+
+7. **No destructive data change.** Existing registrations and teams remain as-is. If invalid prior registrations exist, they are reported rather than silently deleted.
 
 ## Risks / Trade-offs
 

@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { Button, Input } from "@/components/ui";
 
-type PlayerOption = {
+export type PlayerOption = {
   id: string;
   playerName: string;
   rollNumber: string;

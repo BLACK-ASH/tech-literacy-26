@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/db";
 import { getSession } from "@/lib/session";
 import { getOrCreatePlayerProfile, type AuthUser } from "@/lib/player";
+import { isTeamEvent, teamSummary as buildTeamSummary, type TeamSummary } from "@/lib/teams";
 
 export type EventDetailEvent = {
   id: string;
@@ -33,6 +34,7 @@ export type EventDetailData = {
   registered: boolean;
   announcements: EventAnnouncement[];
   registeredPlayers: { id: string; playerName: string }[];
+  teamSummary: TeamSummary | null;
 };
 
 export async function getEventDetailData(slug: string): Promise<EventDetailData | null> {
@@ -57,6 +59,7 @@ export async function getEventDetailData(slug: string): Promise<EventDetailData 
 
   const session = await getSession().catch(() => null);
   let registered = false;
+  let teamSummaryData: TeamSummary | null = null;
   if (session?.user) {
     try {
       const profile = await getOrCreatePlayerProfile(session.user as AuthUser);
@@ -64,8 +67,23 @@ export async function getEventDetailData(slug: string): Promise<EventDetailData 
         where: { eventId_playerId: { eventId: event.id, playerId: profile.id } },
       });
       registered = registration?.status === "active";
+      if (isTeamEvent(event.participationType)) {
+        const [membership, invitation] = await Promise.all([
+          prisma.teamMember.findFirst({
+            where: { playerId: profile.id, team: { eventId: event.id } },
+            include: { team: { include: { members: { include: { player: true } }, invitations: { include: { invitee: true } } } } },
+          }),
+          prisma.teamInvitation.findFirst({
+            where: { inviteeId: profile.id, team: { eventId: event.id } },
+            include: { team: { include: { members: { include: { player: true } }, invitations: { include: { invitee: true } } } } },
+          }),
+        ]);
+        const team = membership?.team ?? invitation?.team;
+        if (team) teamSummaryData = buildTeamSummary(team, profile.id);
+      }
     } catch {
       registered = false;
+      teamSummaryData = null;
     }
   }
 
@@ -99,5 +117,6 @@ export async function getEventDetailData(slug: string): Promise<EventDetailData 
       id: registration.id,
       playerName: registration.player.playerName,
     })),
+    teamSummary: teamSummaryData,
   };
 }
