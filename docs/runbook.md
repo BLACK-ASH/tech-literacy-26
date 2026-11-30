@@ -46,16 +46,25 @@ For local arena testing only, run `npm run db:seed:arena`. This is opt-in so pro
 
 - Install OS/packages, restore `.env` (mode 600), clone repo, `npm ci`, restore the latest dump, `npx prisma migrate deploy`, start Judge0 and the app services, then run the health and login smoke tests. RTO/RPO targets (4 h / 24 h) are objectives, not guarantees.
 
+## Deployment profile: promotion + player registration only
+
+Use this profile when the site is deployed for public promotion, event details, and player registration only. **Do not run live digital arena/session operations** until the Arena Ops revision is implemented and validated.
+
+- Config: `deploy/tech-literacy-day.service`, `deploy/nginx.conf.example`
+- Detailed checklist: `docs/deployment-promotion-registration.md`
+- Required: migrations, `npm run build`, `npm run db:seed`, admin bootstrap, health check, registration smoke test.
+- Not required for this profile: Judge0 public exposure, arena session ops, `npm run db:seed:arena`.
+
 ## Pre-event checklist
 
-- [ ] OS/firewall updated; only the app port open; Judge0 not exposed publicly.
+- [ ] OS/firewall updated; only required app/proxy ports open; Judge0 not exposed publicly.
 - [ ] Node/PostgreSQL/Docker versions pinned; services enabled on boot.
-- [ ] `.env` mode 600; secrets set; Judge0 token set.
-- [ ] DB migrated; admin accounts ready; 6 events and scoring defaults loaded.
+- [ ] `.env` mode 600; secrets set; production URLs correct; `BETTER_AUTH_SECRET` strong.
+- [ ] DB migrated; admin accounts ready; 6 events seeded/published.
 - [ ] Backup scheduled and test restore completed.
 - [ ] Health checks and systemd restart verified.
-- [ ] LAN/VPN access confirmed (or TLS configured if public).
-- [ ] Content loaded, pass codes generated, operational check with test accounts passed.
+- [ ] Promotion + registration smoke test passed (signup/login/signout/register/dashboard/event pages/mobile).
+- [ ] Arena ops explicitly disabled/not announced; no live sessions started.
 
 ## Operational check record
 
