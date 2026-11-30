@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -30,4 +31,12 @@ test("fun events section invites CODEQUEST participation without registration", 
   assert.ok(!html.includes('href="/events/'));
   assert.ok(!html.includes("Register"));
   assert.ok(!html.includes("Sign up"));
+});
+
+test("homepage places the fun events section after the main events", () => {
+  const page = readFileSync(new URL("../app/page.tsx", import.meta.url), "utf8");
+  const funIndex = page.indexOf("<FunEventsSection />");
+
+  assert.ok(funIndex > page.indexOf("<LackathonSection"), "fun events must follow LackathonSection");
+  assert.ok(funIndex < page.indexOf("<HomeSchedule"), "fun events must precede HomeSchedule");
 });

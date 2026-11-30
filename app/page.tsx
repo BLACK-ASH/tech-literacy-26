@@ -7,6 +7,7 @@ import { QuizArenaSection } from "@/components/public/home-sections/quiz-arena-s
 import { KeyboardNinjasSection } from "@/components/public/home-sections/keyboard-ninjas-section";
 import { UiBattleSection } from "@/components/public/home-sections/ui-battle-section";
 import { LackathonSection } from "@/components/public/home-sections/lackathon-section";
+import { FunEventsSection } from "@/components/public/home-sections/fun-events-section";
 import { HomeSchedule } from "@/components/public/home-schedule";
 import { HomeFinalCta } from "@/components/public/home-final-cta";
 import { HomeFooter } from "@/components/public/home-footer";
@@ -30,6 +31,7 @@ export default async function HomePage() {
       {bySlug.has("keyboard-ninjas") && <KeyboardNinjasSection event={bySlug.get("keyboard-ninjas")!} />}
       {bySlug.has("ui-battle") && <UiBattleSection event={bySlug.get("ui-battle")!} />}
       {bySlug.has("lackathon") && <LackathonSection event={bySlug.get("lackathon")!} />}
+      <FunEventsSection />
       <HomeSchedule events={events} />
       <HomeFinalCta />
       <HomeFooter />

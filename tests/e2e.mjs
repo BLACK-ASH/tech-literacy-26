@@ -53,10 +53,11 @@ assert.equal(homeRes.status, 200);
 const homeHtml = await homeRes.text();
 assert.deepEqual(
   [...homeHtml.matchAll(/data-section="([^"]+)"/g)].map((match) => match[1]),
-  ["hero", "intro", "event-code-rush", "event-bug-hunt", "event-tech-quiz-arena", "event-keyboard-ninjas", "event-ui-battle", "event-lackathon", "schedule", "cta", "footer"],
+  ["hero", "intro", "event-code-rush", "event-bug-hunt", "event-tech-quiz-arena", "event-keyboard-ninjas", "event-ui-battle", "event-lackathon", "fun-events", "schedule", "cta", "footer"],
 );
 for (const copy of [
   "2 December 2026",
+  "CODEQUEST — TECH TREASURE RELAY",
   "ONE DAY. SIX CHALLENGES. ENDLESS POSSIBILITIES.",
   "YOUR NEXT CHALLENGE STARTS HERE.",
   "EXPLORE. BUILD. COMPETE.",
