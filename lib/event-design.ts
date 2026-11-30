@@ -6,8 +6,8 @@ export type EventDesign = {
   tagline: string;
   accent: string;
   accentSoft: string;
-  art: "code" | "bug" | "quiz" | "keyboard" | "ui" | "lackathon";
-  detail: "terminal" | "investigation" | "signal" | "cascade" | "canvas" | "blueprint";
+  art: "code" | "bug" | "quiz" | "keyboard" | "ui" | "lackathon" | "codequest";
+  detail: "terminal" | "investigation" | "signal" | "cascade" | "canvas" | "blueprint" | "relay";
 };
 
 export const EVENT_DESIGNS: EventDesign[] = [
@@ -64,6 +64,15 @@ export const EVENT_DESIGNS: EventDesign[] = [
     accentSoft: "rgb(143 184 255 / 14%)",
     art: "lackathon",
     detail: "blueprint",
+  },
+  {
+    slug: "codequest",
+    number: "07",
+    tagline: "Follow the clues. Crack the code. Pass the relay.",
+    accent: "#C6A7FF",
+    accentSoft: "rgb(198 167 255 / 14%)",
+    art: "codequest",
+    detail: "relay",
   },
 ];
 
