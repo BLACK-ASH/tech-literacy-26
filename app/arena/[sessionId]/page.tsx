@@ -5,6 +5,7 @@ import { computeRemaining } from "@/lib/sessions";
 import { canParticipantAct } from "@/lib/participants";
 import { ArenaClient } from "@/components/arena-client";
 import { SessionGuard } from "@/components/session-guard";
+import { ArenaLobby } from "@/components/arena-lobby";
 import { Card, Button } from "@/components/ui";
 import { getEventDesign, eventAccentStyle } from "@/lib/event-design";
 import Link from "next/link";
@@ -61,13 +62,12 @@ export default async function ArenaPage({ params }: { params: Promise<{ sessionI
   if (session.status !== "live") {
     return (
       <div className="app-stage app-stage--arena" style={stageStyle}>
-        <Card className="app-stage__panel mx-auto max-w-2xl">
-          <p className="app-stage__eyebrow">DIGITAL ARENA / STANDBY</p>
-          <h1 className="app-stage__title">{session.event.name}</h1>
-          <p className="mt-4 text-text-secondary">Session status: {session.status}</p>
-          <p className="mt-1 text-text-secondary">Remaining: {computeRemaining(session)}s</p>
-          <p className="mt-3 text-sm text-text-secondary">Waiting for admin to start the session.</p>
-        </Card>
+        <ArenaLobby
+          sessionId={sessionId}
+          eventName={session.event.name}
+          initialStatus={session.status}
+          initialRemainingSeconds={computeRemaining(session)}
+        />
       </div>
     );
   }
