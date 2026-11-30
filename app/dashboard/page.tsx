@@ -24,6 +24,22 @@ export default async function DashboardPage() {
     orderBy: { registeredAt: "desc" },
   });
 
+  const activeSessions = await prisma.session.findMany({
+    where: {
+      status: { in: ["waiting", "live", "paused"] },
+      OR: [
+        { event: { registrations: { some: { playerId: profile.id, status: "active" } } } },
+        { participants: { some: { playerId: profile.id } } },
+      ],
+    },
+    include: {
+      event: { select: { name: true, slug: true } },
+      participants: { where: { playerId: profile.id }, select: { id: true }, take: 1 },
+    },
+    orderBy: { createdAt: "desc" },
+    take: 5,
+  });
+
   const teams = await prisma.team.findMany({
     where: { members: { some: { playerId: profile.id } } },
     include: {
@@ -70,6 +86,29 @@ export default async function DashboardPage() {
           rollNumber: profile.rollNumber,
         }}
       />
+
+      <section>
+        <h2 className="mb-3 text-xl font-semibold">Join Arena</h2>
+        {activeSessions.length === 0 ? (
+          <Card><p className="text-text-secondary">No active sessions for your events yet.</p></Card>
+        ) : (
+          <div className="grid gap-3">
+            {activeSessions.map((session) => (
+              <Card key={session.id} className="app-stage__panel">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <h3 className="font-semibold">{session.event.name}</h3>
+                    <p className="text-sm text-text-secondary">Session status: {session.status}</p>
+                  </div>
+                  <Link href={session.participants.length > 0 ? `/arena/${session.id}` : "/join"}>
+                    <Button>{session.participants.length > 0 ? "Enter Arena" : "Join Arena"}</Button>
+                  </Link>
+                </div>
+              </Card>
+            ))}
+          </div>
+        )}
+      </section>
 
       <section>
         <h2 className="mb-3 text-xl font-semibold">My Registrations</h2>
