@@ -11,26 +11,28 @@ import {
   FUN_EVENTS_NUDGE,
 } from "../lib/home-content";
 
-test("fun events section invites CODEQUEST participation without registration", () => {
+test("fun events section invites drop-in participation without registration", () => {
   const html = renderToStaticMarkup(createElement(FunEventsSection));
 
   assert.match(html, /data-section="fun-events"/);
   assert.match(html, /id="fun-events-title"/);
   assert.match(html, /aria-labelledby="fun-events-title"/);
-  assert.equal(FUN_EVENTS_EYEBROW, "NO REGISTRATION. JUST BE PRESENT.");
-  assert.equal(FUN_EVENTS_HEADLINE, "CODEQUEST — TECH TREASURE RELAY");
+  assert.equal(FUN_EVENTS_EYEBROW, "NO REGISTRATION NEEDED");
+  assert.equal(FUN_EVENTS_HEADLINE, "MORE FUN AFTER THE MAIN EVENTS.");
   assert.equal(
     FUN_EVENTS_BODY,
-    "A team-based indoor treasure hunt in the computer lab. Find clues, decode puzzles and pass the relay to your teammates. No registration — just show up and join in.",
+    "There are fun events happening too, so you won't be bored. No sign-up, no registration — just be present and join in.",
   );
-  assert.equal(FUN_EVENTS_NUDGE, "Bring your curiosity. Take a turn. Solve it together.");
+  assert.equal(FUN_EVENTS_NUDGE, "Come as you are. Take part.");
+  const renderedText = html.replaceAll("&#x27;", "'").replaceAll("&#39;", "'");
   for (const copy of [FUN_EVENTS_EYEBROW, FUN_EVENTS_HEADLINE, FUN_EVENTS_BODY, FUN_EVENTS_NUDGE]) {
-    assert.ok(html.includes(copy), `missing copy: ${copy}`);
+    assert.ok(renderedText.includes(copy), `missing copy: ${copy}`);
   }
   assert.ok(!html.includes('href="/register"'));
   assert.ok(!html.includes('href="/events/'));
   assert.ok(!html.includes("Register"));
   assert.ok(!html.includes("Sign up"));
+  assert.ok(!html.includes("CODEQUEST"), "fun activity is separate from CODEQUEST");
 });
 
 test("homepage places the fun events section after the main events", () => {

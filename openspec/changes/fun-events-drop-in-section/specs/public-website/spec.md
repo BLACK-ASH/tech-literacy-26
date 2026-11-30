@@ -2,18 +2,18 @@
 
 ## Purpose
 
-Defines the public landing-page invitation for CODEQUEST — Tech Treasure Relay, the registration-free fun activity shown after the main events.
+Defines the public landing-page invitation for the registration-free fun activity shown after the main events.
 
 ## ADDED Requirements
 
 ### Requirement: Registration-free fun activity section
 
-The homepage SHALL include a `fun-events` section immediately after the six main event sections and before the schedule. The section SHALL name CODEQUEST — Tech Treasure Relay, state that no registration is needed, that being present is enough, and that visitors are encouraged to take part. Event facts SHALL come only from `EVENTS_DETAILS.md`.
+The homepage SHALL include a `fun-events` section immediately after the six main event sections and before the schedule. The section SHALL state that a fun activity exists, that no registration is needed, that being present is enough, and that visitors are encouraged to take part. It SHALL NOT name CODEQUEST, which is a separate main event, or state event names, times, venues or formats.
 
 #### Scenario: Visitor opens the homepage
 
 - **WHEN** a visitor opens `/`
-- **THEN** the `data-section="fun-events"` section appears between `event-lackathon` and `schedule` and shows the CODEQUEST headline, computer-lab treasure-hunt description, no-registration message, presence message, and participation invitation
+- **THEN** the `data-section="fun-events"` section appears between `event-lackathon` and `schedule` and shows the fun-activity headline, no-registration message, presence message, and participation invitation, with no CODEQUEST name
 
 #### Scenario: No published events exist
 
@@ -23,4 +23,4 @@ The homepage SHALL include a `fun-events` section immediately after the six main
 #### Scenario: No registration or detail-link implication
 
 - **WHEN** the `fun-events` section is rendered
-- **THEN** it contains no link to registration or an event detail page and states no duration, turn length, reporting time, or venue beyond the computer lab
+- **THEN** it contains no link to registration or an event detail page, no CODEQUEST name, and no invented event name, time or venue

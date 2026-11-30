@@ -13,19 +13,16 @@ export function FunEventsSection() {
       className="landing-section"
       aria-labelledby="fun-events-title"
     >
-      <HomeReveal className="mx-auto max-w-4xl text-center">
-        <p data-home-reveal-item className="text-accent-highlight font-bold tracking-[0.18em]">
-          {FUN_EVENTS_EYEBROW}
-        </p>
-        <h2
-          data-home-reveal-item
-          id="fun-events-title"
-          className="font-black tracking-[-0.05em]"
-        >
+      <HomeReveal className="intro-grid">
+        <p data-home-reveal-item className="intro-rule">{FUN_EVENTS_EYEBROW}</p>
+        <h2 data-home-reveal-item id="fun-events-title" className="intro-lead">
           {FUN_EVENTS_HEADLINE}
         </h2>
-        <p data-home-reveal-item className="text-text-secondary">{FUN_EVENTS_BODY}</p>
-        <p data-home-reveal-item className="font-bold">{FUN_EVENTS_NUDGE}</p>
+        <div data-home-reveal-item className="intro-note">
+          <span className="intro-note__mark" aria-hidden="true">DROP IN</span>
+          <p>{FUN_EVENTS_BODY}</p>
+          <p>{FUN_EVENTS_NUDGE}</p>
+        </div>
       </HomeReveal>
     </section>
   );

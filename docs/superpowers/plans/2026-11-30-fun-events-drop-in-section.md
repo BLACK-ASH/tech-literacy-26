@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Add a standalone, registration-free CODEQUEST — Tech Treasure Relay invitation section to the landing page between the six main event sections and the schedule.
+**Goal:** Add a standalone, registration-free fun-activity invitation section to the landing page between the six main event sections and the schedule.
 
 **Architecture:** Code-backed copy constants in `lib/home-content.ts` feed a new presentational server component that reuses `landing-section` and `HomeReveal`. `app/page.tsx` renders it unconditionally after `LackathonSection`; no database, schema, admin, or registration code is touched. An OpenSpec change records the requirement before implementation.
 
@@ -13,8 +13,8 @@
 ## Global Constraints
 
 - Placement: immediately after `LackathonSection` and before `HomeSchedule` in `app/page.tsx`.
-- Exact copy constants: `FUN_EVENTS_EYEBROW = "NO REGISTRATION. JUST BE PRESENT."`, `FUN_EVENTS_HEADLINE = "CODEQUEST — TECH TREASURE RELAY"`, `FUN_EVENTS_BODY = "A team-based indoor treasure hunt in the computer lab. Find clues, decode puzzles and pass the relay to your teammates. No registration — just show up and join in."`, `FUN_EVENTS_NUDGE = "Bring your curiosity. Take a turn. Solve it together."`.
-- No event names, times, venues, detail links, or registration controls in the new section.
+- Exact copy constants: `FUN_EVENTS_EYEBROW = "NO REGISTRATION NEEDED"`, `FUN_EVENTS_HEADLINE = "MORE FUN AFTER THE MAIN EVENTS."`, `FUN_EVENTS_BODY = "There are fun events happening too, so you won't be bored. No sign-up, no registration — just be present and join in."`, `FUN_EVENTS_NUDGE = "Come as you are. Take part."`.
+- The fun activity is separate from CODEQUEST: no CODEQUEST name, event names, times, venues, detail links, or registration controls in the new section.
 - Reuse `landing-section` and `HomeReveal`; add no new CSS file or motion system.
 - Every OpenSpec task names owner `opencode/big-pickle`, dependencies, affected files, and verification criteria.
 - Environment gate already passed: `scripts/agentic-doctor.sh` → `READY`, exit `0`.
@@ -24,7 +24,7 @@
 - **Registration pressure:** section must not link to `/register` or imply sign-up; pinned by Task 2 unit test asserting no `/register` in rendered section.
 - **Wrong placement:** section must sit between `event-lackathon` and `schedule`; pinned by Task 3 source-order test and Task 4 e2e order assertion.
 - **Empty database:** invitation must render even with no published events; pinned by Task 2 test rendering the component with no event data.
-- **Invented facts:** no facts beyond the updated `EVENTS_DETAILS.md` (duration, turn length, reporting time, or venue beyond the computer lab); pinned by Task 2 test asserting exact copy and no `/events/` link in the section.
+- **Invented facts:** no CODEQUEST name, event names, times, venues, or detail links; pinned by Task 2 test asserting exact copy and no `/events/` or `CODEQUEST` text in the section.
 - **Accessibility:** section has a labelled heading with matching `aria-labelledby` id; pinned by Task 2 test asserting `data-section="fun-events"` and `id="fun-events-title"`.
 
 ---
@@ -48,9 +48,9 @@ Expected: `Switched to a new branch 'fun-events-drop-in-section'`.
 
 - [ ] **Step 2: Write the four OpenSpec artifacts**
 
-Write `proposal.md` with Why (visitors need to know CODEQUEST requires no registration), What Changes (one new homepage section, code-backed copy sourced from the updated `EVENTS_DETAILS.md`, no DB/auth/registration changes), acceptance criteria (exact placement, four messages present, no `/register` or `/events/` link in the section, no invented facts), Capabilities (`public-website` modified), and Impact (files listed in Global Constraints).
+Write `proposal.md` with Why (visitors need to know a separate fun activity requires no registration), What Changes (one new homepage section with generic code-backed copy, no DB/auth/registration changes), acceptance criteria (exact placement, four messages present, no `/register` or `/events/` link in the section, no CODEQUEST name or invented facts), Capabilities (`public-website` as a new capability), and Impact (files listed in Global Constraints).
 
-Write `specs/public-website/spec.md` as a delta with one ADDED requirement: the homepage SHALL include a `fun-events` section after the six event sections and before the schedule that names CODEQUEST — Tech Treasure Relay, gives grounded facts from `EVENTS_DETAILS.md`, states no registration is needed, presence is enough, and participation is encouraged; it SHALL NOT link to registration or event detail pages or invent event facts. Include scenarios for a visitor opening `/` and for an empty published-event catalogue.
+Write `specs/public-website/spec.md` as a delta with one ADDED requirement: the homepage SHALL include a `fun-events` section after the six event sections and before the schedule that states a fun activity exists, no registration is needed, presence is enough, and visitors are encouraged to take part; it SHALL NOT name CODEQUEST, link to registration or event detail pages, or invent event facts. Include scenarios for a visitor opening `/` and for an empty published-event catalogue.
 
 Write `design.md` restating the chosen standalone-section approach, rejected alternatives, and the file ownership boundary.
 
@@ -88,7 +88,7 @@ Expected: FAIL with module/export not found for the new component and constants.
 
 - [ ] **Step 3: Implement the constants and component**
 
-Append the four exact string constants to `lib/home-content.ts`. Create `components/public/home-sections/fun-events-section.tsx` exporting `FunEventsSection()` as a server component: a `<section data-section="fun-events" className="landing-section" aria-labelledby="fun-events-title">` wrapping `<HomeReveal>` with an eyebrow paragraph, an `<h2 id="fun-events-title">` headline, a body paragraph, and a nudge paragraph. Use `data-home-reveal-item` on those four elements so `HomeReveal` animates them. Use existing utility classes (for example `mx-auto max-w-4xl`, `text-center`, `text-accent-highlight`, `font-black`, `tracking-[-0.05em]`, `text-text-secondary`) and no links.
+Append the four exact string constants to `lib/home-content.ts`. Create `components/public/home-sections/fun-events-section.tsx` exporting `FunEventsSection()` as a server component: a `<section data-section="fun-events" className="landing-section" aria-labelledby="fun-events-title">` wrapping `<HomeReveal>` with an eyebrow paragraph, an `<h2 id="fun-events-title">` headline, a body paragraph, and a nudge paragraph. Use `data-home-reveal-item` on those four elements so `HomeReveal` animates them. Reuse the landing page's existing editorial classes (`intro-grid`, `intro-rule`, `intro-lead`, `intro-note`, `intro-note__mark`) from `styles/event-worlds.css` and add no new CSS or links.
 
 - [ ] **Step 4: Run the test to verify it passes**
 
@@ -126,7 +126,7 @@ Import `FunEventsSection` from `@/components/public/home-sections/fun-events-sec
 
 - [ ] **Step 4: Update the e2e expectation**
 
-In `tests/e2e.mjs`, insert `"fun-events"` between `"event-lackathon"` and `"schedule"` in the expected `data-section` array, and add `"CODEQUEST — TECH TREASURE RELAY"` to the homepage copy list.
+In `tests/e2e.mjs`, insert `"fun-events"` between `"event-lackathon"` and `"schedule"` in the expected `data-section` array, and add `"MORE FUN AFTER THE MAIN EVENTS."` to the homepage copy list.
 
 - [ ] **Step 5: Run the focused tests to verify they pass**
 

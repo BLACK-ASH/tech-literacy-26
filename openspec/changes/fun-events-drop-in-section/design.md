@@ -2,7 +2,7 @@
 
 ## Decision
 
-Build one standalone, code-backed homepage section for CODEQUEST — Tech Treasure Relay. It sits after the six registered event sections and before the schedule, and reuses `landing-section` and `HomeReveal` so it reads like the rest of the landing page.
+Build one standalone, code-backed homepage section for a generic fun activity, kept separate from CODEQUEST. It sits after the six registered event sections and before the schedule, and reuses the existing editorial classes, `landing-section` and `HomeReveal` so it reads like the rest of the landing page.
 
 ## Alternatives considered
 
