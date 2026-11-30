@@ -16,6 +16,12 @@ export const INTRO_HEADLINE = "ONE DAY. SIX CHALLENGES. ENDLESS POSSIBILITIES.";
 export const FINAL_CTA_HEADLINE = "YOUR NEXT CHALLENGE STARTS HERE.";
 export const TAGLINE = "EXPLORE. BUILD. COMPETE.";
 
+export const FUN_EVENTS_EYEBROW = "NO REGISTRATION. JUST BE PRESENT.";
+export const FUN_EVENTS_HEADLINE = "CODEQUEST — TECH TREASURE RELAY";
+export const FUN_EVENTS_BODY =
+  "A team-based indoor treasure hunt in the computer lab. Find clues, decode puzzles and pass the relay to your teammates. No registration — just show up and join in.";
+export const FUN_EVENTS_NUDGE = "Bring your curiosity. Take a turn. Solve it together.";
+
 export const NAV_LINKS: HomeNavLink[] = [
   { label: "Home", href: "/" },
   { label: "Events", href: "/events" },
