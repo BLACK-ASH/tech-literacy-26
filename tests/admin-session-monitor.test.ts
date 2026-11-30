@@ -143,3 +143,15 @@ test("route source: GET is admin-only and delegates to the monitor helper", () =
   assert.ok(route.includes("export async function PATCH"), "PATCH preserved (pre-existing, not part of monitor contract)");
   assert.ok(route.includes("export async function DELETE"), "DELETE preserved (pre-existing, not part of monitor contract)");
 });
+
+test("monitor source: progress total counts code challenges, not quiz questions", () => {
+  const lib = readFileSync(new URL("../lib/admin-session-monitor.ts", import.meta.url), "utf8");
+  // Code challenges are queried by event, so progress.total uses the real challenge denominator.
+  assert.ok(lib.includes("db.challenge.findMany({ where: { eventId: event.id } })"), "lib queries Challenge rows by event");
+  assert.ok(lib.includes("const challengeIds = challenges.map((c) => c.id);"), "challengeIds derived from code challenges");
+  assert.ok(
+    !lib.includes("const challengeIds = questions.map((q) => q.id);"),
+    "challengeIds no longer derived from quiz questions",
+  );
+  assert.ok(lib.includes("const quizQuestionCount = questions.length;"), "quiz question count kept separate");
+});

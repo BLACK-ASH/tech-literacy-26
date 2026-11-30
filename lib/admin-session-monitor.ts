@@ -232,7 +232,7 @@ export async function getAdminSessionMonitor(
   const participants = session.participants ?? [];
   const sessionStatus = session.status;
 
-  const [registrations, submissions, quizAttempts, typingAttempts, questions, config, results, auditLogs] =
+  const [registrations, submissions, quizAttempts, typingAttempts, challenges, questions, config, results, auditLogs] =
     await Promise.all([
       db.eventRegistration.count({ where: { eventId: event.id } }),
       db.submission.findMany({
@@ -243,13 +243,14 @@ export async function getAdminSessionMonitor(
       }),
       db.quizAttempt.findMany({ where: { sessionId }, take: 500, orderBy: { submittedAt: "desc" } }),
       db.typingAttempt.findMany({ where: { sessionId }, take: 500, orderBy: { completedAt: "desc" } }),
+      db.challenge.findMany({ where: { eventId: event.id } }),
       db.quizQuestion.findMany({ where: { eventId: event.id } }),
       db.scoringConfig.findUnique({ where: { eventId: event.id } }),
       db.result.findMany({ where: { sessionId } }),
       db.auditLog.findMany({ where: { entityId: sessionId }, take: 50, orderBy: { createdAt: "desc" } }),
     ]);
 
-  const challengeIds = questions.map((q) => q.id);
+  const challengeIds = challenges.map((c) => c.id);
   const quizQuestionCount = questions.length;
   const typingPassageCount = await db.typingPassage.count({ where: { eventId: event.id } });
 
