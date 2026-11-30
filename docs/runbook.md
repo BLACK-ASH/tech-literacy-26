@@ -50,8 +50,8 @@ For local arena testing only, run `npm run db:seed:arena`. This is opt-in so pro
 
 Use this profile when the site is deployed for public promotion, event details, and player registration only. **Do not run live digital arena/session operations** until the Arena Ops revision is implemented and validated.
 
-- Config: `deploy/tech-literacy-day.service`, `deploy/nginx.conf.example`
-- Detailed checklist: `docs/deployment-promotion-registration.md`
+- Config: `Dockerfile`, `docker-compose.yml`, `.env.docker.example` (Docker), or `deploy/tech-literacy-day.service`, `deploy/nginx.conf.example` (systemd)
+- Detailed checklists: `docs/deployment-promotion-registration.md`, `docs/deployment-docker.md`
 - Required: migrations, `npm run build`, `npm run db:seed`, admin bootstrap, health check, registration smoke test.
 - Not required for this profile: Judge0 public exposure, arena session ops, `npm run db:seed:arena`.
 

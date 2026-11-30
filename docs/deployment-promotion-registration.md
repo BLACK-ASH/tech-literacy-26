@@ -36,7 +36,8 @@ Create `.env` from `.env.example` (`chmod 600 .env`) and set:
 
 ## Deployment Config
 
-- **Systemd:** `deploy/tech-literacy-day.service` (copy to `/etc/systemd/system/tech-literacy-day.service`, adjust `User/Group/WorkingDirectory/EnvironmentFile`).
+- **Docker (recommended for multi-service):** root `Dockerfile`, `docker-compose.yml`, `.env.docker.example`, `docs/deployment-docker.md`. Use `docker compose up -d --build db app` for promotion+registration-only.
+- **Systemd (alternative):** `deploy/tech-literacy-day.service` (copy to `/etc/systemd/system/tech-literacy-day.service`, adjust `User/Group/WorkingDirectory/EnvironmentFile`).
 - **Nginx reverse proxy example:** `deploy/nginx.conf.example`. Keep app on localhost/private interface; expose only 80/443 publicly.
 - **Judge0:** keep disabled/unexposed for this profile unless you explicitly need it later. Never expose port 2358 publicly.
 
