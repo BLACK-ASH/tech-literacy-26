@@ -52,19 +52,26 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
       const email = `${identity.rollNumber.replace(/\s+/g, "").toLowerCase()}@walkin.local`;
       user = await prisma.user.findUnique({ where: { email } });
       if (!user) {
-        user = await prisma.user.create({
-          data: {
-            name: fullName,
-            email,
-            fullName,
-            playerName: fullName,
-            year,
-            rollNumber: identity.rollNumber,
-            role: "player",
-            walkIn: true,
-            emailVerified: true,
-          },
-        });
+        try {
+          user = await prisma.user.create({
+            data: {
+              name: fullName,
+              email,
+              fullName,
+              playerName: fullName,
+              year,
+              rollNumber: identity.rollNumber,
+              role: "player",
+              walkIn: true,
+              emailVerified: true,
+            },
+          });
+        } catch (error) {
+          if (!isUniqueViolation(error)) throw error;
+          user = (await prisma.user.findUnique({ where: { rollNumber: identity.rollNumber } }))
+            ?? (await prisma.user.findUnique({ where: { email } }));
+          if (!user) throw error;
+        }
       }
     }
     try {
@@ -85,9 +92,17 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
         data: { status: "active", cancelledAt: null, registeredAt: new Date() },
       });
     } else {
-      await prisma.eventRegistration.create({
-        data: { eventId: session.eventId, playerId: profile!.id, status: "active" },
-      });
+      try {
+        await prisma.eventRegistration.create({
+          data: { eventId: session.eventId, playerId: profile!.id, status: "active" },
+        });
+      } catch (error) {
+        if (!isUniqueViolation(error)) throw error;
+        const existingRegistration = await prisma.eventRegistration.findUnique({
+          where: { eventId_playerId: { eventId: session.eventId, playerId: profile!.id } },
+        });
+        if (!existingRegistration) throw error;
+      }
     }
   }
 

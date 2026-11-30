@@ -114,6 +114,35 @@ test("participant route reuses the walk-in identity pattern", () => {
   assert.ok(route.includes("playerProfile.create"), "walk-in profile created");
 });
 
+test("P2002 on walk-in user creation reuses the concurrent user", () => {
+  const start = route.indexOf("if (!user) {", route.indexOf("decision.createProfile"));
+  const end = route.indexOf("if (decision.ensureRegistration)", start);
+  assert.ok(start !== -1 && end > start, "walk-in user creation block located");
+  const block = route.slice(start, end);
+  assert.ok(block.includes("user.create"), "walk-in user creation is attempted");
+  assert.ok(block.includes("catch (error)") && block.includes("isUniqueViolation(error)"), "only unique violations are recovered");
+  assert.ok(block.includes("user.findUnique({ where: { rollNumber: identity.rollNumber } })"), "re-fetch by roll number");
+  assert.ok(block.includes("user.findUnique({ where: { email } })"), "fall back to the derived email");
+  assert.ok(block.includes("if (!user) throw error;"), "non-recoverable failures still surface");
+  assert.ok(!block.includes("auditLog"), "race recovery writes no audit");
+});
+
+test("P2002 on registration creation re-fetches by the compound key", () => {
+  const start = route.indexOf("if (decision.ensureRegistration)");
+  const end = route.indexOf("const status = participantStatusForSession", start);
+  assert.ok(start !== -1 && end > start, "registration creation block located");
+  const block = route.slice(start, end);
+  assert.ok(block.includes("eventRegistration.create"), "registration creation is attempted");
+  assert.ok(block.includes("catch (error)") && block.includes("isUniqueViolation(error)"), "only unique violations are recovered");
+  assert.ok(block.includes("eventRegistration.findUnique"), "the concurrent registration is re-fetched");
+  assert.ok(
+    block.includes("eventId_playerId: { eventId: session.eventId, playerId: profile!.id }"),
+    "re-fetch uses the (eventId, playerId) compound key",
+  );
+  assert.ok(block.includes("if (!existingRegistration) throw error;"), "non-recoverable failures still surface");
+  assert.ok(!block.includes("auditLog"), "race recovery writes no audit");
+});
+
 test("participant route writes the audited admission with session-scoped entity id", () => {
   assert.ok(route.includes('"session.participant.add"'), "audit action matches the design");
   assert.ok(
