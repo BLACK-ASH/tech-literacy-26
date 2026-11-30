@@ -8,6 +8,7 @@ import { QuizArenaArt } from "../components/public/event-art/quiz-arena-art";
 import { KeyboardNinjasArt } from "../components/public/event-art/keyboard-ninjas-art";
 import { UiBattleArt } from "../components/public/event-art/ui-battle-art";
 import { LackathonArt } from "../components/public/event-art/lackathon-art";
+import { CodequestArt } from "../components/public/event-art/codequest-art";
 
 test("each event has distinct authored SVG artwork", () => {
   const arts = [
@@ -17,9 +18,10 @@ test("each event has distinct authored SVG artwork", () => {
     ["keyboard-ninjas", KeyboardNinjasArt],
     ["ui-battle", UiBattleArt],
     ["lackathon", LackathonArt],
+    ["codequest", CodequestArt],
   ] as const;
 
-  assert.equal(new Set(arts.map(([slug]) => slug)).size, 6);
+  assert.equal(new Set(arts.map(([slug]) => slug)).size, 7);
   for (const [slug, Art] of arts) {
     const html = renderToStaticMarkup(createElement(Art));
     assert.ok(html.includes(`data-art="${slug}"`), `missing art root for ${slug}`);

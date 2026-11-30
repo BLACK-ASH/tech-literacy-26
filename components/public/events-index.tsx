@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { BugHuntArt } from "@/components/public/event-art/bug-hunt-art";
+import { CodequestArt } from "@/components/public/event-art/codequest-art";
 import { CodeRushArt } from "@/components/public/event-art/code-rush-art";
 import { KeyboardNinjasArt } from "@/components/public/event-art/keyboard-ninjas-art";
 import { LackathonArt } from "@/components/public/event-art/lackathon-art";
 import { QuizArenaArt } from "@/components/public/event-art/quiz-arena-art";
 import { UiBattleArt } from "@/components/public/event-art/ui-battle-art";
 import { EVENT_DESIGNS, eventAccentStyle } from "@/lib/event-design";
-import { EVENT_DATE, TAGLINE, formatDuration, type HomeEvent } from "@/lib/home-content";
+import { EVENT_DATE, TAGLINE, formatEventDuration, type HomeEvent } from "@/lib/home-content";
 
 const ART: Record<string, typeof CodeRushArt> = {
   "code-rush": CodeRushArt,
@@ -15,6 +16,7 @@ const ART: Record<string, typeof CodeRushArt> = {
   "keyboard-ninjas": KeyboardNinjasArt,
   "ui-battle": UiBattleArt,
   lackathon: LackathonArt,
+  codequest: CodequestArt,
 };
 
 export function EventsIndex({ events }: { events: HomeEvent[] }) {
@@ -27,13 +29,13 @@ export function EventsIndex({ events }: { events: HomeEvent[] }) {
         <h1 id="events-title">EVENTS</h1>
         <p className="events-index__tagline">{TAGLINE}</p>
         <p className="events-index__note">Each event has its own detail page.</p>
-        <div className="events-index__rail" aria-hidden="true">SIX CHALLENGES / ONE DAY</div>
+        <div className="events-index__rail" aria-hidden="true">SEVEN CHALLENGES / ONE DAY</div>
       </section>
 
       <section className="events-index__program" aria-label="Event program">
         <div className="events-index__program-head">
           <p>THE PROGRAM</p>
-          <p>01 — 06</p>
+          <p>01 — 07</p>
         </div>
         <ol className="events-index__list">
           {EVENT_DESIGNS.map((design) => {
@@ -58,7 +60,7 @@ export function EventsIndex({ events }: { events: HomeEvent[] }) {
                   <h2 className="events-index__name">{event.name}</h2>
                   <p className="events-index__description">{event.description}</p>
                   <div className="events-index__facts">
-                    <span>{formatDuration(event.durationMinutes)}</span>
+                    <span>{formatEventDuration(event)}</span>
                     <span>{event.participationType}</span>
                     <span>{event.mode}</span>
                   </div>
