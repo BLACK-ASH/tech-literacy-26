@@ -102,6 +102,52 @@ export type AggregateInputs = {
 
 export type AggregateResult = { score: number; progress: { completed: number; total: number }; final: boolean };
 
+export type ParticipantIdentity = { rollNumber: string; fullName?: string; year?: string };
+
+export type ParticipantAdmission =
+  | { kind: "eligible"; walkIn: boolean; createProfile: boolean; ensureRegistration: boolean }
+  | { kind: "not_registered" };
+
+/** Accept only an explicit roll number; walk-in fields must be strings when present. */
+export function parseParticipantIdentity(body: unknown): ParticipantIdentity | null {
+  if (!body || typeof body !== "object" || Array.isArray(body)) return null;
+  const input = body as Record<string, unknown>;
+  const rollNumber = typeof input.rollNumber === "string" ? input.rollNumber.trim() : "";
+  if (!rollNumber) return null;
+  const identity: ParticipantIdentity = { rollNumber };
+  for (const key of ["fullName", "year"] as const) {
+    const value = input[key];
+    if (value === undefined || value === null) continue;
+    if (typeof value !== "string" || !value.trim()) return null;
+    identity[key] = value.trim();
+  }
+  return identity;
+}
+
+/** Created/waiting players join the waiting room; live/paused players join directly. */
+export function participantStatusForSession(status: string): "joined" | "active" {
+  return status === "live" || status === "paused" ? "active" : "joined";
+}
+
+/** Eligibility order: active registration, explicit walk-in identity, otherwise reject. */
+export function decideParticipantAdmission(
+  identity: ParticipantIdentity,
+  profile: { id: string } | null,
+  registration: { status: string } | null,
+): ParticipantAdmission {
+  if (!profile) {
+    return identity.fullName
+      ? { kind: "eligible", walkIn: true, createProfile: true, ensureRegistration: true }
+      : { kind: "not_registered" };
+  }
+  if (registration?.status === "active") {
+    return { kind: "eligible", walkIn: false, createProfile: false, ensureRegistration: false };
+  }
+  return identity.fullName
+    ? { kind: "eligible", walkIn: true, createProfile: false, ensureRegistration: true }
+    : { kind: "not_registered" };
+}
+
 /** Map a stored participant status to a monitor bucket. `joined` players wait. */
 export function participantBucket(status: string): MonitorBucket {
   if (status === "joined") return "waiting";

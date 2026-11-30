@@ -189,6 +189,9 @@ export function SessionControlRoom({ sessionId }: { sessionId: string }) {
     waitingCount: number;
   } | null>(null);
   const [copied, setCopied] = useState<string | null>(null);
+  const [addResult, setAddResult] = useState<string | null>(null);
+  const [addError, setAddError] = useState<string | null>(null);
+  const [adding, setAdding] = useState(false);
 
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const initialRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -373,6 +376,58 @@ export function SessionControlRoom({ sessionId }: { sessionId: string }) {
                 <p>Submissions: <span className="font-mono">{totals.submissions}</span></p>
                 <p>Warned: <span className="font-mono">{totals.warned}</span></p>
               </div>
+            )}
+          </Card>
+
+          <Card>
+            <h2 className="mb-3 text-lg font-semibold">Add participant</h2>
+            {session && session.status !== "ended" ? (
+              <form
+                className="space-y-2"
+                onSubmit={async (event) => {
+                  event.preventDefault();
+                  const form = event.currentTarget;
+                  const fields = new FormData(form);
+                  setAdding(true);
+                  setAddResult(null);
+                  setAddError(null);
+                  try {
+                    const res = await fetch(`/api/admin/sessions/${sessionId}/participants`, {
+                      method: "POST",
+                      headers: { "Content-Type": "application/json" },
+                      body: JSON.stringify({
+                        rollNumber: String(fields.get("rollNumber") ?? ""),
+                        fullName: String(fields.get("fullName") ?? "") || undefined,
+                        year: String(fields.get("year") ?? "") || undefined,
+                      }),
+                    });
+                    const payload = await res.json();
+                    if (!res.ok) throw new Error(payload.error ?? `Add failed (${res.status})`);
+                    setAddResult(payload.duplicate ? "Player was already in this session." : `Added ${statusLabel(payload.participant.status)}.`);
+                    form.reset();
+                    await fetchData();
+                  } catch (err) {
+                    setAddError(err instanceof Error ? err.message : "Unknown error");
+                  } finally {
+                    setAdding(false);
+                  }
+                }}
+              >
+                <Input name="rollNumber" placeholder="Roll number" required />
+                <Input name="fullName" placeholder="Full name (walk-in only)" />
+                <Input name="year" placeholder="Year (walk-in only)" />
+                <Button type="submit" disabled={adding} className="w-full">
+                  Add participant
+                </Button>
+              </form>
+            ) : (
+              <p className="text-sm text-text-secondary">Admission is closed for this session.</p>
+            )}
+            {addResult && (
+              <p className="mt-2 text-sm text-accent" role="status">{addResult}</p>
+            )}
+            {addError && (
+              <p className="mt-2 text-sm text-red-400" role="alert">Error: {addError}</p>
             )}
           </Card>
         </div>
