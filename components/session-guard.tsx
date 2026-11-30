@@ -118,16 +118,17 @@ export function SessionGuard({ sessionId, children }: { sessionId: string; child
       <button
         type="button"
         onClick={() => setExitOpen(true)}
-        className="fixed bottom-4 right-4 rounded-md border border-white/20 bg-background-secondary px-3 py-2 text-sm text-text-secondary hover:text-text-primary"
+        className="fixed bottom-4 right-4"
       >
         Leave Arena
       </button>
       {notice && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
-          <div className="w-full max-w-md rounded-lg border border-white/10 bg-background-secondary p-6">
-            <h2 className="text-xl font-bold">{notice.title}</h2>
-            <p className="mt-2 text-sm text-text-secondary">{notice.body}</p>
-            <div className="mt-4">
+          <div className="app-stage__dialog">
+            <p className="app-stage__eyebrow">DIGITAL ARENA / NOTICE</p>
+            <h2 className="mt-2">{notice.title}</h2>
+            <p className="mt-3 text-sm text-text-secondary">{notice.body}</p>
+            <div className="app-stage__actions mt-4">
               {notice.terminated ? (
                 <Link href="/dashboard"><Button>Return to dashboard</Button></Link>
               ) : (
@@ -139,13 +140,14 @@ export function SessionGuard({ sessionId, children }: { sessionId: string; child
       )}
       {exitOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
-          <div className="w-full max-w-md rounded-lg border border-white/10 bg-background-secondary p-6">
-            <h2 className="text-xl font-bold">Leave Arena?</h2>
-            <p className="mt-2 text-sm text-text-secondary">
+          <div className="app-stage__dialog">
+            <p className="app-stage__eyebrow">DIGITAL ARENA / EXIT</p>
+            <h2 className="mt-2">Leave Arena?</h2>
+            <p className="mt-3 text-sm text-text-secondary">
               Your current work will be saved and submitted. Type <strong>EXIT</strong> to confirm.
             </p>
             <Input className="mt-4" value={exitText} onChange={(e) => setExitText(e.target.value)} placeholder="EXIT" aria-label="Type EXIT to confirm" />
-            <div className="mt-4 flex gap-2">
+            <div className="app-stage__actions mt-4">
               <Button onClick={() => { setExitOpen(false); setExitText(""); }}>Cancel</Button>
               <Button onClick={confirmExit} disabled={exitText !== "EXIT"}>Confirm</Button>
             </div>

@@ -85,9 +85,7 @@ The menu opens as a full-screen animated overlay with large navigation links:
 - Home
 - Events
 - Schedule
-- About
 - Results
-- Contact
 - Login / Player Dashboard
 
 The overlay can use staggered text reveals, animated background treatments and a clear close control. Navigation must remain easy to use with keyboard and touch input.
@@ -189,7 +187,6 @@ Include:
 - TLD wordmark.
 - Event date.
 - Main navigation links.
-- About and contact information.
 - Organizer details.
 - Social links, if provided.
 
@@ -456,9 +453,7 @@ The following is a proposed information architecture; route names can be adjuste
 - `/events/ui-battle` — UI Battle details.
 - `/events/lackathon` — Lackathon details.
 - `/schedule` — Event timeline.
-- `/about` — About the event.
 - `/results` — Published results.
-- `/contact` — Contact information.
 
 ### Authentication routes
 

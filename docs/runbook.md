@@ -7,7 +7,11 @@ Self-hosted Linux host, no reverse proxy. App listens on `PORT` (default 3000) a
 1. Install pinned Node.js, PostgreSQL 16 and Docker.
 2. Clone the repo to `/opt/tech-literacy`; `npm ci`.
 3. Create `.env` from `.env.example` (`chmod 600 .env`), set a long `BETTER_AUTH_SECRET`, production URLs, `DATABASE_URL` and `JUDGE0_URL`.
-4. `npx prisma migrate deploy` and create the first admin via signup, then set `role="admin"` and `emailVerified=true` in the database.
+4. `npx prisma migrate deploy`, `npm run db:seed` to publish the six confirmed events on the public homepage, and create the first admin via signup, then set `role="admin"` in the database. Email verification is not required for login.
+
+Public visual prerequisites: the six seeded events are required for the homepage event worlds and `/events/<slug>` detail designs; the visual system uses only custom CSS/SVG artwork and has no external image assets to deploy or cache.
+
+For local arena testing only, run `npm run db:seed:arena`. This is opt-in so production `npm run db:seed` never creates known test credentials. It creates two verified players and one verified admin with password `ArenaTest123!`, registers them for the four digital arena events, and creates a startable Tech Quiz Arena session with pass code `ABC12345`. Reseeding does not replace an existing account password or session; delete the seeded session in the admin UI if a fresh one is needed.
 5. Copy `deploy/tech-literacy-day.service` to `/etc/systemd/system/`, adjust user/path, then:
    `systemctl daemon-reload && systemctl enable --now tech-literacy-day`
 6. Judge0: copy `deploy/judge0/.env.example` to `deploy/judge0/.env`, set passwords/token, then `cd deploy/judge0 && docker compose up -d`. Workers require `privileged: true` in Judge0 CE to sandbox untrusted code; treat the host as a trusted execution boundary and keep port 2358 bound to localhost. Resource limits are declared in `.env.example`.
@@ -42,19 +46,28 @@ Self-hosted Linux host, no reverse proxy. App listens on `PORT` (default 3000) a
 
 - Install OS/packages, restore `.env` (mode 600), clone repo, `npm ci`, restore the latest dump, `npx prisma migrate deploy`, start Judge0 and the app services, then run the health and login smoke tests. RTO/RPO targets (4 h / 24 h) are objectives, not guarantees.
 
+## Deployment profile: promotion + player registration only
+
+Use this profile when the site is deployed for public promotion, event details, and player registration only. **Do not run live digital arena/session operations** until the Arena Ops revision is implemented and validated.
+
+- Config: `deploy/tech-literacy-day.service`, `deploy/nginx.conf.example`
+- Detailed checklist: `docs/deployment-promotion-registration.md`
+- Required: migrations, `npm run build`, `npm run db:seed`, admin bootstrap, health check, registration smoke test.
+- Not required for this profile: Judge0 public exposure, arena session ops, `npm run db:seed:arena`.
+
 ## Pre-event checklist
 
-- [ ] OS/firewall updated; only the app port open; Judge0 not exposed publicly.
+- [ ] OS/firewall updated; only required app/proxy ports open; Judge0 not exposed publicly.
 - [ ] Node/PostgreSQL/Docker versions pinned; services enabled on boot.
-- [ ] `.env` mode 600; secrets set; Judge0 token set.
-- [ ] DB migrated; admin accounts ready; 6 events and scoring defaults loaded.
+- [ ] `.env` mode 600; secrets set; production URLs correct; `BETTER_AUTH_SECRET` strong.
+- [ ] DB migrated; admin accounts ready; 6 events seeded/published.
 - [ ] Backup scheduled and test restore completed.
 - [ ] Health checks and systemd restart verified.
-- [ ] LAN/VPN access confirmed (or TLS configured if public).
-- [ ] Content loaded, pass codes generated, operational check with test accounts passed.
+- [ ] Promotion + registration smoke test passed (signup/login/signout/register/dashboard/event pages/mobile).
+- [ ] Arena ops explicitly disabled/not announced; no live sessions started.
 
 ## Operational check record
 
-Run a real check on the target host with throwaway accounts: signup/login → register → join session → run/submit a code challenge → quiz autosave/final submit → typing submit → exit → stop session → review/publish → leaderboard. Record date, host, observed health output, Judge0 response time and resource usage here before the event.
+Run a real check on the target host with throwaway accounts: signup/login → register → join session → run/submit a code challenge → quiz autosave/final submit → typing submit → exit → stop session → review/publish → leaderboard. Record quiz autosave/final submit → typing submit → exit → stop session → review/publish → leaderboard. Record date, host, observed health output, Judge0 response time and resource usage here before the event.
 
 _Not yet executed on the target host in this repository._

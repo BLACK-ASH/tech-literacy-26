@@ -121,10 +121,11 @@ export function ArenaClient({
   }
 
   return (
-    <main className="mx-auto max-w-7xl px-6 py-8 space-y-6">
-      <div className="flex flex-wrap items-center gap-4">
+    <div>
+      <p className="app-stage__eyebrow">DIGITAL ARENA / CODE</p>
+      <h1 className="app-stage__title">{challenge?.title ?? "Code Arena"}</h1>
+      <div className="app-stage__actions mt-6">
         <select
-          className="rounded-md border border-white/10 bg-background-secondary px-3 py-2 text-sm text-text-primary"
           value={selectedId}
           onChange={(e) => setSelectedId(e.target.value)}
         >
@@ -135,7 +136,6 @@ export function ArenaClient({
           ))}
         </select>
         <select
-          className="rounded-md border border-white/10 bg-background-secondary px-3 py-2 text-sm text-text-primary"
           value={language}
           onChange={(e) => setLanguage(e.target.value)}
         >
@@ -152,22 +152,23 @@ export function ArenaClient({
       </div>
 
       {challenge && (
-        <Card>
-          <h2 className="text-lg font-semibold">{challenge.title}</h2>
-          <p className="mt-2 text-sm text-text-secondary">{challenge.description}</p>
+        <Card className="app-stage__panel mt-6 max-w-3xl">
+          <p className="app-stage__eyebrow">{challenge.difficulty ?? "Challenge"}</p>
+          <h2 className="mt-2">{challenge.title}</h2>
+          <p className="mt-3 text-sm text-text-secondary">{challenge.description}</p>
           {challenge.sampleTests.length > 0 && (
-            <div className="mt-3 text-sm">
-              <p className="font-medium">Sample tests</p>
+            <div className="mt-4 text-sm">
+              <p className="app-stage__eyebrow">Sample tests</p>
               {challenge.sampleTests.map((t) => (
-                <p key={t.id} className="text-text-secondary">Input: {t.input} · Expected: {t.expectedOutput}</p>
+                <p key={t.id} className="mt-1 text-text-secondary">Input: {t.input} · Expected: {t.expectedOutput}</p>
               ))}
             </div>
           )}
         </Card>
       )}
 
-      <div className="grid gap-4 lg:grid-cols-2">
-        <Card className="p-0 overflow-hidden">
+      <div className="mt-6 grid gap-4 lg:grid-cols-2">
+        <Card className="app-stage__panel overflow-hidden">
           <Editor
             height="420px"
             language={language === "cpp" ? "cpp" : language === "js" ? "javascript" : language}
@@ -176,12 +177,12 @@ export function ArenaClient({
             theme="vs-dark"
           />
         </Card>
-        <Card>
-          <h3 className="mb-2 font-semibold">Output</h3>
-          <pre className="whitespace-pre-wrap text-sm text-text-secondary">{output || "Run to see results."}</pre>
+        <Card className="app-stage__panel">
+          <p className="app-stage__eyebrow">Output</p>
+          <pre className="mt-2 whitespace-pre-wrap text-sm text-text-secondary">{output || "Run to see results."}</pre>
           {result && <p className="mt-3 font-medium">{result}</p>}
         </Card>
       </div>
-    </main>
+    </div>
   );
 }

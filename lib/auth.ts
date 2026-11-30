@@ -10,15 +10,7 @@ export const auth = betterAuth({
   database: prismaAdapter(prisma, { provider: "postgresql" }),
   emailAndPassword: {
     enabled: true,
-    requireEmailVerification: true,
-  },
-  emailVerification: {
-    sendOnSignUp: true,
-    sendVerificationEmail: async ({ user, url }) => {
-      // Development-friendly: log the verification link.
-      // Replace with SMTP delivery in production.
-      console.log(`Verify email for ${user.email}: ${url}`);
-    },
+    requireEmailVerification: false,
   },
   session: { modelName: "AuthSession" },
   account: { modelName: "Account" },
