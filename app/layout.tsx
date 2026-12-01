@@ -6,6 +6,7 @@ import "@/styles/event-details.css";
 import "@/styles/events-index.css";
 import "@/styles/app-stage.css";
 import { getSession } from "@/lib/session";
+import { isAdminEmail } from "@/lib/admin-env";
 import { NavOverlay } from "@/components/public/nav-overlay";
 import { ScrollToTop } from "@/components/public/scroll-to-top";
 
@@ -26,7 +27,8 @@ export const metadata: Metadata = {
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const session = await getSession().catch(() => null);
-  const isAdmin = (session?.user as { role?: string } | undefined)?.role === "admin";
+  const sessionUser = session?.user as { role?: string; email?: string } | undefined;
+  const isAdmin = sessionUser?.role === "admin" || isAdminEmail(sessionUser?.email);
   return (
     <html
       lang="en"
