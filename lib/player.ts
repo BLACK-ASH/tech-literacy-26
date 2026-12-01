@@ -1,5 +1,6 @@
 import { prisma } from "./db";
 import { getSession } from "./session";
+import { isAdminEmail } from "./admin-env";
 
 export type AuthUser = {
   id: string;
@@ -31,6 +32,10 @@ export async function getCurrentPlayer() {
   const session = await getSession();
   if (!session?.user) return null;
   const user = session.user as AuthUser;
+  if (isAdminEmail(user.email) && user.role !== "admin") {
+    await prisma.user.update({ where: { id: user.id }, data: { role: "admin" } }).catch(() => undefined);
+    user.role = "admin";
+  }
   const profile = await getOrCreatePlayerProfile(user);
   return { user, profile };
 }

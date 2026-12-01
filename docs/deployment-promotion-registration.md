@@ -57,7 +57,7 @@ Create `.env` from `.env.example` (`chmod 600 .env`) and set:
 - [ ] `npx prisma migrate deploy` completed successfully.
 - [ ] `npm run build` completed successfully.
 - [ ] `npm run db:seed` completed; 6 canonical events are published.
-- [ ] First admin created via normal signup, then role set to `admin` in DB (no email verification required).
+- [ ] First admin configured via `ADMIN_EMAILS` env (or role set to `admin` in DB fallback); no email verification required.
 - [ ] Known test/seed arena users are **not** created in production (`npm run db:seed:arena` is dev/testing only).
 
 ### Service and network
