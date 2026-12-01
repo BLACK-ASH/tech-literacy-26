@@ -38,6 +38,18 @@ For local arena testing only, run `npm run db:seed:arena`. This is opt-in so pro
 - Admin reviews and publishes results on `/admin/results`. Nothing is public until published.
 - Judge0 outage: code Run/Submit fails but quiz/typing continue. Check `docker compose ps` and `curl http://localhost:2358/languages`, restart the compose stack, then retry submissions. Do not publish results until code submissions are complete.
 
+## Arena operations
+
+- Events are fixed to the six canonical slugs: `code-rush`, `bug-hunt`, `tech-quiz-arena`, `keyboard-ninjas`, `ui-battle`, `lackathon`. Create the session on `/admin/sessions` for one of those events. Event creation and deletion are disabled; only `registrationOpen`, schedule, `venue` and `description` remain editable.
+- Share the pass code shown on the session detail page or in the control room. Players enter it at `/join`, or use the dashboard's "Join Arena" / "Enter Arena" entry for an active/joinable session. Unauthenticated players are routed to login; an authenticated player who is not registered for the event sees the join API's "Not registered for this event" error.
+- Open `/admin/sessions/<id>` for the control room. The Session panel shows status, server-authoritative remaining time and the pass code. Waiting room and Live participants are separate tables; add participants from the Add participant panel by roll number, supplying full name/year only for an explicit walk-in. Re-adding an existing participant is idempotent and does not write a second audit entry.
+- Start moves the session to live and writes one session-scoped announcement, "Session started for <event name>", which polling players see in the arena lobby without a manual refresh. Pause/resume write no automatic announcement; use the manual composer for those. Extend adds seconds to the server timer. Stop requires confirmation that summarizes active and waiting players, then ends the session and computes results.
+- The control room shows status, per-participant score and progress, a Live scores panel, and recent activity from submissions, quiz/typing attempts, joins, terminations, announcements and audits. `/admin/results` separates Provisional results (live/paused sessions, derived from current submissions and attempts) from Final results (stored scores after stop), labeled FINAL/PUBLISHED.
+- Publication is explicit: review on `/admin/results`, then use "Publish all" or set a result's status to `published`. Recompute and manual score edits preserve publication state. Player dashboard and leaderboard show only published results.
+- Known limitations: the control room and player lobby poll at a fixed 5000 ms interval, so displayed state can be up to 5 seconds stale (no SSE/WebSocket in v1); there is no schema migration in v1; `keyboard-ninjas` shows typing progress but no numeric provisional score in the monitor or results; there is no auto-publish. Participant buckets are capped at 200 rows each, and announcements and activity at 20 items each.
+
+_Source-inspection note: this flow was aligned against the built admin/player source and tests in this worktree; no 1440x900 or 390x844 browser smoke check was executed here._
+
 ## Result reprocessing
 
 - Use "Recompute" on `/admin/results` (admin-only server action). Recompute preserves manual edits and published status.

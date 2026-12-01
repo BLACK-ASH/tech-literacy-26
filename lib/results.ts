@@ -54,7 +54,7 @@ export function rankResults(rows: ScoreRow[], timeTieBreak: string) {
     .map((row, index) => ({ ...row, rank: index + 1 }));
 }
 
-export async function computeSessionResults(sessionId: string) {
+export async function computeSessionResults(sessionId: string, options: { participantId?: string } = {}) {
   const session = await prisma.session.findUnique({
     where: { id: sessionId },
     include: { participants: true },
@@ -131,6 +131,7 @@ export async function computeSessionResults(sessionId: string) {
   });
   const ranked = mergeResultRows(existingResults, rows, timeTieBreak);
   for (const row of ranked) {
+    if (options.participantId && row.participantId !== options.participantId) continue;
     await prisma.result.upsert({
       where: { sessionId_participantId: { sessionId, participantId: row.participantId } },
       create: {

@@ -3,7 +3,9 @@ import { prisma } from "@/lib/db";
 import { getCurrentPlayer } from "@/lib/player";
 import { computeRemaining } from "@/lib/sessions";
 import { getEventDesign, eventAccentStyle } from "@/lib/event-design";
+import { arenaPathForEvent } from "@/lib/arena-routing";
 import { TypingClient } from "@/components/typing-client";
+import { ArenaTimer } from "@/components/arena-timer";
 import { SessionGuard } from "@/components/session-guard";
 import { Card } from "@/components/ui";
 
@@ -15,6 +17,10 @@ export default async function TypingPage({ params }: { params: Promise<{ session
   if (!current) redirect("/login");
   const session = await prisma.session.findUnique({ where: { id: sessionId }, include: { event: { select: { name: true, slug: true } } } });
   if (!session) redirect("/join");
+  const canonicalPath = arenaPathForEvent(session.event.slug, sessionId);
+  if (canonicalPath !== `/typing/${sessionId}`) {
+    redirect(canonicalPath ?? "/join");
+  }
   const design = getEventDesign(session.event.slug);
   const stageStyle = design ? eventAccentStyle(design) : undefined;
   const participant = await prisma.sessionParticipant.findUnique({ where: { sessionId_playerId: { sessionId, playerId: current.profile.id } } });
@@ -43,7 +49,10 @@ export default async function TypingPage({ params }: { params: Promise<{ session
   await prisma.sessionParticipant.update({ where: { id: participant.id }, data: { status: "active", lastSeenAt: new Date() } });
   return (
     <div className="app-stage app-stage--arena" style={stageStyle}>
-      <SessionGuard sessionId={sessionId}><TypingClient sessionId={sessionId} /></SessionGuard>
+      <SessionGuard sessionId={sessionId}>
+        <ArenaTimer sessionId={sessionId} initialRemainingSeconds={computeRemaining(session)} />
+        <TypingClient sessionId={sessionId} />
+      </SessionGuard>
     </div>
   );
 }

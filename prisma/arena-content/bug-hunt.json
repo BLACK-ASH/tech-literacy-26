@@ -1,0 +1,309 @@
+{
+  "slug": "bug-hunt",
+  "mode": "code",
+  "scoring": {
+    "partialCreditMode": "ratio",
+    "penaltyPerFailure": 2,
+    "quizNegativeMarking": 0,
+    "leaderboardVisible": true
+  },
+  "challenges": [
+    {
+      "id": "seed:bug-hunt:challenge:1",
+      "type": "debug",
+      "title": "Fix the average",
+      "description": "Read three integers and print their integer average. The current solution prints the first number instead.",
+      "difficulty": "easy",
+      "points": 100,
+      "order": 0,
+      "languageConfig": [
+        "python"
+      ],
+      "content": {
+        "faultyCode": {
+          "python": "import sys\ntokens = sys.stdin.read().split()\n# BUG: this prints the first number instead of the average.\nprint(tokens[0])"
+        }
+      },
+      "testCases": [
+        {
+          "kind": "public",
+          "input": "1 2 3\n",
+          "expectedOutput": "2",
+          "weight": 1,
+          "order": 0
+        },
+        {
+          "kind": "hidden",
+          "input": "10 11 12\n",
+          "expectedOutput": "11",
+          "weight": 1,
+          "order": 1
+        }
+      ]
+    },
+    {
+      "id": "seed:bug-hunt:challenge:2",
+      "type": "debug",
+      "title": "Fix the palindrome check",
+      "description": "Read one word and print true when it is a palindrome, otherwise false. The current solution only checks the first and last characters.",
+      "difficulty": "easy",
+      "points": 100,
+      "order": 1,
+      "languageConfig": [
+        "python"
+      ],
+      "content": {
+        "faultyCode": {
+          "python": "word = input().strip()\n# BUG: only the first and last characters are compared.\nprint(\"true\" if word[0] == word[-1] else \"false\")"
+        }
+      },
+      "testCases": [
+        {
+          "kind": "public",
+          "input": "level\n",
+          "expectedOutput": "true",
+          "weight": 1,
+          "order": 0
+        },
+        {
+          "kind": "hidden",
+          "input": "abca\n",
+          "expectedOutput": "false",
+          "weight": 1,
+          "order": 1
+        }
+      ]
+    },
+    {
+      "id": "seed:bug-hunt:challenge:3",
+      "type": "debug",
+      "title": "Fix the vowel count",
+      "description": "Read a word and print how many vowels it contains. The current solution misses uppercase vowels.",
+      "difficulty": "easy",
+      "points": 100,
+      "order": 2,
+      "languageConfig": [
+        "python"
+      ],
+      "content": {
+        "faultyCode": {
+          "python": "word = input().strip()\ncount = 0\nfor character in word:\n    # BUG: uppercase vowels are never counted.\n    if character in \"aeiou\":\n        count += 1\nprint(count)"
+        }
+      },
+      "testCases": [
+        {
+          "kind": "public",
+          "input": "hello\n",
+          "expectedOutput": "2",
+          "weight": 1,
+          "order": 0
+        },
+        {
+          "kind": "hidden",
+          "input": "AEIOU\n",
+          "expectedOutput": "5",
+          "weight": 1,
+          "order": 1
+        }
+      ]
+    },
+    {
+      "id": "seed:bug-hunt:challenge:4",
+      "type": "debug",
+      "title": "Fix the sum",
+      "description": "Read a list of integers and print their sum. The current solution skips the first value.",
+      "difficulty": "medium",
+      "points": 150,
+      "order": 1000,
+      "languageConfig": [
+        "python"
+      ],
+      "content": {
+        "faultyCode": {
+          "python": "import sys\ntokens = sys.stdin.read().split()\ntotal = 0\n# BUG: the loop starts after the first value.\nfor token in tokens[1:]:\n    total += int(token)\nprint(total)"
+        }
+      },
+      "testCases": [
+        {
+          "kind": "public",
+          "input": "1 2 3\n",
+          "expectedOutput": "6",
+          "weight": 1,
+          "order": 0
+        },
+        {
+          "kind": "hidden",
+          "input": "10 20 30\n",
+          "expectedOutput": "60",
+          "weight": 1,
+          "order": 1
+        }
+      ]
+    },
+    {
+      "id": "seed:bug-hunt:challenge:5",
+      "type": "debug",
+      "title": "Fix the maximum",
+      "description": "Read a list of integers and print the largest. The current solution fails when every value is negative.",
+      "difficulty": "medium",
+      "points": 150,
+      "order": 1001,
+      "languageConfig": [
+        "python"
+      ],
+      "content": {
+        "faultyCode": {
+          "python": "import sys\ntokens = sys.stdin.read().split()\nmaximum = 0\n# BUG: starting at zero breaks all-negative input.\nfor token in tokens:\n    maximum = max(maximum, int(token))\nprint(maximum)"
+        }
+      },
+      "testCases": [
+        {
+          "kind": "public",
+          "input": "1 7 4\n",
+          "expectedOutput": "7",
+          "weight": 1,
+          "order": 0
+        },
+        {
+          "kind": "hidden",
+          "input": "-5 -2 -9\n",
+          "expectedOutput": "-2",
+          "weight": 1,
+          "order": 1
+        }
+      ]
+    },
+    {
+      "id": "seed:bug-hunt:challenge:6",
+      "type": "debug",
+      "title": "Fix the reversed words",
+      "description": "Read a sentence and print its words in reverse order. The current solution removes the spaces.",
+      "difficulty": "medium",
+      "points": 150,
+      "order": 1002,
+      "languageConfig": [
+        "python"
+      ],
+      "content": {
+        "faultyCode": {
+          "python": "sentence = input().strip()\n# BUG: joining with an empty string removes the spaces.\nprint(\"\".join(sentence.split()[::-1]))"
+        }
+      },
+      "testCases": [
+        {
+          "kind": "public",
+          "input": "one two three\n",
+          "expectedOutput": "three two one",
+          "weight": 1,
+          "order": 0
+        },
+        {
+          "kind": "hidden",
+          "input": "a b\n",
+          "expectedOutput": "b a",
+          "weight": 1,
+          "order": 1
+        }
+      ]
+    },
+    {
+      "id": "seed:bug-hunt:challenge:7",
+      "type": "debug",
+      "title": "Fix the factorial",
+      "description": "Read a positive integer n and print n factorial. The current solution stops one multiplication early.",
+      "difficulty": "hard",
+      "points": 200,
+      "order": 2000,
+      "languageConfig": [
+        "python"
+      ],
+      "content": {
+        "faultyCode": {
+          "python": "n = int(input().strip())\nresult = 1\n# BUG: the loop never multiplies by n.\nfor value in range(1, n):\n    result *= value\nprint(result)"
+        }
+      },
+      "testCases": [
+        {
+          "kind": "public",
+          "input": "5\n",
+          "expectedOutput": "120",
+          "weight": 1,
+          "order": 0
+        },
+        {
+          "kind": "hidden",
+          "input": "3\n",
+          "expectedOutput": "6",
+          "weight": 1,
+          "order": 1
+        }
+      ]
+    },
+    {
+      "id": "seed:bug-hunt:challenge:8",
+      "type": "debug",
+      "title": "Fix the dedupe",
+      "description": "Read sorted integers and print each distinct value once. The current solution always drops the last value.",
+      "difficulty": "hard",
+      "points": 200,
+      "order": 2001,
+      "languageConfig": [
+        "python"
+      ],
+      "content": {
+        "faultyCode": {
+          "python": "import sys\ntokens = sys.stdin.read().split()\noutput = []\nfor index, token in enumerate(tokens):\n    if index == 0 or token != tokens[index - 1]:\n        output.append(token)\n# BUG: the last distinct value is always removed.\noutput.pop()\nprint(\" \".join(output))"
+        }
+      },
+      "testCases": [
+        {
+          "kind": "public",
+          "input": "1 1 2 3 3\n",
+          "expectedOutput": "1 2 3",
+          "weight": 1,
+          "order": 0
+        },
+        {
+          "kind": "hidden",
+          "input": "1 2 2 2 3\n",
+          "expectedOutput": "1 2 3",
+          "weight": 1,
+          "order": 1
+        }
+      ]
+    },
+    {
+      "id": "seed:bug-hunt:challenge:9",
+      "type": "debug",
+      "title": "Fix the binary search",
+      "description": "Read a sorted list, then a target, and print the target index or -1. The current solution never checks the final remaining element.",
+      "difficulty": "hard",
+      "points": 200,
+      "order": 2002,
+      "languageConfig": [
+        "python"
+      ],
+      "content": {
+        "faultyCode": {
+          "python": "import sys\nraw = sys.stdin.read().strip().splitlines()\nnumbers = list(map(int, raw[0].split()))\ntarget = int(raw[1].strip())\nlow = 0\nhigh = len(numbers) - 1\nanswer = -1\n# BUG: the loop stops before checking the last remaining element.\nwhile low < high:\n    middle = (low + high) // 2\n    if numbers[middle] == target:\n        answer = middle\n        break\n    if numbers[middle] < target:\n        low = middle + 1\n    else:\n        high = middle - 1\nprint(answer)"
+        }
+      },
+      "testCases": [
+        {
+          "kind": "public",
+          "input": "1 3 5 7\n5\n",
+          "expectedOutput": "2",
+          "weight": 1,
+          "order": 0
+        },
+        {
+          "kind": "hidden",
+          "input": "1 3 5 7 9\n9\n",
+          "expectedOutput": "4",
+          "weight": 1,
+          "order": 1
+        }
+      ]
+    }
+  ]
+}

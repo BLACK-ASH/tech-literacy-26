@@ -126,3 +126,9 @@ export const CONFIRMED_EVENTS: ConfirmedEventSeed[] = [
     published: true,
   },
 ];
+
+export const CANONICAL_EVENT_SLUGS: string[] = CONFIRMED_EVENTS.map((event) => event.slug);
+
+export function isCanonicalEventSlug(slug: string | null | undefined): boolean {
+  return typeof slug === "string" && CANONICAL_EVENT_SLUGS.includes(slug);
+}

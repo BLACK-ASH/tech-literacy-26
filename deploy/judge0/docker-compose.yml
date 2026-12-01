@@ -25,7 +25,7 @@ services:
     image: judge0/judge0:latest
     restart: always
     privileged: true
-    command: ["./workers.sh"]
+    command: ["./scripts/workers"]
     env_file: .env
     depends_on: [server]
 

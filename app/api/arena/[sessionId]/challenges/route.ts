@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { getCurrentPlayer } from "@/lib/player";
 import { computeRemaining } from "@/lib/sessions";
+import { CHALLENGES_PER_ROUND, flattenRounds, selectSessionRounds } from "@/lib/arena-rounds";
 
 export async function GET(_request: Request, { params }: { params: Promise<{ sessionId: string }> }) {
   const current = await getCurrentPlayer();
@@ -49,8 +50,11 @@ export async function GET(_request: Request, { params }: { params: Promise<{ ses
       .map((tc) => ({ id: tc.id, input: tc.input, expectedOutput: tc.expectedOutput, order: tc.order })),
   }));
 
+  const rounds = selectSessionRounds(safe, sessionId, CHALLENGES_PER_ROUND);
+
   return NextResponse.json({
     session: { id: session.id, status: session.status, remainingSeconds: computeRemaining(session) },
-    challenges: safe,
+    challenges: flattenRounds(rounds),
+    rounds,
   });
 }

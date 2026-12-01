@@ -5,9 +5,13 @@ import { computeRemaining } from "@/lib/sessions";
 import { canParticipantAct } from "@/lib/participants";
 import { teamParticipationErrorForPlayer } from "@/lib/teams";
 import { ArenaClient } from "@/components/arena-client";
+import { ArenaTimer } from "@/components/arena-timer";
 import { SessionGuard } from "@/components/session-guard";
+import { ArenaLobby } from "@/components/arena-lobby";
 import { Card, Button } from "@/components/ui";
 import { getEventDesign, eventAccentStyle } from "@/lib/event-design";
+import { arenaPathForEvent } from "@/lib/arena-routing";
+import { CHALLENGES_PER_ROUND, selectSessionRounds } from "@/lib/arena-rounds";
 import Link from "next/link";
 
 export const dynamic = "force-dynamic";
@@ -22,6 +26,11 @@ export default async function ArenaPage({ params }: { params: Promise<{ sessionI
     include: { event: { select: { name: true, slug: true, participationType: true } } },
   });
   if (!session) redirect("/join");
+
+  const canonicalPath = arenaPathForEvent(session.event.slug, sessionId);
+  if (canonicalPath !== `/arena/${sessionId}`) {
+    redirect(canonicalPath ?? "/join");
+  }
 
   const design = getEventDesign(session.event.slug);
   const stageStyle = design ? eventAccentStyle(design) : undefined;
@@ -62,13 +71,13 @@ export default async function ArenaPage({ params }: { params: Promise<{ sessionI
   if (session.status !== "live") {
     return (
       <div className="app-stage app-stage--arena" style={stageStyle}>
-        <Card className="app-stage__panel mx-auto max-w-2xl">
-          <p className="app-stage__eyebrow">DIGITAL ARENA / STANDBY</p>
-          <h1 className="app-stage__title">{session.event.name}</h1>
-          <p className="mt-4 text-text-secondary">Session status: {session.status}</p>
-          <p className="mt-1 text-text-secondary">Remaining: {computeRemaining(session)}s</p>
-          <p className="mt-3 text-sm text-text-secondary">Waiting for admin to start the session.</p>
-        </Card>
+        <ArenaLobby
+          key={sessionId}
+          sessionId={sessionId}
+          eventName={session.event.name}
+          initialStatus={session.status}
+          initialRemainingSeconds={computeRemaining(session)}
+        />
       </div>
     );
   }
@@ -95,11 +104,17 @@ export default async function ArenaPage({ params }: { params: Promise<{ sessionI
     data: { status: "active", lastSeenAt: new Date() },
   });
 
-  const challenges = await prisma.challenge.findMany({
-    where: { eventId: session.eventId },
-    include: { testCases: { orderBy: { order: "asc" } } },
-    orderBy: { order: "asc" },
-  });
+  const [challenges, submissions] = await Promise.all([
+    prisma.challenge.findMany({
+      where: { eventId: session.eventId },
+      include: { testCases: { orderBy: { order: "asc" } } },
+      orderBy: { order: "asc" },
+    }),
+    prisma.submission.findMany({
+      where: { sessionId, participantId: participant.id, kind: "submit", status: "completed" },
+      select: { challengeId: true },
+    }),
+  ]);
 
   const safe = challenges.map((challenge) => ({
     id: challenge.id,
@@ -107,16 +122,25 @@ export default async function ArenaPage({ params }: { params: Promise<{ sessionI
     description: challenge.description,
     difficulty: challenge.difficulty,
     points: challenge.points,
+    order: challenge.order,
     languageConfig: challenge.languageConfig,
     content: challenge.content,
     sampleTests: challenge.testCases
       .filter((tc) => tc.kind !== "hidden")
       .map((tc) => ({ id: tc.id, input: tc.input, expectedOutput: tc.expectedOutput })),
   }));
+  const rounds = selectSessionRounds(safe, sessionId, CHALLENGES_PER_ROUND);
 
   return (
     <div className="app-stage app-stage--arena" style={stageStyle}>
-      <SessionGuard sessionId={sessionId}><ArenaClient sessionId={sessionId} challenges={safe} /></SessionGuard>
+      <SessionGuard sessionId={sessionId}>
+        <ArenaTimer sessionId={sessionId} initialRemainingSeconds={computeRemaining(session)} />
+        <ArenaClient
+          sessionId={sessionId}
+          rounds={rounds}
+          completedChallengeIds={submissions.map((submission) => submission.challengeId)}
+        />
+      </SessionGuard>
     </div>
   );
 }

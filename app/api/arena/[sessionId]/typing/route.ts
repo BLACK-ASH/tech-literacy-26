@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { getCurrentPlayer } from "@/lib/player";
+import { TYPING_PER_ROUND, flattenRounds, selectSessionRounds } from "@/lib/arena-rounds";
 
 export async function GET(_request: Request, { params }: { params: Promise<{ sessionId: string }> }) {
   const current = await getCurrentPlayer();
@@ -21,6 +22,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ ses
     where: { eventId: session.eventId },
     orderBy: { order: "asc" },
   });
+  const selected = flattenRounds(selectSessionRounds(passages, sessionId, TYPING_PER_ROUND));
 
   const attempts = participant
     ? await prisma.typingAttempt.findMany({
@@ -29,5 +31,5 @@ export async function GET(_request: Request, { params }: { params: Promise<{ ses
       })
     : [];
 
-  return NextResponse.json({ passages, attempts });
+  return NextResponse.json({ passages: selected, attempts });
 }

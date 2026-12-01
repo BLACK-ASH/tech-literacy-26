@@ -1,0 +1,714 @@
+{
+  "slug": "tech-quiz-arena",
+  "mode": "quiz",
+  "scoring": {
+    "partialCreditMode": "ratio",
+    "penaltyPerFailure": 2,
+    "quizNegativeMarking": 0,
+    "leaderboardVisible": true
+  },
+  "questions": [
+    {
+      "id": "seed:tech-quiz-arena:question:1",
+      "text": "Which data structure follows last-in, first-out ordering?",
+      "options": [
+        "Queue",
+        "Stack",
+        "Linked list",
+        "Binary tree"
+      ],
+      "correctOption": "Stack",
+      "points": 10,
+      "order": 0
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:2",
+      "text": "Which HTTP status code means a request succeeded with no response body?",
+      "options": [
+        "200",
+        "201",
+        "204",
+        "404"
+      ],
+      "correctOption": "204",
+      "points": 10,
+      "order": 1
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:3",
+      "text": "Which SQL clause filters rows before grouping?",
+      "options": [
+        "HAVING",
+        "WHERE",
+        "ORDER BY",
+        "GROUP BY"
+      ],
+      "correctOption": "WHERE",
+      "points": 10,
+      "order": 2
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:4",
+      "text": "Which two digits are used in binary?",
+      "options": [
+        "0 and 1",
+        "1 and 2",
+        "0 and 9",
+        "2 and 8"
+      ],
+      "correctOption": "0 and 1",
+      "points": 10,
+      "order": 3
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:5",
+      "text": "Which HTML element creates a hyperlink?",
+      "options": [
+        "<p>",
+        "<a>",
+        "<img>",
+        "<div>"
+      ],
+      "correctOption": "<a>",
+      "points": 10,
+      "order": 4
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:6",
+      "text": "Which CSS property sets the text colour?",
+      "options": [
+        "color",
+        "background",
+        "font",
+        "border"
+      ],
+      "correctOption": "color",
+      "points": 10,
+      "order": 5
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:7",
+      "text": "Which file extension is commonly used for JSON data?",
+      "options": [
+        ".json",
+        ".java",
+        ".html",
+        ".sql"
+      ],
+      "correctOption": ".json",
+      "points": 10,
+      "order": 6
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:8",
+      "text": "What happens to data stored in RAM when power is lost?",
+      "options": [
+        "It is deleted",
+        "It is archived",
+        "It is compressed",
+        "It is encrypted"
+      ],
+      "correctOption": "It is deleted",
+      "points": 10,
+      "order": 7
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:9",
+      "text": "How many bits are in one byte?",
+      "options": [
+        "4",
+        "8",
+        "16",
+        "32"
+      ],
+      "correctOption": "8",
+      "points": 10,
+      "order": 8
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:10",
+      "text": "What does a Git commit record?",
+      "options": [
+        "A snapshot of staged changes",
+        "A new remote server",
+        "A database backup",
+        "A deleted branch"
+      ],
+      "correctOption": "A snapshot of staged changes",
+      "points": 10,
+      "order": 9
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:11",
+      "text": "What does URL stand for?",
+      "options": [
+        "Uniform Resource Locator",
+        "Universal Reading Link",
+        "Unified Routing Layer",
+        "User Request List"
+      ],
+      "correctOption": "Uniform Resource Locator",
+      "points": 10,
+      "order": 10
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:12",
+      "text": "Which of these is an operating system?",
+      "options": [
+        "Linux",
+        "MySQL",
+        "React",
+        "Nginx"
+      ],
+      "correctOption": "Linux",
+      "points": 10,
+      "order": 11
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:13",
+      "text": "Which keyboard shortcut usually copies selected text?",
+      "options": [
+        "Ctrl+C",
+        "Ctrl+V",
+        "Ctrl+X",
+        "Ctrl+Z"
+      ],
+      "correctOption": "Ctrl+C",
+      "points": 10,
+      "order": 12
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:14",
+      "text": "What is the purpose of a database primary key?",
+      "options": [
+        "It uniquely identifies each row",
+        "It encrypts every column",
+        "It sorts the table",
+        "It deletes duplicate tables"
+      ],
+      "correctOption": "It uniquely identifies each row",
+      "points": 10,
+      "order": 13
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:15",
+      "text": "Which values can a Boolean hold?",
+      "options": [
+        "true or false",
+        "any integer",
+        "only text",
+        "a list of numbers"
+      ],
+      "correctOption": "true or false",
+      "points": 10,
+      "order": 14
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:16",
+      "text": "Which of these is a markup language rather than a programming language?",
+      "options": [
+        "HTML",
+        "Python",
+        "JavaScript",
+        "Java"
+      ],
+      "correctOption": "HTML",
+      "points": 10,
+      "order": 15
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:17",
+      "text": "How many bits are in an IPv4 address?",
+      "options": [
+        "16",
+        "32",
+        "64",
+        "128"
+      ],
+      "correctOption": "32",
+      "points": 10,
+      "order": 16
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:18",
+      "text": "Which loop repeats while a condition remains true?",
+      "options": [
+        "for loop",
+        "while loop",
+        "switch statement",
+        "try block"
+      ],
+      "correctOption": "while loop",
+      "points": 10,
+      "order": 17
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:1001",
+      "text": "What is the average time complexity of binary search on a sorted array?",
+      "options": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n log n)"
+      ],
+      "correctOption": "O(log n)",
+      "points": 15,
+      "order": 1000
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:1002",
+      "text": "Which HTTP method is idempotent?",
+      "options": [
+        "POST",
+        "PUT",
+        "PATCH",
+        "CONNECT"
+      ],
+      "correctOption": "PUT",
+      "points": 15,
+      "order": 1001
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:1003",
+      "text": "Which SQL join returns only rows with matching values in both tables?",
+      "options": [
+        "LEFT JOIN",
+        "RIGHT JOIN",
+        "INNER JOIN",
+        "FULL JOIN"
+      ],
+      "correctOption": "INNER JOIN",
+      "points": 15,
+      "order": 1002
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:1004",
+      "text": "Which Git command creates a new branch without switching to it?",
+      "options": [
+        "git branch",
+        "git switch",
+        "git merge",
+        "git clone"
+      ],
+      "correctOption": "git branch",
+      "points": 15,
+      "order": 1003
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:1005",
+      "text": "Which order lists CSS box-model layers from inside to outside?",
+      "options": [
+        "content, padding, border, margin",
+        "margin, border, padding, content",
+        "border, content, margin, padding",
+        "padding, content, border, margin"
+      ],
+      "correctOption": "content, padding, border, margin",
+      "points": 15,
+      "order": 1004
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:1006",
+      "text": "What does the JavaScript === operator check?",
+      "options": [
+        "Equal value and type",
+        "Equal value after coercion",
+        "Reference identity only",
+        "Assignment"
+      ],
+      "correctOption": "Equal value and type",
+      "points": 15,
+      "order": 1005
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:1007",
+      "text": "Which React hook runs side effects after rendering?",
+      "options": [
+        "useState",
+        "useEffect",
+        "useMemo",
+        "useRef"
+      ],
+      "correctOption": "useEffect",
+      "points": 15,
+      "order": 1006
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:1008",
+      "text": "Which HTTP status code means the request is unauthenticated?",
+      "options": [
+        "400",
+        "401",
+        "403",
+        "404"
+      ],
+      "correctOption": "401",
+      "points": 15,
+      "order": 1007
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:1009",
+      "text": "What is the main trade-off of adding a database index?",
+      "options": [
+        "Faster reads, slower writes",
+        "Faster writes, slower reads",
+        "Less storage, slower reads",
+        "No effect on writes"
+      ],
+      "correctOption": "Faster reads, slower writes",
+      "points": 15,
+      "order": 1008
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:1010",
+      "text": "What does DNS translate domain names into?",
+      "options": [
+        "IP addresses",
+        "HTML pages",
+        "Database rows",
+        "SSL certificates"
+      ],
+      "correctOption": "IP addresses",
+      "points": 15,
+      "order": 1009
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:1011",
+      "text": "What does a fast-forward Git merge do?",
+      "options": [
+        "Moves the branch pointer without a merge commit",
+        "Creates two merge commits",
+        "Deletes the source branch",
+        "Rewrites every commit"
+      ],
+      "correctOption": "Moves the branch pointer without a merge commit",
+      "points": 15,
+      "order": 1010
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:1012",
+      "text": "What is the result of [x * 2 for x in range(3)] in Python?",
+      "options": [
+        "[0, 2, 4]",
+        "[1, 2, 3]",
+        "[0, 1, 2]",
+        "[2, 4, 6]"
+      ],
+      "correctOption": "[0, 2, 4]",
+      "points": 15,
+      "order": 1011
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:1013",
+      "text": "Which HTTP status code means a resource was created?",
+      "options": [
+        "200",
+        "201",
+        "204",
+        "301"
+      ],
+      "correctOption": "201",
+      "points": 15,
+      "order": 1012
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:1014",
+      "text": "Which of these is a NoSQL database?",
+      "options": [
+        "PostgreSQL",
+        "MongoDB",
+        "MySQL",
+        "SQLite"
+      ],
+      "correctOption": "MongoDB",
+      "points": 15,
+      "order": 1013
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:1015",
+      "text": "What language feature does async/await build on in JavaScript?",
+      "options": [
+        "Promises",
+        "Prototypes",
+        "Generators only",
+        "Web workers"
+      ],
+      "correctOption": "Promises",
+      "points": 15,
+      "order": 1014
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:1016",
+      "text": "What is the main benefit of TypeScript?",
+      "options": [
+        "Static typing",
+        "Smaller bundle size",
+        "Built-in database",
+        "Automatic deployment"
+      ],
+      "correctOption": "Static typing",
+      "points": 15,
+      "order": 1015
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:1017",
+      "text": "In Git, what does HEAD usually point to?",
+      "options": [
+        "The current branch tip",
+        "The remote server",
+        "The first commit",
+        "The stash"
+      ],
+      "correctOption": "The current branch tip",
+      "points": 15,
+      "order": 1016
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:1018",
+      "text": "Which SQL keyword filters grouped rows?",
+      "options": [
+        "WHERE",
+        "HAVING",
+        "ORDER BY",
+        "LIMIT"
+      ],
+      "correctOption": "HAVING",
+      "points": 15,
+      "order": 1017
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:2001",
+      "text": "What is the average lookup complexity of a hash map?",
+      "options": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n²)"
+      ],
+      "correctOption": "O(1)",
+      "points": 20,
+      "order": 2000
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:2002",
+      "text": "Which normal form removes partial dependencies on a composite key?",
+      "options": [
+        "1NF",
+        "2NF",
+        "3NF",
+        "BCNF"
+      ],
+      "correctOption": "2NF",
+      "points": 20,
+      "order": 2001
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:2003",
+      "text": "According to the CAP theorem, what must a distributed system trade off during a network partition?",
+      "options": [
+        "Consistency or availability",
+        "Storage or memory",
+        "Encryption or compression",
+        "Reads or writes"
+      ],
+      "correctOption": "Consistency or availability",
+      "points": 20,
+      "order": 2002
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:2004",
+      "text": "What is the main purpose of a JWT signature?",
+      "options": [
+        "Verify integrity and authenticity",
+        "Compress the payload",
+        "Encrypt the header",
+        "Store the user password"
+      ],
+      "correctOption": "Verify integrity and authenticity",
+      "points": 20,
+      "order": 2003
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:2005",
+      "text": "Which ACID property prevents transactions from observing each other's partial work?",
+      "options": [
+        "Atomicity",
+        "Consistency",
+        "Isolation",
+        "Durability"
+      ],
+      "correctOption": "Isolation",
+      "points": 20,
+      "order": 2004
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:2006",
+      "text": "What is the main benefit of HTTP/2 multiplexing?",
+      "options": [
+        "Multiple streams over one connection",
+        "Smaller IP addresses",
+        "Password-free login",
+        "Automatic caching"
+      ],
+      "correctOption": "Multiple streams over one connection",
+      "points": 20,
+      "order": 2005
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:2007",
+      "text": "What is a race condition?",
+      "options": [
+        "An outcome that depends on timing and interleaving",
+        "A compile-time type error",
+        "A database backup",
+        "A network protocol"
+      ],
+      "correctOption": "An outcome that depends on timing and interleaving",
+      "points": 20,
+      "order": 2006
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:2008",
+      "text": "Which condition is required for a deadlock?",
+      "options": [
+        "Circular wait",
+        "Read-only access",
+        "Single-threaded execution",
+        "Stateless services"
+      ],
+      "correctOption": "Circular wait",
+      "points": 20,
+      "order": 2007
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:2009",
+      "text": "What is the difference between a Docker image and a container?",
+      "options": [
+        "An image is a template; a container is a running instance",
+        "A container is a template; an image is a running instance",
+        "They are identical",
+        "An image only stores logs"
+      ],
+      "correctOption": "An image is a template; a container is a running instance",
+      "points": 20,
+      "order": 2008
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:2010",
+      "text": "What does git rebase do?",
+      "options": [
+        "Replays commits onto a new base",
+        "Merges without changing history",
+        "Deletes the remote branch",
+        "Creates a database index"
+      ],
+      "correctOption": "Replays commits onto a new base",
+      "points": 20,
+      "order": 2009
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:2011",
+      "text": "How does HTTP PATCH differ from PUT?",
+      "options": [
+        "PATCH applies a partial update",
+        "PUT replaces the whole resource",
+        "PUT is never idempotent",
+        "PUT only updates headers"
+      ],
+      "correctOption": "PATCH applies a partial update",
+      "points": 20,
+      "order": 2010
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:2012",
+      "text": "Why encrypt with the recipient's public key?",
+      "options": [
+        "To keep the message confidential to the recipient",
+        "To let anyone decrypt it",
+        "To speed up delivery",
+        "To avoid signing"
+      ],
+      "correctOption": "To keep the message confidential to the recipient",
+      "points": 20,
+      "order": 2011
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:2013",
+      "text": "What is the lookup complexity of a balanced B-tree index?",
+      "options": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n log n)"
+      ],
+      "correctOption": "O(log n)",
+      "points": 20,
+      "order": 2012
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:2014",
+      "text": "What is an OAuth 2.0 access token used for?",
+      "options": [
+        "Authorizing API access",
+        "Storing passwords",
+        "Encrypting disks",
+        "Naming database tables"
+      ],
+      "correctOption": "Authorizing API access",
+      "points": 20,
+      "order": 2013
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:2015",
+      "text": "Which practice best prevents SQL injection?",
+      "options": [
+        "Parameterized queries",
+        "String concatenation",
+        "Hiding error messages",
+        "Using shorter table names"
+      ],
+      "correctOption": "Parameterized queries",
+      "points": 20,
+      "order": 2014
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:2016",
+      "text": "What does eventual consistency mean?",
+      "options": [
+        "Replicas converge over time",
+        "Writes are never replicated",
+        "Every read is always latest",
+        "The database never changes"
+      ],
+      "correctOption": "Replicas converge over time",
+      "points": 20,
+      "order": 2015
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:2017",
+      "text": "Why does a load balancer run health checks?",
+      "options": [
+        "To route traffic only to healthy instances",
+        "To encrypt traffic",
+        "To resize the database",
+        "To create backups"
+      ],
+      "correctOption": "To route traffic only to healthy instances",
+      "points": 20,
+      "order": 2016
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:2018",
+      "text": "Which is a characteristic of a good unit test?",
+      "options": [
+        "It isolates a small unit and runs fast",
+        "It requires the production database",
+        "It tests the entire system at once",
+        "It depends on the current time"
+      ],
+      "correctOption": "It isolates a small unit and runs fast",
+      "points": 20,
+      "order": 2017
+    }
+  ]
+}
