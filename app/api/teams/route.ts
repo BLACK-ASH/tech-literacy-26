@@ -29,10 +29,12 @@ export async function POST(request: Request) {
   const body = await request.json().catch(() => ({}));
   const eventId = typeof body.eventId === "string" ? body.eventId : "";
   const name = typeof body.name === "string" ? body.name.trim() : "";
+  const phone = typeof body.phone === "string" ? body.phone.trim() : "";
   const inviteeIds = Array.isArray(body.inviteeIds)
     ? uniquePlayerIds(body.inviteeIds.filter((id: unknown): id is string => typeof id === "string"))
     : [];
   if (!eventId || !name) return NextResponse.json({ error: "Missing fields" }, { status: 400 });
+  if (!phone) return NextResponse.json({ error: "Phone number required" }, { status: 400 });
 
   const event = await prisma.event.findUnique({ where: { id: eventId } });
   if (!event) return NextResponse.json({ error: "Event not found" }, { status: 404 });
@@ -67,6 +69,7 @@ export async function POST(request: Request) {
       data: {
         eventId,
         name,
+        phone,
         leaderId: current.profile.id,
         members: { create: { playerId: current.profile.id } },
       },

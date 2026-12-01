@@ -127,6 +127,7 @@ model Team {
   eventId   String
   event     Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
   name      String
+  phone     String?
   leaderId  String
   status    String   @default("open")
   createdAt DateTime @default(now())

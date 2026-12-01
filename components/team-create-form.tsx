@@ -9,6 +9,7 @@ import { TEAM_MAX_SIZE, TEAM_MIN_SIZE } from "@/lib/teams";
 export function TeamCreateForm({ eventId, leaderId }: { eventId: string; leaderId: string }) {
   const router = useRouter();
   const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
   const [members, setMembers] = useState<PlayerOption[]>([]);
   const [status, setStatus] = useState("");
   const memberIds = members.map((member) => member.id);
@@ -19,7 +20,7 @@ export function TeamCreateForm({ eventId, leaderId }: { eventId: string; leaderI
     const res = await fetch("/api/teams", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ eventId, name, inviteeIds: memberIds }),
+      body: JSON.stringify({ eventId, name, phone, inviteeIds: memberIds }),
     });
     if (!res.ok) {
       const data = await res.json().catch(() => ({}));
@@ -27,6 +28,7 @@ export function TeamCreateForm({ eventId, leaderId }: { eventId: string; leaderI
       return;
     }
     setName("");
+    setPhone("");
     setMembers([]);
     setStatus("Created");
     router.refresh();
@@ -36,6 +38,7 @@ export function TeamCreateForm({ eventId, leaderId }: { eventId: string; leaderI
     <form onSubmit={handleSubmit} className="space-y-2">
       <div className="flex gap-2">
         <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="Team name" required />
+        <Input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="Phone number" required />
         <Button type="submit">Create Team</Button>
       </div>
       <PlayerSearch

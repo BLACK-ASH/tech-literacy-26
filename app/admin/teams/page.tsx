@@ -32,6 +32,7 @@ export default async function AdminTeamsPage() {
               <div>
                 <h2 className="font-semibold">{team.name}</h2>
                 <p className="text-sm text-text-secondary">{team.event.name} · {team.status}</p>
+                {team.phone && <p className="text-sm text-text-secondary">Phone: {team.phone}</p>}
               </div>
               <form action={deleteTeamAction}>
                 <input type="hidden" name="id" value={team.id} />
