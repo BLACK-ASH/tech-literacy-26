@@ -11,8 +11,8 @@
     {
       "id": "seed:code-rush:challenge:1",
       "type": "code",
-      "title": "Sum two numbers",
-      "description": "Read two integers from standard input and print their sum.",
+      "title": "Add Two Numbers",
+      "description": "Read two integers A and B. Implement add_numbers(a, b) to return their sum. Print the returned value.\n\nInput: Two integers separated by a space.\nOutput: One integer, the sum of A and B.",
       "difficulty": "easy",
       "points": 100,
       "order": 0,
@@ -21,19 +21,19 @@
       ],
       "content": {
         "starterCode": {
-          "python": "def add(a, b):\n    # TODO: return the sum of a and b\n    pass\n\nimport sys\ntokens = sys.stdin.read().split()\nprint(add(int(tokens[0]), int(tokens[1])))"
+          "python": "def add_numbers(a, b):\n    # >>> YOUR CODE STARTS HERE (write your solution below)\n    # Replace this placeholder with your code.\n    pass\n    # <<< YOUR CODE ENDS HERE\n\n# ============================================================\n# DO NOT CHANGE THE CODE BELOW THIS LINE.\n# It reads input, calls your function, and prints the result.\n# ============================================================\nimport sys\na, b = map(int, sys.stdin.read().split())\nprint(add_numbers(a, b))"
         }
       },
       "testCases": [
         {
           "kind": "public",
-          "input": "2 3\n",
-          "expectedOutput": "5",
+          "input": "3 5\n",
+          "expectedOutput": "8",
           "weight": 1,
           "order": 0
         },
         {
-          "kind": "hidden",
+          "kind": "public",
           "input": "10 20\n",
           "expectedOutput": "30",
           "weight": 1,
@@ -41,18 +41,32 @@
         },
         {
           "kind": "hidden",
-          "input": "-5 5\n",
-          "expectedOutput": "0",
+          "input": "-4 9\n",
+          "expectedOutput": "5",
           "weight": 1,
           "order": 2
+        },
+        {
+          "kind": "hidden",
+          "input": "-7 -6\n",
+          "expectedOutput": "-13",
+          "weight": 1,
+          "order": 3
+        },
+        {
+          "kind": "hidden",
+          "input": "0 125\n",
+          "expectedOutput": "125",
+          "weight": 1,
+          "order": 4
         }
       ]
     },
     {
       "id": "seed:code-rush:challenge:2",
       "type": "code",
-      "title": "Count vowels",
-      "description": "Read one lowercase word and print how many vowels it contains.",
+      "title": "Even or Odd",
+      "description": "Read an integer N. Implement even_or_odd(n) to return the string \"Even\" when N is divisible by 2, otherwise return \"Odd\". Print the returned string.\n\nInput: One integer N.\nOutput: Even or Odd.",
       "difficulty": "easy",
       "points": 100,
       "order": 1,
@@ -61,38 +75,52 @@
       ],
       "content": {
         "starterCode": {
-          "python": "def count_vowels(word):\n    # TODO: count the letters a, e, i, o and u\n    pass\n\nimport sys\nword = sys.stdin.read().strip()\nprint(count_vowels(word))"
+          "python": "def even_or_odd(n):\n    # >>> YOUR CODE STARTS HERE (write your solution below)\n    # Replace this placeholder with your code.\n    pass\n    # <<< YOUR CODE ENDS HERE\n\n# ============================================================\n# DO NOT CHANGE THE CODE BELOW THIS LINE.\n# It reads input, calls your function, and prints the result.\n# ============================================================\nimport sys\nn = int(sys.stdin.read().strip())\nprint(even_or_odd(n))"
         }
       },
       "testCases": [
         {
           "kind": "public",
-          "input": "hello\n",
-          "expectedOutput": "2",
+          "input": "8\n",
+          "expectedOutput": "Even",
           "weight": 1,
           "order": 0
         },
         {
-          "kind": "hidden",
-          "input": "aeiou\n",
-          "expectedOutput": "5",
+          "kind": "public",
+          "input": "13\n",
+          "expectedOutput": "Odd",
           "weight": 1,
           "order": 1
         },
         {
           "kind": "hidden",
-          "input": "rhythm\n",
-          "expectedOutput": "0",
+          "input": "0\n",
+          "expectedOutput": "Even",
           "weight": 1,
           "order": 2
+        },
+        {
+          "kind": "hidden",
+          "input": "-6\n",
+          "expectedOutput": "Even",
+          "weight": 1,
+          "order": 3
+        },
+        {
+          "kind": "hidden",
+          "input": "-3\n",
+          "expectedOutput": "Odd",
+          "weight": 1,
+          "order": 4
         }
       ]
     },
     {
       "id": "seed:code-rush:challenge:3",
       "type": "code",
-      "title": "Reverse a string",
-      "description": "Read one word and print it reversed.",
+      "title": "Largest of Three Numbers",
+      "description": "Read three integers. Implement largest_of_three(a, b, c) to return the largest value. Print the returned value.\n\nInput: Three integers separated by spaces.\nOutput: The largest integer.",
       "difficulty": "easy",
       "points": 100,
       "order": 2,
@@ -101,235 +129,854 @@
       ],
       "content": {
         "starterCode": {
-          "python": "def reverse(word):\n    # TODO: return the word backwards\n    pass\n\nimport sys\nword = sys.stdin.read().strip()\nprint(reverse(word))"
+          "python": "def largest_of_three(a, b, c):\n    # >>> YOUR CODE STARTS HERE (write your solution below)\n    # Replace this placeholder with your code.\n    pass\n    # <<< YOUR CODE ENDS HERE\n\n# ============================================================\n# DO NOT CHANGE THE CODE BELOW THIS LINE.\n# It reads input, calls your function, and prints the result.\n# ============================================================\nimport sys\na, b, c = map(int, sys.stdin.read().split())\nprint(largest_of_three(a, b, c))"
         }
       },
       "testCases": [
         {
           "kind": "public",
-          "input": "arena\n",
-          "expectedOutput": "anera",
+          "input": "4 9 2\n",
+          "expectedOutput": "9",
           "weight": 1,
           "order": 0
         },
         {
-          "kind": "hidden",
-          "input": "abc\n",
-          "expectedOutput": "cba",
+          "kind": "public",
+          "input": "10 3 7\n",
+          "expectedOutput": "10",
           "weight": 1,
           "order": 1
+        },
+        {
+          "kind": "hidden",
+          "input": "-5 -2 -9\n",
+          "expectedOutput": "-2",
+          "weight": 1,
+          "order": 2
+        },
+        {
+          "kind": "hidden",
+          "input": "6 6 1\n",
+          "expectedOutput": "6",
+          "weight": 1,
+          "order": 3
+        },
+        {
+          "kind": "hidden",
+          "input": "0 0 0\n",
+          "expectedOutput": "0",
+          "weight": 1,
+          "order": 4
         }
       ]
     },
     {
       "id": "seed:code-rush:challenge:4",
       "type": "code",
-      "title": "Largest of three",
-      "description": "Read three integers and print the largest one.",
-      "difficulty": "medium",
-      "points": 150,
-      "order": 1000,
+      "title": "Count Vowels",
+      "description": "Read a line of text. Implement count_vowels(text) to count the vowels a, e, i, o, and u. Treat uppercase and lowercase letters equally. Print the count.\n\nInput: One line of text.\nOutput: One integer representing the number of vowels.",
+      "difficulty": "easy",
+      "points": 100,
+      "order": 3,
       "languageConfig": [
         "python"
       ],
       "content": {
         "starterCode": {
-          "python": "def largest(a, b, c):\n    # TODO: return the largest of the three values\n    pass\n\nimport sys\ntokens = sys.stdin.read().split()\nprint(largest(int(tokens[0]), int(tokens[1]), int(tokens[2])))"
+          "python": "def count_vowels(text):\n    # >>> YOUR CODE STARTS HERE (write your solution below)\n    # Replace this placeholder with your code.\n    pass\n    # <<< YOUR CODE ENDS HERE\n\n# ============================================================\n# DO NOT CHANGE THE CODE BELOW THIS LINE.\n# It reads input, calls your function, and prints the result.\n# ============================================================\nimport sys\ntext = sys.stdin.read().rstrip(\"\\n\")\nprint(count_vowels(text))"
         }
       },
       "testCases": [
         {
           "kind": "public",
-          "input": "1 7 4\n",
-          "expectedOutput": "7",
+          "input": "Hello World\n",
+          "expectedOutput": "3",
           "weight": 1,
           "order": 0
         },
         {
-          "kind": "hidden",
-          "input": "-3 -1 -2\n",
-          "expectedOutput": "-1",
+          "kind": "public",
+          "input": "Programming\n",
+          "expectedOutput": "3",
           "weight": 1,
           "order": 1
         },
         {
           "kind": "hidden",
-          "input": "5 5 5\n",
+          "input": "AEIOU\n",
           "expectedOutput": "5",
           "weight": 1,
           "order": 2
+        },
+        {
+          "kind": "hidden",
+          "input": "rhythm\n",
+          "expectedOutput": "0",
+          "weight": 1,
+          "order": 3
+        },
+        {
+          "kind": "hidden",
+          "input": "University 2026\n",
+          "expectedOutput": "4",
+          "weight": 1,
+          "order": 4
         }
       ]
     },
     {
       "id": "seed:code-rush:challenge:5",
       "type": "code",
-      "title": "FizzBuzz range",
-      "description": "Read n and print 1 to n, using Fizz for multiples of 3, Buzz for multiples of 5, and FizzBuzz for multiples of both, one value per line.",
-      "difficulty": "medium",
-      "points": 150,
-      "order": 1001,
+      "title": "Sum of Array Elements",
+      "description": "Read N followed by N integers. Implement array_sum(values) to return the sum of all elements. Print the sum.\n\nInput: First line contains N. Second line contains N integers.\nOutput: One integer, the sum of the array.",
+      "difficulty": "easy",
+      "points": 100,
+      "order": 4,
       "languageConfig": [
         "python"
       ],
       "content": {
         "starterCode": {
-          "python": "def label(value):\n    # TODO: return \"Fizz\", \"Buzz\", \"FizzBuzz\", or the number as a string\n    pass\n\nimport sys\nn = int(sys.stdin.read().strip())\nlines = []\nfor value in range(1, n + 1):\n    lines.append(label(value))\nprint(\"\\n\".join(str(item) for item in lines))"
+          "python": "def array_sum(values):\n    # >>> YOUR CODE STARTS HERE (write your solution below)\n    # Replace this placeholder with your code.\n    pass\n    # <<< YOUR CODE ENDS HERE\n\n# ============================================================\n# DO NOT CHANGE THE CODE BELOW THIS LINE.\n# It reads input, calls your function, and prints the result.\n# ============================================================\nimport sys\ntokens = list(map(int, sys.stdin.read().split()))\nn = tokens[0]\nvalues = tokens[1:1+n]\nprint(array_sum(values))"
         }
       },
       "testCases": [
         {
           "kind": "public",
-          "input": "5\n",
-          "expectedOutput": "1\n2\nFizz\n4\nBuzz",
+          "input": "5\n1 2 3 4 5\n",
+          "expectedOutput": "15",
           "weight": 1,
           "order": 0
         },
         {
-          "kind": "hidden",
-          "input": "15\n",
-          "expectedOutput": "1\n2\nFizz\n4\nBuzz\nFizz\n7\n8\nFizz\nBuzz\n11\nFizz\n13\n14\nFizzBuzz",
+          "kind": "public",
+          "input": "4\n10 20 30 40\n",
+          "expectedOutput": "100",
           "weight": 1,
           "order": 1
+        },
+        {
+          "kind": "hidden",
+          "input": "3\n-5 -2 -9\n",
+          "expectedOutput": "-16",
+          "weight": 1,
+          "order": 2
+        },
+        {
+          "kind": "hidden",
+          "input": "5\n10 -5 0 8 -3\n",
+          "expectedOutput": "10",
+          "weight": 1,
+          "order": 3
+        },
+        {
+          "kind": "hidden",
+          "input": "1\n42\n",
+          "expectedOutput": "42",
+          "weight": 1,
+          "order": 4
         }
       ]
     },
     {
       "id": "seed:code-rush:challenge:6",
       "type": "code",
-      "title": "Sum of even numbers",
-      "description": "Read a list of integers and print the sum of the even ones.",
-      "difficulty": "medium",
-      "points": 150,
-      "order": 1002,
+      "title": "Reverse a String",
+      "description": "Read one line of text. Implement reverse_string(text) to return the characters in reverse order. Keep spaces in the text. Print the reversed string.\n\nInput: One line of text.\nOutput: The text in reverse order.",
+      "difficulty": "easy",
+      "points": 100,
+      "order": 5,
       "languageConfig": [
         "python"
       ],
       "content": {
         "starterCode": {
-          "python": "def sum_evens(numbers):\n    # TODO: add only the even numbers\n    pass\n\nimport sys\ntokens = sys.stdin.read().split()\nprint(sum_evens(list(map(int, tokens))))"
+          "python": "def reverse_string(text):\n    # >>> YOUR CODE STARTS HERE (write your solution below)\n    # Replace this placeholder with your code.\n    pass\n    # <<< YOUR CODE ENDS HERE\n\n# ============================================================\n# DO NOT CHANGE THE CODE BELOW THIS LINE.\n# It reads input, calls your function, and prints the result.\n# ============================================================\nimport sys\ntext = sys.stdin.read().rstrip(\"\\n\")\nprint(reverse_string(text))"
         }
       },
       "testCases": [
         {
           "kind": "public",
-          "input": "1 2 3 4\n",
-          "expectedOutput": "6",
+          "input": "hello\n",
+          "expectedOutput": "olleh",
           "weight": 1,
           "order": 0
         },
         {
-          "kind": "hidden",
-          "input": "2 4 6\n",
-          "expectedOutput": "12",
+          "kind": "public",
+          "input": "Code Rush\n",
+          "expectedOutput": "hsuR edoC",
           "weight": 1,
           "order": 1
         },
         {
           "kind": "hidden",
-          "input": "1 3 5\n",
-          "expectedOutput": "0",
+          "input": "12345\n",
+          "expectedOutput": "54321",
           "weight": 1,
           "order": 2
+        },
+        {
+          "kind": "hidden",
+          "input": "a b c\n",
+          "expectedOutput": "c b a",
+          "weight": 1,
+          "order": 3
+        },
+        {
+          "kind": "hidden",
+          "input": "Python\n",
+          "expectedOutput": "nohtyP",
+          "weight": 1,
+          "order": 4
         }
       ]
     },
     {
       "id": "seed:code-rush:challenge:7",
       "type": "code",
-      "title": "Most frequent word",
-      "description": "Read a sentence, compare words ignoring case and punctuation, and print the most frequent word. Break ties with the alphabetically first word.",
-      "difficulty": "hard",
+      "title": "Count Positive, Negative, and Zero",
+      "description": "Read N followed by N integers. Implement count_types(values) to return three counts in this order: positive numbers, negative numbers, and zeros. Print the three counts on one line separated by spaces.\n\nInput: First line contains N. Second line contains N integers.\nOutput: Three integers: positive-count negative-count zero-count.",
+      "difficulty": "medium",
       "points": 200,
-      "order": 2000,
+      "order": 6,
       "languageConfig": [
         "python"
       ],
       "content": {
         "starterCode": {
-          "python": "import re\nfrom collections import Counter\n\ndef most_frequent(sentence):\n    # TODO: return the most frequent lowercase word, breaking ties alphabetically\n    pass\n\nimport sys\nsentence = sys.stdin.read().strip()\nprint(most_frequent(sentence))"
+          "python": "def count_types(values):\n    # >>> YOUR CODE STARTS HERE (write your solution below)\n    # Replace this placeholder with your code.\n    pass\n    # <<< YOUR CODE ENDS HERE\n\n# ============================================================\n# DO NOT CHANGE THE CODE BELOW THIS LINE.\n# It reads input, calls your function, and prints the result.\n# ============================================================\nimport sys\ntokens = list(map(int, sys.stdin.read().split()))\nn = tokens[0]\nvalues = tokens[1:1+n]\npositive, negative, zero = count_types(values)\nprint(positive, negative, zero)"
         }
       },
       "testCases": [
         {
           "kind": "public",
-          "input": "the cat and the dog\n",
-          "expectedOutput": "the",
+          "input": "6\n1 -2 0 4 0 -7\n",
+          "expectedOutput": "2 2 2",
           "weight": 1,
           "order": 0
         },
         {
-          "kind": "hidden",
-          "input": "a b b a c\n",
-          "expectedOutput": "a",
+          "kind": "public",
+          "input": "4\n5 8 2 1\n",
+          "expectedOutput": "4 0 0",
           "weight": 1,
           "order": 1
+        },
+        {
+          "kind": "hidden",
+          "input": "5\n-1 -2 -3 -4 -5\n",
+          "expectedOutput": "0 5 0",
+          "weight": 1,
+          "order": 2
+        },
+        {
+          "kind": "hidden",
+          "input": "3\n0 0 0\n",
+          "expectedOutput": "0 0 3",
+          "weight": 1,
+          "order": 3
+        },
+        {
+          "kind": "hidden",
+          "input": "1\n9\n",
+          "expectedOutput": "1 0 0",
+          "weight": 1,
+          "order": 4
         }
       ]
     },
     {
       "id": "seed:code-rush:challenge:8",
       "type": "code",
-      "title": "Palindrome sentence",
-      "description": "Read a sentence and print true when it reads the same forwards and backwards after ignoring case and non-alphanumeric characters, otherwise false.",
-      "difficulty": "hard",
+      "title": "Second Largest Distinct Number",
+      "description": "Read N followed by N integers. Implement second_largest(values) to return the second-largest DISTINCT value. The input is guaranteed to contain at least two different values. Print the result.\n\nInput: First line contains N. Second line contains N integers.\nOutput: The second-largest distinct integer.",
+      "difficulty": "medium",
       "points": 200,
-      "order": 2001,
+      "order": 7,
       "languageConfig": [
         "python"
       ],
       "content": {
         "starterCode": {
-          "python": "import re\n\ndef is_palindrome(sentence):\n    # TODO: return True or False\n    pass\n\nimport sys\nsentence = sys.stdin.read().strip()\nprint(\"true\" if is_palindrome(sentence) else \"false\")"
+          "python": "def second_largest(values):\n    # >>> YOUR CODE STARTS HERE (write your solution below)\n    # Replace this placeholder with your code.\n    pass\n    # <<< YOUR CODE ENDS HERE\n\n# ============================================================\n# DO NOT CHANGE THE CODE BELOW THIS LINE.\n# It reads input, calls your function, and prints the result.\n# ============================================================\nimport sys\ntokens = list(map(int, sys.stdin.read().split()))\nn = tokens[0]\nvalues = tokens[1:1+n]\nprint(second_largest(values))"
         }
       },
       "testCases": [
         {
           "kind": "public",
-          "input": "A man, a plan, a canal: Panama\n",
-          "expectedOutput": "true",
+          "input": "5\n10 5 8 10 3\n",
+          "expectedOutput": "8",
           "weight": 1,
           "order": 0
         },
         {
-          "kind": "hidden",
-          "input": "hello\n",
-          "expectedOutput": "false",
+          "kind": "public",
+          "input": "4\n1 2 3 4\n",
+          "expectedOutput": "3",
           "weight": 1,
           "order": 1
+        },
+        {
+          "kind": "hidden",
+          "input": "6\n-1 -5 -2 -2 -3 -1\n",
+          "expectedOutput": "-2",
+          "weight": 1,
+          "order": 2
+        },
+        {
+          "kind": "hidden",
+          "input": "5\n7 7 4 4 1\n",
+          "expectedOutput": "4",
+          "weight": 1,
+          "order": 3
+        },
+        {
+          "kind": "hidden",
+          "input": "3\n100 1 50\n",
+          "expectedOutput": "50",
+          "weight": 1,
+          "order": 4
         }
       ]
     },
     {
       "id": "seed:code-rush:challenge:9",
       "type": "code",
-      "title": "Diagonal sum",
-      "description": "Read n followed by n lines of n integers and print the sum of the main diagonal.",
-      "difficulty": "hard",
+      "title": "Palindrome Check",
+      "description": "Read a line of text. Implement is_palindrome(text) to check whether the text reads the same forward and backward when letter case and spaces are ignored. Return True or False. The program prints YES for True and NO for False.\n\nInput: One line of text.\nOutput: YES or NO.",
+      "difficulty": "medium",
       "points": 200,
-      "order": 2002,
+      "order": 8,
       "languageConfig": [
         "python"
       ],
       "content": {
         "starterCode": {
-          "python": "def diagonal_sum(matrix):\n    # TODO: add matrix[0][0], matrix[1][1], ...\n    pass\n\nimport sys\nraw = sys.stdin.read().strip().splitlines()\nn = int(raw[0].strip())\nmatrix = [list(map(int, line.split())) for line in raw[1:n+1]]\nprint(diagonal_sum(matrix))"
+          "python": "def is_palindrome(text):\n    # >>> YOUR CODE STARTS HERE (write your solution below)\n    # Replace this placeholder with your code.\n    pass\n    # <<< YOUR CODE ENDS HERE\n\n# ============================================================\n# DO NOT CHANGE THE CODE BELOW THIS LINE.\n# It reads input, calls your function, and prints the result.\n# ============================================================\nimport sys\ntext = sys.stdin.read().rstrip(\"\\n\")\nprint(\"YES\" if is_palindrome(text) else \"NO\")"
         }
       },
       "testCases": [
         {
           "kind": "public",
-          "input": "2\n1 2\n3 4\n",
-          "expectedOutput": "5",
+          "input": "madam\n",
+          "expectedOutput": "YES",
           "weight": 1,
           "order": 0
         },
         {
-          "kind": "hidden",
-          "input": "3\n1 0 0\n0 2 0\n0 0 3\n",
-          "expectedOutput": "6",
+          "kind": "public",
+          "input": "hello\n",
+          "expectedOutput": "NO",
           "weight": 1,
           "order": 1
+        },
+        {
+          "kind": "hidden",
+          "input": "Never odd or even\n",
+          "expectedOutput": "YES",
+          "weight": 1,
+          "order": 2
+        },
+        {
+          "kind": "hidden",
+          "input": "Race car\n",
+          "expectedOutput": "YES",
+          "weight": 1,
+          "order": 3
+        },
+        {
+          "kind": "hidden",
+          "input": "Python is fun\n",
+          "expectedOutput": "NO",
+          "weight": 1,
+          "order": 4
+        }
+      ]
+    },
+    {
+      "id": "seed:code-rush:challenge:10",
+      "type": "code",
+      "title": "Remove Duplicate Elements",
+      "description": "Read N followed by N integers. Implement remove_duplicates(values) to return a list containing each value only once, keeping the order of its first appearance. Print the result on one line with spaces between values.\n\nInput: First line contains N. Second line contains N integers.\nOutput: The values after removing duplicates, in their original order.",
+      "difficulty": "medium",
+      "points": 200,
+      "order": 9,
+      "languageConfig": [
+        "python"
+      ],
+      "content": {
+        "starterCode": {
+          "python": "def remove_duplicates(values):\n    # >>> YOUR CODE STARTS HERE (write your solution below)\n    # Replace this placeholder with your code.\n    pass\n    # <<< YOUR CODE ENDS HERE\n\n# ============================================================\n# DO NOT CHANGE THE CODE BELOW THIS LINE.\n# It reads input, calls your function, and prints the result.\n# ============================================================\nimport sys\ntokens = list(map(int, sys.stdin.read().split()))\nn = tokens[0]\nvalues = tokens[1:1+n]\nresult = remove_duplicates(values)\nprint(*result)"
+        }
+      },
+      "testCases": [
+        {
+          "kind": "public",
+          "input": "6\n1 2 2 3 1 4\n",
+          "expectedOutput": "1 2 3 4",
+          "weight": 1,
+          "order": 0
+        },
+        {
+          "kind": "public",
+          "input": "5\n5 5 5 5 5\n",
+          "expectedOutput": "5",
+          "weight": 1,
+          "order": 1
+        },
+        {
+          "kind": "hidden",
+          "input": "6\n-1 0 -1 2 0 3\n",
+          "expectedOutput": "-1 0 2 3",
+          "weight": 1,
+          "order": 2
+        },
+        {
+          "kind": "hidden",
+          "input": "4\n4 3 2 1\n",
+          "expectedOutput": "4 3 2 1",
+          "weight": 1,
+          "order": 3
+        },
+        {
+          "kind": "hidden",
+          "input": "7\n1 2 1 2 1 2 3\n",
+          "expectedOutput": "1 2 3",
+          "weight": 1,
+          "order": 4
+        }
+      ]
+    },
+    {
+      "id": "seed:code-rush:challenge:11",
+      "type": "code",
+      "title": "Find the Missing Number",
+      "description": "An array contains N-1 distinct integers from 1 to N, with exactly one number missing. Read N and the N-1 array values. Implement find_missing(n, values) to return the missing number. Print it.\n\nInput: First line contains N. Second line contains N-1 integers.\nOutput: The missing integer.",
+      "difficulty": "medium",
+      "points": 200,
+      "order": 10,
+      "languageConfig": [
+        "python"
+      ],
+      "content": {
+        "starterCode": {
+          "python": "def find_missing(n, values):\n    # >>> YOUR CODE STARTS HERE (write your solution below)\n    # Replace this placeholder with your code.\n    pass\n    # <<< YOUR CODE ENDS HERE\n\n# ============================================================\n# DO NOT CHANGE THE CODE BELOW THIS LINE.\n# It reads input, calls your function, and prints the result.\n# ============================================================\nimport sys\ntokens = list(map(int, sys.stdin.read().split()))\nn = tokens[0]\nvalues = tokens[1:]\nprint(find_missing(n, values))"
+        }
+      },
+      "testCases": [
+        {
+          "kind": "public",
+          "input": "5\n1 2 4 5\n",
+          "expectedOutput": "3",
+          "weight": 1,
+          "order": 0
+        },
+        {
+          "kind": "public",
+          "input": "4\n1 3 4\n",
+          "expectedOutput": "2",
+          "weight": 1,
+          "order": 1
+        },
+        {
+          "kind": "hidden",
+          "input": "6\n2 3 4 5 6\n",
+          "expectedOutput": "1",
+          "weight": 1,
+          "order": 2
+        },
+        {
+          "kind": "hidden",
+          "input": "7\n1 2 3 4 5 6\n",
+          "expectedOutput": "7",
+          "weight": 1,
+          "order": 3
+        },
+        {
+          "kind": "hidden",
+          "input": "2\n2\n",
+          "expectedOutput": "1",
+          "weight": 1,
+          "order": 4
+        }
+      ]
+    },
+    {
+      "id": "seed:code-rush:challenge:12",
+      "type": "code",
+      "title": "Count Words in a Sentence",
+      "description": "Read one line containing a sentence. Implement count_words(sentence) to return the number of words. Words are separated by one or more spaces. An empty or all-space line contains zero words. Print the count.\n\nInput: One line of text.\nOutput: One integer, the number of words.",
+      "difficulty": "medium",
+      "points": 200,
+      "order": 11,
+      "languageConfig": [
+        "python"
+      ],
+      "content": {
+        "starterCode": {
+          "python": "def count_words(sentence):\n    # >>> YOUR CODE STARTS HERE (write your solution below)\n    # Replace this placeholder with your code.\n    pass\n    # <<< YOUR CODE ENDS HERE\n\n# ============================================================\n# DO NOT CHANGE THE CODE BELOW THIS LINE.\n# It reads input, calls your function, and prints the result.\n# ============================================================\nimport sys\nsentence = sys.stdin.read().rstrip(\"\\n\")\nprint(count_words(sentence))"
+        }
+      },
+      "testCases": [
+        {
+          "kind": "public",
+          "input": "Code Rush is fun\n",
+          "expectedOutput": "4",
+          "weight": 1,
+          "order": 0
+        },
+        {
+          "kind": "public",
+          "input": "one\n",
+          "expectedOutput": "1",
+          "weight": 1,
+          "order": 1
+        },
+        {
+          "kind": "hidden",
+          "input": "  learn   and   build  \n",
+          "expectedOutput": "3",
+          "weight": 1,
+          "order": 2
+        },
+        {
+          "kind": "hidden",
+          "input": "\n",
+          "expectedOutput": "0",
+          "weight": 1,
+          "order": 3
+        },
+        {
+          "kind": "hidden",
+          "input": "Data Structures and Algorithms\n",
+          "expectedOutput": "4",
+          "weight": 1,
+          "order": 4
+        }
+      ]
+    },
+    {
+      "id": "seed:code-rush:challenge:13",
+      "type": "code",
+      "title": "Merge Two Sorted Arrays",
+      "description": "Read the sizes N and M, followed by N integers and then M integers. Both arrays are already sorted in non-decreasing order. Implement merge_sorted(a, b) to return one sorted array containing all elements from both arrays. Print the result separated by spaces.\n\nInput: First line contains N and M. The next values contain array A and array B.\nOutput: All N+M values in sorted order.",
+      "difficulty": "hard",
+      "points": 300,
+      "order": 12,
+      "languageConfig": [
+        "python"
+      ],
+      "content": {
+        "starterCode": {
+          "python": "def merge_sorted(a, b):\n    # >>> YOUR CODE STARTS HERE (write your solution below)\n    # Replace this placeholder with your code.\n    pass\n    # <<< YOUR CODE ENDS HERE\n\n# ============================================================\n# DO NOT CHANGE THE CODE BELOW THIS LINE.\n# It reads input, calls your function, and prints the result.\n# ============================================================\nimport sys\ntokens = list(map(int, sys.stdin.read().split()))\nn, m = tokens[0], tokens[1]\na = tokens[2:2+n]\nb = tokens[2+n:2+n+m]\nprint(*merge_sorted(a, b))"
+        }
+      },
+      "testCases": [
+        {
+          "kind": "public",
+          "input": "3 3\n1 3 5\n2 4 6\n",
+          "expectedOutput": "1 2 3 4 5 6",
+          "weight": 1,
+          "order": 0
+        },
+        {
+          "kind": "public",
+          "input": "2 4\n1 4\n2 3 5 6\n",
+          "expectedOutput": "1 2 3 4 5 6",
+          "weight": 1,
+          "order": 1
+        },
+        {
+          "kind": "hidden",
+          "input": "3 2\n-5 0 9\n-2 7\n",
+          "expectedOutput": "-5 -2 0 7 9",
+          "weight": 1,
+          "order": 2
+        },
+        {
+          "kind": "hidden",
+          "input": "1 1\n4\n4\n",
+          "expectedOutput": "4 4",
+          "weight": 1,
+          "order": 3
+        },
+        {
+          "kind": "hidden",
+          "input": "0 3\n1 2 3\n",
+          "expectedOutput": "1 2 3",
+          "weight": 1,
+          "order": 4
+        }
+      ]
+    },
+    {
+      "id": "seed:code-rush:challenge:14",
+      "type": "code",
+      "title": "Move Zeros to the End",
+      "description": "Read N followed by N integers. Implement move_zeros(values) to move every zero to the end of the array while keeping the relative order of all non-zero values unchanged. Return the resulting list and print it separated by spaces.\n\nInput: First line contains N. Second line contains N integers.\nOutput: The array with all zeros moved to the end.",
+      "difficulty": "hard",
+      "points": 300,
+      "order": 13,
+      "languageConfig": [
+        "python"
+      ],
+      "content": {
+        "starterCode": {
+          "python": "def move_zeros(values):\n    # >>> YOUR CODE STARTS HERE (write your solution below)\n    # Replace this placeholder with your code.\n    pass\n    # <<< YOUR CODE ENDS HERE\n\n# ============================================================\n# DO NOT CHANGE THE CODE BELOW THIS LINE.\n# It reads input, calls your function, and prints the result.\n# ============================================================\nimport sys\ntokens = list(map(int, sys.stdin.read().split()))\nn = tokens[0]\nvalues = tokens[1:1+n]\nprint(*move_zeros(values))"
+        }
+      },
+      "testCases": [
+        {
+          "kind": "public",
+          "input": "6\n0 1 0 3 12 0\n",
+          "expectedOutput": "1 3 12 0 0 0",
+          "weight": 1,
+          "order": 0
+        },
+        {
+          "kind": "public",
+          "input": "5\n1 2 3 4 5\n",
+          "expectedOutput": "1 2 3 4 5",
+          "weight": 1,
+          "order": 1
+        },
+        {
+          "kind": "hidden",
+          "input": "5\n0 0 1 0 2\n",
+          "expectedOutput": "1 2 0 0 0",
+          "weight": 1,
+          "order": 2
+        },
+        {
+          "kind": "hidden",
+          "input": "4\n0 0 0 0\n",
+          "expectedOutput": "0 0 0 0",
+          "weight": 1,
+          "order": 3
+        },
+        {
+          "kind": "hidden",
+          "input": "5\n-1 0 -2 0 3\n",
+          "expectedOutput": "-1 -2 3 0 0",
+          "weight": 1,
+          "order": 4
+        }
+      ]
+    },
+    {
+      "id": "seed:code-rush:challenge:15",
+      "type": "code",
+      "title": "Pair with a Given Sum",
+      "description": "Read N, then N integers, followed by a target value T. Implement has_pair(values, target) to return True if two DIFFERENT array positions contain values whose sum is T. Otherwise return False. The program prints YES or NO.\n\nInput: First line contains N. Second line contains N integers. Third line contains T.\nOutput: YES if such a pair exists, otherwise NO.",
+      "difficulty": "hard",
+      "points": 300,
+      "order": 14,
+      "languageConfig": [
+        "python"
+      ],
+      "content": {
+        "starterCode": {
+          "python": "def has_pair(values, target):\n    # >>> YOUR CODE STARTS HERE (write your solution below)\n    # Replace this placeholder with your code.\n    pass\n    # <<< YOUR CODE ENDS HERE\n\n# ============================================================\n# DO NOT CHANGE THE CODE BELOW THIS LINE.\n# It reads input, calls your function, and prints the result.\n# ============================================================\nimport sys\ntokens = list(map(int, sys.stdin.read().split()))\nn = tokens[0]\nvalues = tokens[1:1+n]\ntarget = tokens[1+n]\nprint(\"YES\" if has_pair(values, target) else \"NO\")"
+        }
+      },
+      "testCases": [
+        {
+          "kind": "public",
+          "input": "5\n2 7 11 15 3\n9\n",
+          "expectedOutput": "YES",
+          "weight": 1,
+          "order": 0
+        },
+        {
+          "kind": "public",
+          "input": "4\n1 2 3 4\n10\n",
+          "expectedOutput": "NO",
+          "weight": 1,
+          "order": 1
+        },
+        {
+          "kind": "hidden",
+          "input": "4\n0 0 5 8\n0\n",
+          "expectedOutput": "YES",
+          "weight": 1,
+          "order": 2
+        },
+        {
+          "kind": "hidden",
+          "input": "3\n-3 1 4\n1\n",
+          "expectedOutput": "YES",
+          "weight": 1,
+          "order": 3
+        },
+        {
+          "kind": "hidden",
+          "input": "1\n5\n10\n",
+          "expectedOutput": "NO",
+          "weight": 1,
+          "order": 4
+        }
+      ]
+    },
+    {
+      "id": "seed:code-rush:challenge:16",
+      "type": "code",
+      "title": "Balanced Parentheses",
+      "description": "Read a string containing only '(' and ')'. Implement is_balanced(text) to return True if every opening parenthesis is matched by a closing parenthesis in the correct order. Otherwise return False. The program prints YES or NO.\n\nInput: One line containing parentheses.\nOutput: YES if the parentheses are balanced, otherwise NO.",
+      "difficulty": "hard",
+      "points": 300,
+      "order": 15,
+      "languageConfig": [
+        "python"
+      ],
+      "content": {
+        "starterCode": {
+          "python": "def is_balanced(text):\n    # >>> YOUR CODE STARTS HERE (write your solution below)\n    # Replace this placeholder with your code.\n    pass\n    # <<< YOUR CODE ENDS HERE\n\n# ============================================================\n# DO NOT CHANGE THE CODE BELOW THIS LINE.\n# It reads input, calls your function, and prints the result.\n# ============================================================\nimport sys\ntext = sys.stdin.read().strip()\nprint(\"YES\" if is_balanced(text) else \"NO\")"
+        }
+      },
+      "testCases": [
+        {
+          "kind": "public",
+          "input": "(())()\n",
+          "expectedOutput": "YES",
+          "weight": 1,
+          "order": 0
+        },
+        {
+          "kind": "public",
+          "input": "(()\n",
+          "expectedOutput": "NO",
+          "weight": 1,
+          "order": 1
+        },
+        {
+          "kind": "hidden",
+          "input": ")()\n",
+          "expectedOutput": "NO",
+          "weight": 1,
+          "order": 2
+        },
+        {
+          "kind": "hidden",
+          "input": "()()()\n",
+          "expectedOutput": "YES",
+          "weight": 1,
+          "order": 3
+        },
+        {
+          "kind": "hidden",
+          "input": "((()))\n",
+          "expectedOutput": "YES",
+          "weight": 1,
+          "order": 4
+        }
+      ]
+    },
+    {
+      "id": "seed:code-rush:challenge:17",
+      "type": "code",
+      "title": "Rotate Array Right",
+      "description": "Read N, followed by N integers, and then an integer K. Implement rotate_right(values, k) to rotate the array right by K positions. K may be greater than N. Return the rotated list and print it separated by spaces.\n\nInput: First line contains N. Second line contains N integers. Third line contains K.\nOutput: The array after rotating right K positions.",
+      "difficulty": "hard",
+      "points": 300,
+      "order": 16,
+      "languageConfig": [
+        "python"
+      ],
+      "content": {
+        "starterCode": {
+          "python": "def rotate_right(values, k):\n    # >>> YOUR CODE STARTS HERE (write your solution below)\n    # Replace this placeholder with your code.\n    pass\n    # <<< YOUR CODE ENDS HERE\n\n# ============================================================\n# DO NOT CHANGE THE CODE BELOW THIS LINE.\n# It reads input, calls your function, and prints the result.\n# ============================================================\nimport sys\ntokens = list(map(int, sys.stdin.read().split()))\nn = tokens[0]\nvalues = tokens[1:1+n]\nk = tokens[1+n]\nprint(*rotate_right(values, k))"
+        }
+      },
+      "testCases": [
+        {
+          "kind": "public",
+          "input": "5\n1 2 3 4 5\n2\n",
+          "expectedOutput": "4 5 1 2 3",
+          "weight": 1,
+          "order": 0
+        },
+        {
+          "kind": "public",
+          "input": "4\n10 20 30 40\n1\n",
+          "expectedOutput": "40 10 20 30",
+          "weight": 1,
+          "order": 1
+        },
+        {
+          "kind": "hidden",
+          "input": "3\n1 2 3\n5\n",
+          "expectedOutput": "2 3 1",
+          "weight": 1,
+          "order": 2
+        },
+        {
+          "kind": "hidden",
+          "input": "1\n9\n100\n",
+          "expectedOutput": "9",
+          "weight": 1,
+          "order": 3
+        },
+        {
+          "kind": "hidden",
+          "input": "5\n-1 -2 -3 -4 -5\n0\n",
+          "expectedOutput": "-1 -2 -3 -4 -5",
+          "weight": 1,
+          "order": 4
+        }
+      ]
+    },
+    {
+      "id": "seed:code-rush:challenge:18",
+      "type": "code",
+      "title": "First Non-Repeating Character",
+      "description": "Read a string containing lowercase English letters only. Implement first_unique(text) to return the first character that appears exactly once. If every character repeats, return the string \"-1\". Print the returned value.\n\nInput: One line containing lowercase letters.\nOutput: The first non-repeating character, or -1 if none exists.",
+      "difficulty": "hard",
+      "points": 300,
+      "order": 17,
+      "languageConfig": [
+        "python"
+      ],
+      "content": {
+        "starterCode": {
+          "python": "def first_unique(text):\n    # >>> YOUR CODE STARTS HERE (write your solution below)\n    # Replace this placeholder with your code.\n    pass\n    # <<< YOUR CODE ENDS HERE\n\n# ============================================================\n# DO NOT CHANGE THE CODE BELOW THIS LINE.\n# It reads input, calls your function, and prints the result.\n# ============================================================\nimport sys\ntext = sys.stdin.read().strip()\nprint(first_unique(text))"
+        }
+      },
+      "testCases": [
+        {
+          "kind": "public",
+          "input": "swiss\n",
+          "expectedOutput": "w",
+          "weight": 1,
+          "order": 0
+        },
+        {
+          "kind": "public",
+          "input": "aabbcdd\n",
+          "expectedOutput": "c",
+          "weight": 1,
+          "order": 1
+        },
+        {
+          "kind": "hidden",
+          "input": "aabbcc\n",
+          "expectedOutput": "-1",
+          "weight": 1,
+          "order": 2
+        },
+        {
+          "kind": "hidden",
+          "input": "abcabcde\n",
+          "expectedOutput": "d",
+          "weight": 1,
+          "order": 3
+        },
+        {
+          "kind": "hidden",
+          "input": "z\n",
+          "expectedOutput": "z",
+          "weight": 1,
+          "order": 4
         }
       ]
     }

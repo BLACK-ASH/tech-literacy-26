@@ -1,0 +1,14 @@
+{
+  "slug": "keyboard-ninjas",
+  "mode": "typing",
+  "scoring": {
+    "partialCreditMode": "ratio",
+    "penaltyPerFailure": 2,
+    "quizNegativeMarking": 0,
+    "leaderboardVisible": true
+  },
+  "passages": [
+    { "id": "seed:keyboard-ninjas:passage:1", "text": "TODO passage text", "order": 0 },
+    { "id": "seed:keyboard-ninjas:passage:2", "text": "TODO passage text", "order": 1 }
+  ]
+}

@@ -11,7 +11,7 @@ import { ArenaLobby } from "@/components/arena-lobby";
 import { Card, Button } from "@/components/ui";
 import { getEventDesign, eventAccentStyle } from "@/lib/event-design";
 import { arenaPathForEvent } from "@/lib/arena-routing";
-import { CHALLENGES_PER_ROUND, selectSessionRounds } from "@/lib/arena-rounds";
+import { CHALLENGES_PER_ROUND, selectSessionRoundsFlat, ROUND_ORDER_SIZE } from "@/lib/arena-rounds";
 import Link from "next/link";
 
 export const dynamic = "force-dynamic";
@@ -129,7 +129,10 @@ export default async function ArenaPage({ params }: { params: Promise<{ sessionI
       .filter((tc) => tc.kind !== "hidden")
       .map((tc) => ({ id: tc.id, input: tc.input, expectedOutput: tc.expectedOutput })),
   }));
-  const rounds = selectSessionRounds(safe, sessionId, CHALLENGES_PER_ROUND);
+  const rawRounds = selectSessionRoundsFlat(safe, sessionId, CHALLENGES_PER_ROUND);
+  const rounds = rawRounds.map((round, roundIndex) =>
+    round.map((challenge, position) => ({ ...challenge, order: roundIndex * ROUND_ORDER_SIZE + position })),
+  );
 
   return (
     <div className="app-stage app-stage--arena" style={stageStyle}>

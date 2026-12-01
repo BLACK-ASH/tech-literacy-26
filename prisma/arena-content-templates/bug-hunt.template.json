@@ -1,0 +1,31 @@
+{
+  "slug": "bug-hunt",
+  "mode": "code",
+  "scoring": {
+    "partialCreditMode": "ratio",
+    "penaltyPerFailure": 2,
+    "quizNegativeMarking": 0,
+    "leaderboardVisible": true
+  },
+  "challenges": [
+    {
+      "id": "seed:bug-hunt:challenge:1",
+      "type": "debug",
+      "title": "TODO challenge title",
+      "description": "TODO problem description",
+      "difficulty": "easy",
+      "points": 100,
+      "order": 0,
+      "languageConfig": ["python"],
+      "content": {
+        "faultyCode": {
+          "python": "def solve():\n    return 0  # TODO buggy\n"
+        }
+      },
+      "testCases": [
+        { "kind": "public", "input": "1 2", "expectedOutput": "3", "weight": 1, "order": 0 },
+        { "kind": "hidden", "input": "3 4", "expectedOutput": "7", "weight": 1, "order": 1 }
+      ]
+    }
+  ]
+}

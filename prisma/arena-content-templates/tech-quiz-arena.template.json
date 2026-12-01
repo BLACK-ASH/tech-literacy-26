@@ -1,0 +1,20 @@
+{
+  "slug": "tech-quiz-arena",
+  "mode": "quiz",
+  "scoring": {
+    "partialCreditMode": "ratio",
+    "penaltyPerFailure": 2,
+    "quizNegativeMarking": 0,
+    "leaderboardVisible": true
+  },
+  "questions": [
+    {
+      "id": "seed:tech-quiz-arena:question:1",
+      "text": "TODO question text?",
+      "options": ["Option A", "Option B", "Option C", "Option D"],
+      "correctOption": "Option A",
+      "points": 10,
+      "order": 0
+    }
+  ]
+}
