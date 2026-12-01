@@ -15,10 +15,7 @@ test("dashboard page keeps every player action and section heading", () => {
   const page = source("app/dashboard/page.tsx");
   for (const component of [
     "ProfileForm",
-    "TeamCreateForm",
-    "InviteForm",
     "InvitationActions",
-    "MemberRemoveButton",
     "Button",
   ]) {
     assert.match(page, new RegExp(`\\b${component}\\b`), `dashboard lost ${component}`);

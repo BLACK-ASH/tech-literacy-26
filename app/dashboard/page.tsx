@@ -3,10 +3,9 @@ import { prisma } from "@/lib/db";
 import { getCurrentPlayer } from "@/lib/player";
 import { eventAccentStyle, getEventDesign } from "@/lib/event-design";
 import { ProfileForm } from "@/components/profile-form";
-import { TeamCreateForm } from "@/components/team-create-form";
-import { InviteForm } from "@/components/invite-form";
 import { InvitationActions } from "@/components/invitation-actions";
-import { MemberRemoveButton } from "@/components/member-remove-button";
+import { TeamSummary as TeamSummaryCard } from "@/components/team-summary";
+import { teamSummary } from "@/lib/teams";
 import { Card, Button } from "@/components/ui";
 import Link from "next/link";
 
@@ -70,6 +69,8 @@ export default async function DashboardPage() {
     take: 10,
   });
 
+  const teamByEventId = new Map(teams.map((team) => [team.eventId, team]));
+
   return (
     <main className="mx-auto max-w-6xl space-y-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
@@ -120,6 +121,7 @@ export default async function DashboardPage() {
           <div className="grid gap-3">
             {registrations.map((r) => {
               const design = getEventDesign(r.event.slug);
+              const team = teamByEventId.get(r.event.id);
               return (
                 <Card
                   key={r.id}
@@ -132,10 +134,10 @@ export default async function DashboardPage() {
                       <p className="text-sm text-text-secondary">
                         {r.event.category} · {r.status}
                       </p>
+                      {team && (
+                        <p className="text-sm text-text-secondary">Team: {team.name}</p>
+                      )}
                     </div>
-                    {r.event.participationType?.toLowerCase().includes("team") && r.event.registrationOpen && (
-                      <TeamCreateForm eventId={r.event.id} />
-                    )}
                   </div>
                 </Card>
               );
@@ -144,7 +146,7 @@ export default async function DashboardPage() {
         )}
       </section>
 
-      <section>
+      <section id="teams">
         <h2 className="mb-3 text-xl font-semibold">My Teams</h2>
         {teams.length === 0 ? (
           <Card><p className="text-text-secondary">No teams yet.</p></Card>
@@ -154,31 +156,14 @@ export default async function DashboardPage() {
               <Card key={team.id}>
                 <h3 className="font-semibold">{team.name}</h3>
                 <p className="text-sm text-text-secondary">{team.event.name} · {team.status}</p>
-                <ul className="mt-2 text-sm">
-                  {team.members.map((m) => (
-                    <li key={m.id} className="flex items-center justify-between gap-2">
-                      <span>{m.player.playerName} ({m.player.rollNumber})</span>
-                      {team.leaderId === profile.id && m.playerId !== profile.id && team.event.registrationOpen && (
-                        <MemberRemoveButton teamId={team.id} playerId={m.playerId} />
-                      )}
-                    </li>
-                  ))}
-                </ul>
-                {team.leaderId === profile.id && team.event.registrationOpen && (
-                  <div className="mt-3">
-                    <InviteForm teamId={team.id} />
-                  </div>
-                )}
-                {team.invitations.length > 0 && (
-                  <div className="mt-3 space-y-1 text-sm">
-                    <p className="font-medium">Invitations</p>
-                    {team.invitations.map((inv) => (
-                      <p key={inv.id} className="text-text-secondary">
-                        {inv.invitee.playerName} — {inv.status}
-                      </p>
-                    ))}
-                  </div>
-                )}
+                <div className="mt-2">
+                  <TeamSummaryCard summary={teamSummary(team, profile.id)} />
+                </div>
+                <div className="mt-3">
+                  <Link href={`/events/${team.event.slug}`} className="text-sm font-semibold text-accent-highlight">
+                    Manage on event page →
+                  </Link>
+                </div>
               </Card>
             ))}
           </div>

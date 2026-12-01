@@ -109,6 +109,22 @@ export const CONFIRMED_EVENTS: ConfirmedEventSeed[] = [
       "Register through the event website, complete team registration where applicable, build a solution during the preparation period and present and demonstrate it in the assigned 30-minute slot.",
     published: true,
   },
+  {
+    slug: "codequest",
+    name: "CODEQUEST — Tech Treasure Relay",
+    category: "Team Investigation, Logic and Puzzle Solving",
+    mode: "Indoor treasure hunt — computer lab",
+    participationType: "Teams",
+    durationMinutes: 30,
+    prepDescription: "Duration and turn length to be announced",
+    description:
+      "A team-based indoor treasure hunt in the computer lab where players find clues, decode puzzles and pass the relay to teammates.",
+    rules:
+      "Teams investigate in turns; one member is active at a time. Total duration, turn length and team-size limits will be announced.",
+    instructions:
+      "Work with your team to find and connect clues, solve puzzles and hand the investigation to the next player when your turn ends.",
+    published: true,
+  },
 ];
 
 export const CANONICAL_EVENT_SLUGS: string[] = CONFIRMED_EVENTS.map((event) => event.slug);

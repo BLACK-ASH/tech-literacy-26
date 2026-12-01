@@ -190,7 +190,8 @@
 .event-world--quiz-arena .event-art--quiz,
 .event-world--keyboard-ninjas .event-art--keyboard,
 .event-world--ui-battle .event-art--ui,
-.event-world--lackathon .event-art--lackathon {
+.event-world--lackathon .event-art--lackathon,
+.event-world--codequest .event-art--codequest {
   filter: drop-shadow(0 0 40px var(--event-accent-soft));
 }
 
@@ -216,6 +217,10 @@
 
 .event-world--lackathon {
   background: linear-gradient(120deg, #0b0e14 0%, #101b2c 100%);
+}
+
+.event-world--codequest {
+  background: linear-gradient(120deg, #100b18 0%, #1d1430 100%);
 }
 
 .event-world--code-rush .event-world__inner,

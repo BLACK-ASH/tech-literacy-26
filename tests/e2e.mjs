@@ -53,14 +53,15 @@ assert.equal(homeRes.status, 200);
 const homeHtml = await homeRes.text();
 assert.deepEqual(
   [...homeHtml.matchAll(/data-section="([^"]+)"/g)].map((match) => match[1]),
-  ["hero", "intro", "event-code-rush", "event-bug-hunt", "event-tech-quiz-arena", "event-keyboard-ninjas", "event-ui-battle", "event-lackathon", "schedule", "cta", "footer"],
+  ["hero", "intro", "event-code-rush", "event-bug-hunt", "event-tech-quiz-arena", "event-keyboard-ninjas", "event-ui-battle", "event-lackathon", "event-codequest", "fun-events", "schedule", "cta", "footer"],
 );
 for (const copy of [
   "2 December 2026",
-  "ONE DAY. SIX CHALLENGES. ENDLESS POSSIBILITIES.",
+  "MORE FUN AFTER THE MAIN EVENTS.",
+  "ONE DAY. SEVEN CHALLENGES. ENDLESS POSSIBILITIES.",
   "YOUR NEXT CHALLENGE STARTS HERE.",
   "EXPLORE. BUILD. COMPETE.",
-  "Code Rush", "Bug Hunt", "Tech Quiz Arena", "Keyboard Ninjas", "UI Battle", "Hackathon — Lackathon",
+  "Code Rush", "Bug Hunt", "Tech Quiz Arena", "Keyboard Ninjas", "UI Battle", "Hackathon — Lackathon", "CODEQUEST — Tech Treasure Relay",
   "Think fast. Write code. Beat the clock.",
   "Find the problem. Fix the code. Prove your skills.",
   "Test your technical knowledge under pressure.",
@@ -74,7 +75,7 @@ for (const href of ["/register", "/events", "/schedule", "/results", "/login"]) 
 for (const href of ["/about", "/contact"]) {
   assert.ok(!homeHtml.includes(`href="${href}"`), `homepage still links to ${href}`);
 }
-for (const slug of ["code-rush", "bug-hunt", "tech-quiz-arena", "keyboard-ninjas", "ui-battle", "lackathon"]) {
+for (const slug of ["code-rush", "bug-hunt", "tech-quiz-arena", "keyboard-ninjas", "ui-battle", "lackathon", "codequest"]) {
   assert.ok(homeHtml.includes(`href="/events/${slug}"`), `homepage is missing detail link: ${slug}`);
 }
 assert.deepEqual(
@@ -86,11 +87,11 @@ const eventsRes = await fetch(`${base}/events`);
 assert.equal(eventsRes.status, 200);
 const eventsHtml = await eventsRes.text();
 assert.ok(eventsHtml.includes('data-page="events-index"'), "events page is missing its editorial index");
-for (const slug of ["code-rush", "bug-hunt", "tech-quiz-arena", "keyboard-ninjas", "ui-battle", "lackathon"]) {
+for (const slug of ["code-rush", "bug-hunt", "tech-quiz-arena", "keyboard-ninjas", "ui-battle", "lackathon", "codequest"]) {
   assert.ok(eventsHtml.includes(`data-event-row="${slug}"`), `events page is missing row: ${slug}`);
 }
 
-const detailSlugs = ["code-rush", "bug-hunt", "tech-quiz-arena", "keyboard-ninjas", "ui-battle", "lackathon"];
+const detailSlugs = ["code-rush", "bug-hunt", "tech-quiz-arena", "keyboard-ninjas", "ui-battle", "lackathon", "codequest"];
 const detailEvents = await p.event.findMany({ where: { slug: { in: detailSlugs } } });
 assert.equal(detailEvents.length, detailSlugs.length);
 function durationText(minutes) {
@@ -107,7 +108,7 @@ for (const detailEvent of detailEvents) {
     `data-detail="${detailEvent.slug}"`,
     detailEvent.name,
     detailEvent.description,
-    durationText(detailEvent.durationMinutes),
+    (detailEvent.slug === "codequest" ? "Expected 30 min" : durationText(detailEvent.durationMinutes)),
     "Login to register",
   ]) assert.ok(html.includes(copy), `detail page ${detailEvent.slug} is missing: ${copy}`);
 }
@@ -115,6 +116,10 @@ for (const detailEvent of detailEvents) {
 await signup(adminEmail, { playerName: "M8Admin", fullName: "M8 Admin", year: "2026", rollNumber: `M8ADM${uniq}` });
 await signup(aEmail, { playerName: "Alpha", fullName: "Alpha Player", year: "2026", rollNumber: `M8A${uniq}` });
 await signup(bEmail, { playerName: "Beta", fullName: "Beta Player", year: "2026", rollNumber: `M8B${uniq}` });
+for (const email of [adminEmail, aEmail, bEmail]) {
+  const exists = await p.user.findUnique({ where: { email }, select: { id: true } });
+  assert.ok(exists, `signup did not create user: ${email}`);
+}
 await p.user.update({ where: { email: adminEmail }, data: { emailVerified: true, role: "admin" } });
 await p.user.updateMany({ where: { email: { in: [aEmail, bEmail] } }, data: { emailVerified: true } });
 

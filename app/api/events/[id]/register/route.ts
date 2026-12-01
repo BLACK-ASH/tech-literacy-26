@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { getCurrentPlayer } from "@/lib/player";
+import { teamRegistrationError } from "@/lib/teams";
 
 export async function POST(_request: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -10,6 +11,19 @@ export async function POST(_request: Request, { params }: { params: Promise<{ id
   const event = await prisma.event.findUnique({ where: { id } });
   if (!event) return NextResponse.json({ error: "Event not found" }, { status: 404 });
   if (!event.registrationOpen) return NextResponse.json({ error: "Registration closed" }, { status: 403 });
+
+  const [membership, invitation] = await Promise.all([
+    prisma.teamMember.findFirst({
+      where: { playerId: current.profile.id, team: { eventId: id } },
+      select: { id: true },
+    }),
+    prisma.teamInvitation.findFirst({
+      where: { inviteeId: current.profile.id, team: { eventId: id } },
+      select: { id: true },
+    }),
+  ]);
+  const registrationError = teamRegistrationError(event.participationType, Boolean(membership || invitation));
+  if (registrationError) return NextResponse.json({ error: registrationError }, { status: 403 });
 
   const existing = await prisma.eventRegistration.findUnique({
     where: { eventId_playerId: { eventId: id, playerId: current.profile.id } },

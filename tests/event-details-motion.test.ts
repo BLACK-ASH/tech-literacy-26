@@ -9,6 +9,7 @@ const DETAIL_FILES = [
   "components/event-details/keyboard-ninjas-detail.tsx",
   "components/event-details/ui-battle-detail.tsx",
   "components/event-details/lackathon-detail.tsx",
+  "components/event-details/codequest-detail.tsx",
 ];
 
 test("event detail motion uses supported one-shot scroll triggers", () => {

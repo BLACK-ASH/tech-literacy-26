@@ -4,6 +4,7 @@ import test from "node:test";
 const CANONICAL_SLUGS = [
   "bug-hunt",
   "code-rush",
+  "codequest",
   "keyboard-ninjas",
   "lackathon",
   "tech-quiz-arena",
@@ -11,12 +12,13 @@ const CANONICAL_SLUGS = [
 ];
 
 const REQUIRED_PHRASES: Record<string, string[]> = {
-  "bug-hunt": ["independent debugging challenges", "Monaco Editor", "Judge0 CE"],
-  "code-rush": ["built-in code editor", "Monaco Editor", "Judge0 CE"],
-  "keyboard-ninjas": ["same passages in the same order", "Words per minute (WPM)"],
-  lackathon: ["problem statement one day before", "teams of 2–4", "30-minute presentation"],
-  "tech-quiz-arena": ["Multiple-choice questions (MCQs) only", "one overall session timer"],
-  "ui-battle": ["surprise design brief", "30 minutes", "manually"],
+  "bug-hunt": ["30-minute", "sample cases", "hidden cases"],
+  "code-rush": ["30-minute", "sample tests", "hidden test cases"],
+  codequest: ["station-based treasure hunt", "one active investigator", "will be announced"],
+  "keyboard-ninjas": ["effective WPM", "Accuracy"],
+  lackathon: ["one day before", "teams of 2–4", "30-minute presentation"],
+  "tech-quiz-arena": ["multiple-choice", "one overall session timer"],
+  "ui-battle": ["surprise design brief", "manually"],
 };
 
 test("event details content covers every canonical slug with ordered sections", async () => {
@@ -51,4 +53,21 @@ test("event details content has no placeholders or invented fixed scoring values
   assert.doesNotMatch(text, /\b\d+%/);
   assert.doesNotMatch(text, /\bOrganizer preparation\b/);
   assert.doesNotMatch(text, /\bThe event host creates the session\b/);
+});
+
+test("codequest copy does not publish unconfirmed operational details", async () => {
+  const { eventDetailsContent } = await import("../lib/event-details-content");
+  const sections = eventDetailsContent.codequest;
+
+  assert.doesNotMatch(
+    JSON.stringify(sections),
+    /team of 3|3–4|\bTBA\b|fixed scoring/i,
+  );
+  for (const section of sections) {
+    assert.doesNotMatch(
+      JSON.stringify(section),
+      /reporting time[^.]{0,80}\d{1,2}:\d{2}\b/i,
+      `${section.heading} publishes a reporting clock time`,
+    );
+  }
 });

@@ -1,0 +1,89 @@
+# Source of truth for deployment. Deploy agent: use this file.
+# Production profile (default): app + db. Arena profile adds Judge0 services.
+name: tech-literacy
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-techliteracy}
+      POSTGRES_USER: ${POSTGRES_USER:-techliteracy}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-techliteracy} -d ${POSTGRES_DB:-techliteracy}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DATABASE_URL: postgresql://${POSTGRES_USER:-techliteracy}:${POSTGRES_PASSWORD:-change-me}@db:5432/${POSTGRES_DB:-techliteracy}?schema=public
+      BETTER_AUTH_URL: ${BETTER_AUTH_URL:-http://localhost:21226}
+      NEXT_PUBLIC_APP_URL: ${NEXT_PUBLIC_APP_URL:-http://localhost:21226}
+      JUDGE0_URL: ${JUDGE0_URL:-http://judge0-server:2358}
+    ports:
+      - "${APP_PORT:-21226}:3000"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:3000/api/health >/dev/null || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  judge0-db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    profiles: ["arena"]
+    env_file:
+      - deploy/judge0/.env
+    environment:
+      POSTGRES_DB: judge0
+    volumes:
+      - judge0-db-data:/var/lib/postgresql/data
+
+  judge0-redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    profiles: ["arena"]
+
+  judge0-server:
+    image: judge0/judge0:latest
+    restart: unless-stopped
+    profiles: ["arena"]
+    privileged: true
+    depends_on:
+      - judge0-db
+      - judge0-redis
+    env_file:
+      - deploy/judge0/.env
+    ports:
+      - "127.0.0.1:${JUDGE0_PORT:-2358}:2358"
+
+  judge0-workers:
+    image: judge0/judge0:latest
+    restart: unless-stopped
+    profiles: ["arena"]
+    privileged: true
+    command: ["./workers.sh"]
+    depends_on:
+      - judge0-server
+    env_file:
+      - deploy/judge0/.env
+
+volumes:
+  postgres-data:
+  judge0-db-data:

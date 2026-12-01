@@ -36,3 +36,8 @@ test("public roster shows a neutral empty state", () => {
   const html = renderToStaticMarkup(EventRoster({ players: [] }));
   assert.match(html, /No players have registered yet/);
 });
+
+test("public roster can use a team-specific heading", () => {
+  const html = renderToStaticMarkup(EventRoster({ players: [], heading: "Registered teams" }));
+  assert.match(html, /Registered teams/);
+});

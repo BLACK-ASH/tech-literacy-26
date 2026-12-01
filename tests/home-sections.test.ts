@@ -10,6 +10,7 @@ import { QuizArenaSection } from "../components/public/home-sections/quiz-arena-
 import { KeyboardNinjasSection } from "../components/public/home-sections/keyboard-ninjas-section";
 import { UiBattleSection } from "../components/public/home-sections/ui-battle-section";
 import { LackathonSection } from "../components/public/home-sections/lackathon-section";
+import { CodequestSection } from "../components/public/home-sections/codequest-section";
 
 const SECTIONS = [
   { design: EVENT_DESIGNS[0], Component: CodeRushSection },
@@ -18,6 +19,7 @@ const SECTIONS = [
   { design: EVENT_DESIGNS[3], Component: KeyboardNinjasSection },
   { design: EVENT_DESIGNS[4], Component: UiBattleSection },
   { design: EVENT_DESIGNS[5], Component: LackathonSection },
+  { design: EVENT_DESIGNS[6], Component: CodequestSection },
 ];
 
 function durationText(minutes: number) {
@@ -27,7 +29,7 @@ function durationText(minutes: number) {
   return rest > 0 ? `${days} day + ${rest} minutes` : `${days} day`;
 }
 
-test("six homepage event sections render distinct immersive experiences", () => {
+test("seven homepage event sections render distinct immersive experiences", () => {
   const seen = new Set<string>();
 
   for (const [index, { design, Component }] of SECTIONS.entries()) {
@@ -38,7 +40,8 @@ test("six homepage event sections render distinct immersive experiences", () => 
     assert.ok(html.includes(`data-detail-index="${design.number}"`));
     assert.ok(html.includes(event.name));
     assert.ok(html.includes(design.tagline));
-    assert.ok(html.includes(durationText(event.durationMinutes)));
+    const expectedDuration = event.slug === "codequest" ? "Expected 30 min" : durationText(event.durationMinutes);
+    assert.ok(html.includes(expectedDuration));
     assert.ok(html.includes(event.participationType));
     assert.ok(html.includes(event.mode));
     assert.ok(html.includes(`href="/events/${event.slug}"`));
@@ -46,5 +49,5 @@ test("six homepage event sections render distinct immersive experiences", () => 
     seen.add(design.art);
   }
 
-  assert.equal(seen.size, 6);
+  assert.equal(seen.size, 7);
 });
