@@ -83,8 +83,7 @@ test("participant tables render their titles as visible section labels", () => {
     /<h3[^>]*>\{title\}<\/h3>/,
     "SessionTable renders its title prop",
   );
-  assert.ok(controlRoom.includes('title="Waiting room"'), "waiting table is labeled");
-  assert.ok(controlRoom.includes('title="Live participants"'), "live table is labeled");
+  assert.ok(controlRoom.includes('title="All participants"'), "all participants table is labeled");
 });
 
 test("session-dependent controls and composer are gated on loaded data", () => {

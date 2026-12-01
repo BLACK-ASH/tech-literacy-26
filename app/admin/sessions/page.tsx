@@ -4,6 +4,7 @@ import { prisma } from "@/lib/db";
 import { requireAdmin } from "@/lib/admin";
 import { Card, Button, Input } from "@/components/ui";
 import { computeRemaining } from "@/lib/sessions";
+import { isArenaEventSlug } from "@/lib/arena-routing";
 import {
   createSessionAction,
   startSessionAction,
@@ -33,6 +34,8 @@ export default async function AdminSessionsPage() {
     }),
   ]);
 
+  const arenaEvents = events.filter((event) => isArenaEventSlug(event.slug));
+
   return (
     <main className="mx-auto max-w-6xl px-6 py-12 space-y-8">
       <h1 className="text-3xl font-bold">Digital Sessions</h1>
@@ -42,7 +45,7 @@ export default async function AdminSessionsPage() {
         <form action={createSessionAction} className="grid gap-3 md:grid-cols-3">
           <select name="eventId" className="rounded-md border border-white/10 bg-background-secondary px-3 py-2 text-sm text-text-primary" required>
             <option value="">Select event</option>
-            {events.map((event) => (
+            {arenaEvents.map((event) => (
               <option key={event.id} value={event.id}>{event.name}</option>
             ))}
           </select>

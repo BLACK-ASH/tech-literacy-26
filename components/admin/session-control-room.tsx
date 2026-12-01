@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Button, Card, Input } from "@/components/ui";
+import { allParticipantRows } from "@/lib/participant-rows";
 import {
   announceSessionAction,
   extendSessionAction,
@@ -123,6 +124,7 @@ function tableHeaders() {
   return [
     { key: "playerName", label: "Player" },
     { key: "rollNumber", label: "Roll" },
+    { key: "status", label: "Status" },
     { key: "score", label: "Score" },
     { key: "progress", label: "Progress" },
     { key: "lastSeenAt", label: "Last seen" },
@@ -158,7 +160,7 @@ function SessionTable({
           <tbody>
             {rows.length === 0 ? (
               <tr>
-                <td colSpan={6} className="px-3 py-4 text-text-secondary">
+                <td colSpan={7} className="px-3 py-4 text-text-secondary">
                   {emptyMessage}
                 </td>
               </tr>
@@ -167,6 +169,7 @@ function SessionTable({
                 <tr key={row.id} className="border-b border-white/5">
                   <td className="px-3 py-2 text-text-primary">{row.playerName ?? "—"}</td>
                   <td className="px-3 py-2 font-mono text-text-secondary">{row.rollNumber ?? "—"}</td>
+                  <td className="px-3 py-2 text-text-secondary">{statusLabel(row.status)}</td>
                   <td className="px-3 py-2 font-mono text-text-primary">{suppressScore ? "—" : row.score}</td>
                   <td className="px-3 py-2 font-mono text-text-secondary">
                     {row.progress.completed}/{row.progress.total}
@@ -442,16 +445,10 @@ export function SessionControlRoom({ sessionId }: { sessionId: string }) {
         {/* Participant tables */}
         <div className="md:col-span-6 space-y-4">
           <SessionTable
-            title="Waiting room"
-            rows={participants?.waiting ?? []}
-            emptyMessage="No players waiting."
-            suppressScore={hideTypingScore(session?.eventSlug ?? "")}
-          />
-          <SessionTable
-            title="Live participants"
-            rows={participants?.active ?? []}
-            emptyMessage="No live participants."
-            suppressScore={hideTypingScore(session?.eventSlug ?? "")}
+            title="All participants"
+            rows={allParticipantRows(participants)}
+            emptyMessage="No participants have joined."
+            suppressScore={suppressTypingScore}
           />
         </div>
 

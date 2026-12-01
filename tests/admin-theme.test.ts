@@ -6,8 +6,6 @@ const ADMIN_PAGES = [
   "app/admin/page.tsx",
   "app/admin/announcements/page.tsx",
   "app/admin/audit/page.tsx",
-  "app/admin/challenges/page.tsx",
-  "app/admin/events/page.tsx",
   "app/admin/players/page.tsx",
   "app/admin/registrations/page.tsx",
   "app/admin/results/page.tsx",
@@ -29,6 +27,10 @@ test("all known admin page routes exist", () => {
   for (const path of ADMIN_PAGES) {
     assert.ok(existsSync(new URL(`../${path}`, import.meta.url)), `admin route is missing: ${path}`);
   }
+});
+
+test("the Challenges authoring page is gone", () => {
+  assert.equal(existsSync(new URL("../app/admin/challenges/page.tsx", import.meta.url)), false);
 });
 
 test("admin pages add no GSAP animation", () => {

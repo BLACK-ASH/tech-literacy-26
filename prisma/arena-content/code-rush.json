@@ -1,0 +1,337 @@
+{
+  "slug": "code-rush",
+  "mode": "code",
+  "scoring": {
+    "partialCreditMode": "ratio",
+    "penaltyPerFailure": 2,
+    "quizNegativeMarking": 0,
+    "leaderboardVisible": true
+  },
+  "challenges": [
+    {
+      "id": "seed:code-rush:challenge:1",
+      "type": "code",
+      "title": "Sum two numbers",
+      "description": "Read two integers from standard input and print their sum.",
+      "difficulty": "easy",
+      "points": 100,
+      "order": 0,
+      "languageConfig": [
+        "python"
+      ],
+      "content": {
+        "starterCode": {
+          "python": "def add(a, b):\n    # TODO: return the sum of a and b\n    pass\n\nimport sys\ntokens = sys.stdin.read().split()\nprint(add(int(tokens[0]), int(tokens[1])))"
+        }
+      },
+      "testCases": [
+        {
+          "kind": "public",
+          "input": "2 3\n",
+          "expectedOutput": "5",
+          "weight": 1,
+          "order": 0
+        },
+        {
+          "kind": "hidden",
+          "input": "10 20\n",
+          "expectedOutput": "30",
+          "weight": 1,
+          "order": 1
+        },
+        {
+          "kind": "hidden",
+          "input": "-5 5\n",
+          "expectedOutput": "0",
+          "weight": 1,
+          "order": 2
+        }
+      ]
+    },
+    {
+      "id": "seed:code-rush:challenge:2",
+      "type": "code",
+      "title": "Count vowels",
+      "description": "Read one lowercase word and print how many vowels it contains.",
+      "difficulty": "easy",
+      "points": 100,
+      "order": 1,
+      "languageConfig": [
+        "python"
+      ],
+      "content": {
+        "starterCode": {
+          "python": "def count_vowels(word):\n    # TODO: count the letters a, e, i, o and u\n    pass\n\nimport sys\nword = sys.stdin.read().strip()\nprint(count_vowels(word))"
+        }
+      },
+      "testCases": [
+        {
+          "kind": "public",
+          "input": "hello\n",
+          "expectedOutput": "2",
+          "weight": 1,
+          "order": 0
+        },
+        {
+          "kind": "hidden",
+          "input": "aeiou\n",
+          "expectedOutput": "5",
+          "weight": 1,
+          "order": 1
+        },
+        {
+          "kind": "hidden",
+          "input": "rhythm\n",
+          "expectedOutput": "0",
+          "weight": 1,
+          "order": 2
+        }
+      ]
+    },
+    {
+      "id": "seed:code-rush:challenge:3",
+      "type": "code",
+      "title": "Reverse a string",
+      "description": "Read one word and print it reversed.",
+      "difficulty": "easy",
+      "points": 100,
+      "order": 2,
+      "languageConfig": [
+        "python"
+      ],
+      "content": {
+        "starterCode": {
+          "python": "def reverse(word):\n    # TODO: return the word backwards\n    pass\n\nimport sys\nword = sys.stdin.read().strip()\nprint(reverse(word))"
+        }
+      },
+      "testCases": [
+        {
+          "kind": "public",
+          "input": "arena\n",
+          "expectedOutput": "anera",
+          "weight": 1,
+          "order": 0
+        },
+        {
+          "kind": "hidden",
+          "input": "abc\n",
+          "expectedOutput": "cba",
+          "weight": 1,
+          "order": 1
+        }
+      ]
+    },
+    {
+      "id": "seed:code-rush:challenge:4",
+      "type": "code",
+      "title": "Largest of three",
+      "description": "Read three integers and print the largest one.",
+      "difficulty": "medium",
+      "points": 150,
+      "order": 1000,
+      "languageConfig": [
+        "python"
+      ],
+      "content": {
+        "starterCode": {
+          "python": "def largest(a, b, c):\n    # TODO: return the largest of the three values\n    pass\n\nimport sys\ntokens = sys.stdin.read().split()\nprint(largest(int(tokens[0]), int(tokens[1]), int(tokens[2])))"
+        }
+      },
+      "testCases": [
+        {
+          "kind": "public",
+          "input": "1 7 4\n",
+          "expectedOutput": "7",
+          "weight": 1,
+          "order": 0
+        },
+        {
+          "kind": "hidden",
+          "input": "-3 -1 -2\n",
+          "expectedOutput": "-1",
+          "weight": 1,
+          "order": 1
+        },
+        {
+          "kind": "hidden",
+          "input": "5 5 5\n",
+          "expectedOutput": "5",
+          "weight": 1,
+          "order": 2
+        }
+      ]
+    },
+    {
+      "id": "seed:code-rush:challenge:5",
+      "type": "code",
+      "title": "FizzBuzz range",
+      "description": "Read n and print 1 to n, using Fizz for multiples of 3, Buzz for multiples of 5, and FizzBuzz for multiples of both, one value per line.",
+      "difficulty": "medium",
+      "points": 150,
+      "order": 1001,
+      "languageConfig": [
+        "python"
+      ],
+      "content": {
+        "starterCode": {
+          "python": "def label(value):\n    # TODO: return \"Fizz\", \"Buzz\", \"FizzBuzz\", or the number as a string\n    pass\n\nimport sys\nn = int(sys.stdin.read().strip())\nlines = []\nfor value in range(1, n + 1):\n    lines.append(label(value))\nprint(\"\\n\".join(str(item) for item in lines))"
+        }
+      },
+      "testCases": [
+        {
+          "kind": "public",
+          "input": "5\n",
+          "expectedOutput": "1\n2\nFizz\n4\nBuzz",
+          "weight": 1,
+          "order": 0
+        },
+        {
+          "kind": "hidden",
+          "input": "15\n",
+          "expectedOutput": "1\n2\nFizz\n4\nBuzz\nFizz\n7\n8\nFizz\nBuzz\n11\nFizz\n13\n14\nFizzBuzz",
+          "weight": 1,
+          "order": 1
+        }
+      ]
+    },
+    {
+      "id": "seed:code-rush:challenge:6",
+      "type": "code",
+      "title": "Sum of even numbers",
+      "description": "Read a list of integers and print the sum of the even ones.",
+      "difficulty": "medium",
+      "points": 150,
+      "order": 1002,
+      "languageConfig": [
+        "python"
+      ],
+      "content": {
+        "starterCode": {
+          "python": "def sum_evens(numbers):\n    # TODO: add only the even numbers\n    pass\n\nimport sys\ntokens = sys.stdin.read().split()\nprint(sum_evens(list(map(int, tokens))))"
+        }
+      },
+      "testCases": [
+        {
+          "kind": "public",
+          "input": "1 2 3 4\n",
+          "expectedOutput": "6",
+          "weight": 1,
+          "order": 0
+        },
+        {
+          "kind": "hidden",
+          "input": "2 4 6\n",
+          "expectedOutput": "12",
+          "weight": 1,
+          "order": 1
+        },
+        {
+          "kind": "hidden",
+          "input": "1 3 5\n",
+          "expectedOutput": "0",
+          "weight": 1,
+          "order": 2
+        }
+      ]
+    },
+    {
+      "id": "seed:code-rush:challenge:7",
+      "type": "code",
+      "title": "Most frequent word",
+      "description": "Read a sentence, compare words ignoring case and punctuation, and print the most frequent word. Break ties with the alphabetically first word.",
+      "difficulty": "hard",
+      "points": 200,
+      "order": 2000,
+      "languageConfig": [
+        "python"
+      ],
+      "content": {
+        "starterCode": {
+          "python": "import re\nfrom collections import Counter\n\ndef most_frequent(sentence):\n    # TODO: return the most frequent lowercase word, breaking ties alphabetically\n    pass\n\nimport sys\nsentence = sys.stdin.read().strip()\nprint(most_frequent(sentence))"
+        }
+      },
+      "testCases": [
+        {
+          "kind": "public",
+          "input": "the cat and the dog\n",
+          "expectedOutput": "the",
+          "weight": 1,
+          "order": 0
+        },
+        {
+          "kind": "hidden",
+          "input": "a b b a c\n",
+          "expectedOutput": "a",
+          "weight": 1,
+          "order": 1
+        }
+      ]
+    },
+    {
+      "id": "seed:code-rush:challenge:8",
+      "type": "code",
+      "title": "Palindrome sentence",
+      "description": "Read a sentence and print true when it reads the same forwards and backwards after ignoring case and non-alphanumeric characters, otherwise false.",
+      "difficulty": "hard",
+      "points": 200,
+      "order": 2001,
+      "languageConfig": [
+        "python"
+      ],
+      "content": {
+        "starterCode": {
+          "python": "import re\n\ndef is_palindrome(sentence):\n    # TODO: return True or False\n    pass\n\nimport sys\nsentence = sys.stdin.read().strip()\nprint(\"true\" if is_palindrome(sentence) else \"false\")"
+        }
+      },
+      "testCases": [
+        {
+          "kind": "public",
+          "input": "A man, a plan, a canal: Panama\n",
+          "expectedOutput": "true",
+          "weight": 1,
+          "order": 0
+        },
+        {
+          "kind": "hidden",
+          "input": "hello\n",
+          "expectedOutput": "false",
+          "weight": 1,
+          "order": 1
+        }
+      ]
+    },
+    {
+      "id": "seed:code-rush:challenge:9",
+      "type": "code",
+      "title": "Diagonal sum",
+      "description": "Read n followed by n lines of n integers and print the sum of the main diagonal.",
+      "difficulty": "hard",
+      "points": 200,
+      "order": 2002,
+      "languageConfig": [
+        "python"
+      ],
+      "content": {
+        "starterCode": {
+          "python": "def diagonal_sum(matrix):\n    # TODO: add matrix[0][0], matrix[1][1], ...\n    pass\n\nimport sys\nraw = sys.stdin.read().strip().splitlines()\nn = int(raw[0].strip())\nmatrix = [list(map(int, line.split())) for line in raw[1:n+1]]\nprint(diagonal_sum(matrix))"
+        }
+      },
+      "testCases": [
+        {
+          "kind": "public",
+          "input": "2\n1 2\n3 4\n",
+          "expectedOutput": "5",
+          "weight": 1,
+          "order": 0
+        },
+        {
+          "kind": "hidden",
+          "input": "3\n1 0 0\n0 2 0\n0 0 3\n",
+          "expectedOutput": "6",
+          "weight": 1,
+          "order": 1
+        }
+      ]
+    }
+  ]
+}

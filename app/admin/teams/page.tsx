@@ -26,7 +26,12 @@ export default async function AdminTeamsPage() {
     <main className="mx-auto max-w-6xl px-6 py-12 space-y-8">
       <h1 className="text-3xl font-bold">Teams</h1>
       <div className="space-y-4">
-        {teams.map((team) => (
+        {teams.length === 0 ? (
+          <Card>
+            <p className="text-text-secondary">No teams yet.</p>
+          </Card>
+        ) : (
+          teams.map((team) => (
           <Card key={team.id}>
             <div className="flex items-center justify-between gap-4">
               <div>
@@ -51,7 +56,7 @@ export default async function AdminTeamsPage() {
               ))}
             </ul>
           </Card>
-        ))}
+        )))}
       </div>
     </main>
   );

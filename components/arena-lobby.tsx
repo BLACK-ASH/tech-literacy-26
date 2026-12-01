@@ -107,10 +107,8 @@ export function ArenaLobby({
       if (controller.signal.aborted) return;
       setError(err instanceof Error ? err.message : "Unable to refresh session state");
     } finally {
-      if (!controller.signal.aborted) {
-        pendingRef.current = false;
-        abortRef.current = null;
-      }
+      pendingRef.current = false;
+      if (!controller.signal.aborted) abortRef.current = null;
     }
   }, [sessionId]);
 

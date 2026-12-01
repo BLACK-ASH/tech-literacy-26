@@ -7,6 +7,7 @@ const LIMITS: Record<string, number> = {
   draft: 30,
   incident: 30,
   exit: 5,
+  finish: 5,
   heartbeat: 30,
 };
 

@@ -16,8 +16,9 @@ test("dashboard offers a bounded active-session Join Arena entry for eligible pl
   assert.match(page, /registrations:\s*\{\s*some:\s*\{[^}]*playerId:\s*profile\.id/);
   assert.match(page, /participants:\s*\{\s*some:\s*\{\s*playerId:\s*profile\.id/);
   assert.match(page, /participants:\s*\{\s*where:\s*\{\s*playerId:\s*profile\.id/);
+  const client = source("components/dashboard-arena-list.tsx");
   assert.ok(
-    page.includes('participants.length > 0 ? `/arena/${session.id}` : "/join"'),
+    client.includes('session.hasParticipant ? `/arena/${session.id}` : "/join"'),
     "direct arena entry requires an existing participant row; everyone else uses pass-code join",
   );
   assert.doesNotMatch(page, /passCode/, "dashboard must not expose session pass codes");
@@ -45,7 +46,7 @@ test("join page keeps pass-code flow and adds back and authentication paths", ()
   assert.doesNotMatch(page, /res\.status === 401 \|\| res\.status === 403/, "401 and 403 must not share one message");
   assert.match(page, /\{needsAuth && \(/, "login guidance only renders when the helper requests it");
   assert.doesNotMatch(page, /setPassCode\(""\)/, "auth errors must not clear the pass code");
-  assert.ok(page.includes("router.push(`/arena/${data.session.id}`)"));
+  assert.ok(page.includes("requestFullscreenThenNavigate(router, `/arena/${data.session.id}`)"));
   assert.doesNotMatch(page, /href=["'`{}]*\/arena/, "join page must not bypass the join API");
 });
 

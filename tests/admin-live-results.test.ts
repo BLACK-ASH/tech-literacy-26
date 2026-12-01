@@ -198,8 +198,8 @@ test("control-room score suppression applies only to keyboard-ninjas", () => {
   assert.equal(hideTypingScore("keyboard-ninjas"), true);
   assert.equal(hideTypingScore("code-rush"), false);
 
-  const suppressedTables = controlRoom.match(/suppressScore=\{hideTypingScore\(session\?\.eventSlug \?\? ""\)\}/g);
-  assert.equal(suppressedTables?.length, 2, "both participant tables apply the same score decision");
+  const suppressedTables = controlRoom.match(/suppressScore=\{suppressTypingScore\}/g);
+  assert.equal(suppressedTables?.length, 1, "the participant table applies the score decision");
   assert.match(controlRoom, /\{suppressScore \? "—" : row\.score\}/, "score cell is suppressed, progress is not");
   assert.match(
     controlRoom,
@@ -260,8 +260,8 @@ test("results page suppresses keyboard-ninjas score from the monitor eventSlug",
 });
 
 test("results page labels final rows and keeps explicit publish, recompute, and manual edits", () => {
-  assert.match(resultsPage, /<span>\s*Progress\s*<\/span>/, "final rows have a progress column");
-  assert.match(resultsPage, /<span>\s*Status\s*<\/span>/, "final rows have a status column");
+  assert.match(resultsPage, /<(?:span|th)[^>]*>\s*Progress\s*<\/(?:span|th)>/, "final rows have a progress column");
+  assert.match(resultsPage, /<(?:span|th)[^>]*>\s*Status\s*<\/(?:span|th)>/, "final rows have a status column");
   assert.match(
     resultsPage,
     /resultStateLabel\(\{ final: true, status: result\.status, publishedAt: result\.publishedAt \}\)/,

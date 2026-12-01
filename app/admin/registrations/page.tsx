@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/db";
 import { requireAdmin } from "@/lib/admin";
+import { CANONICAL_EVENT_SLUGS } from "@/lib/event-seed-data";
 import { Card, Button, Input } from "@/components/ui";
 import {
   PAGE_SIZE,
@@ -14,6 +15,7 @@ import {
 import {
   addRegistrationAction,
   deleteRegistrationAction,
+  updateEventAction,
 } from "../actions";
 
 export const dynamic = "force-dynamic";
@@ -51,7 +53,10 @@ export default async function AdminRegistrationsPage({
   };
 
   const [events, total, selected] = await Promise.all([
-    prisma.event.findMany({ orderBy: { name: "asc" } }),
+    prisma.event.findMany({
+      where: { slug: { in: CANONICAL_EVENT_SLUGS } },
+      orderBy: { name: "asc" },
+    }),
     prisma.eventRegistration.count({ where }),
     editId
       ? prisma.eventRegistration.findUnique({
@@ -96,6 +101,12 @@ export default async function AdminRegistrationsPage({
         <Link href="/admin/sessions" className="text-sm text-accent underline">
           Manage live session participants
         </Link>
+        <Link
+          href={`/api/admin/registrations/export${eventId ? `?eventId=${encodeURIComponent(eventId)}` : ""}`}
+          className="text-sm text-accent underline"
+        >
+          Export CSV
+        </Link>
       </div>
 
       <Card aria-label="Add registration / walk-in">
@@ -111,6 +122,30 @@ export default async function AdminRegistrationsPage({
           <Input name="fullName" placeholder="Full name (walk-in)" />
           <Button type="submit">Add</Button>
         </form>
+      </Card>
+
+      <Card aria-label="Event registration controls">
+        <h2 className="mb-3 text-lg font-semibold">Registration controls</h2>
+        <p className="mb-3 text-sm text-text-secondary">
+          Event details are fixed. Toggle registration for each event; turning it off also locks that event&apos;s teams.
+        </p>
+        <div className="space-y-3">
+          {events.map((event) => (
+            <form key={event.id} action={updateEventAction} className="flex flex-wrap items-center gap-3">
+              <input type="hidden" name="id" value={event.id} />
+              <label className="flex items-center gap-2 text-sm text-text-primary">
+                <input
+                  type="checkbox"
+                  name="registrationOpen"
+                  defaultChecked={event.registrationOpen}
+                  className="h-4 w-4 accent-accent"
+                />
+                {event.name}
+              </label>
+              <Button type="submit" aria-label={`Save registration for ${event.name}`}>Save</Button>
+            </form>
+          ))}
+        </div>
       </Card>
 
       {selected && (

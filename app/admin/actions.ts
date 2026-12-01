@@ -9,12 +9,14 @@ import { computeSessionResults } from "@/lib/results";
 import { lockTeamsForEvent } from "@/lib/teams";
 import { scoringConfigSchema, validationError } from "@/lib/validation";
 import { isCanonicalEventSlug } from "@/lib/event-seed-data";
+import { isArenaEventSlug } from "@/lib/arena-routing";
 import { buildStartAnnouncement, writeStartAnnouncement } from "@/lib/session-start-announcement";
 import {
   parseChallengeTestCases,
   parseQuizFormFields,
   testCasesForReplace,
 } from "@/lib/admin-challenge-form";
+import { setResultPublication } from "@/lib/result-publication";
 
 async function adminOrThrow() {
   const admin = await requireAdmin();
@@ -97,20 +99,11 @@ export async function updateEventAction(formData: FormData) {
   const event = await prisma.event.findUnique({ where: { id } });
   if (!event || !isCanonicalEventSlug(event.slug)) throw new Error("Event not found");
 
-  const data: Record<string, unknown> = {};
-  const description = str(formData, "description");
-  if (description) data.description = description;
-  data.venue = str(formData, "venue") || null;
-  data.registrationOpen = formData.get("registrationOpen") === "on";
-  const scheduleStart = str(formData, "scheduleStart");
-  data.scheduleStart = scheduleStart ? new Date(scheduleStart) : null;
-  const scheduleEnd = str(formData, "scheduleEnd");
-  data.scheduleEnd = scheduleEnd ? new Date(scheduleEnd) : null;
-
-  await prisma.event.update({ where: { id }, data });
-  if (data.registrationOpen === false) await lockTeamsForEvent(id);
-  await auditLog(admin.user.id, "event.update", "Event", id, data);
-  revalidatePath("/admin/events");
+  const registrationOpen = formData.get("registrationOpen") === "on";
+  await prisma.event.update({ where: { id }, data: { registrationOpen } });
+  if (!registrationOpen) await lockTeamsForEvent(id);
+  await auditLog(admin.user.id, "event.update", "Event", id, { registrationOpen });
+  revalidatePath("/admin/registrations");
 }
 
 export async function addRegistrationAction(formData: FormData) {
@@ -415,6 +408,7 @@ export async function createSessionAction(formData: FormData) {
   if (!eventId) throw new Error("eventId required");
   const event = await prisma.event.findUnique({ where: { id: eventId } });
   if (!event) throw new Error("Event not found");
+  if (!isArenaEventSlug(event.slug)) throw new Error("Sessions are only available for arena events");
   const passCode = await createUniquePassCode();
   const session = await prisma.session.create({
     data: {
@@ -565,6 +559,18 @@ export async function updateResultAction(formData: FormData) {
   });
   await auditLog(admin.user.id, "result.update", "Result", id, { totalScore: updated.totalScore, status: updated.status });
   revalidatePath("/admin/results");
+}
+
+export async function setResultPublishAction(formData: FormData) {
+  const admin = await adminOrThrow();
+  await setResultPublication({
+    prisma,
+    adminId: admin.user.id,
+    auditLog,
+    revalidatePath,
+    id: str(formData, "id"),
+    publish: formData.get("publish") === "on",
+  });
 }
 
 export async function publishSessionResultsAction(formData: FormData) {

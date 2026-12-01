@@ -51,6 +51,6 @@ test("arena clients keep their interaction behavior markers", () => {
   assert.match(source("components/quiz-client.tsx"), /Final Submit/);
   assert.match(source("components/typing-client.tsx"), /\/api\/arena\//);
   assert.match(source("components/typing-client.tsx"), /registerDraftFlush/);
-  assert.match(source("components/typing-client.tsx"), /<textarea/);
+  assert.match(source("components/typing-client.tsx"), /<input/);
   assert.match(source("components/session-guard.tsx"), /setInterval/);
 });

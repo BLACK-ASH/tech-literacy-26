@@ -2,10 +2,12 @@ import { redirect } from "next/navigation";
 import { prisma } from "@/lib/db";
 import { getCurrentPlayer } from "@/lib/player";
 import { eventAccentStyle, getEventDesign } from "@/lib/event-design";
+import { isArenaEventSlug } from "@/lib/arena-routing";
 import { ProfileForm } from "@/components/profile-form";
 import { InvitationActions } from "@/components/invitation-actions";
 import { TeamSummary as TeamSummaryCard } from "@/components/team-summary";
 import { teamSummary } from "@/lib/teams";
+import { DashboardArenaList } from "@/components/dashboard-arena-list";
 import { Card, Button } from "@/components/ui";
 import Link from "next/link";
 
@@ -16,6 +18,7 @@ export default async function DashboardPage() {
   if (!current) redirect("/login");
 
   const { user, profile } = current;
+  const isAdmin = user.role === "admin";
 
   const registrations = await prisma.eventRegistration.findMany({
     where: { playerId: profile.id },
@@ -40,6 +43,7 @@ export default async function DashboardPage() {
     orderBy: { createdAt: "desc" },
     take: 5,
   });
+  const arenaSessions = activeSessions.filter((session) => isArenaEventSlug(session.event.slug));
 
   const teams = await prisma.team.findMany({
     where: { members: { some: { playerId: profile.id } } },
@@ -78,7 +82,14 @@ export default async function DashboardPage() {
           <p className="app-stage__eyebrow">PLAYER / DASHBOARD</p>
           <h1 className="app-stage__title">Player Dashboard</h1>
         </div>
-        <span className="app-stage__chip">{user.email}</span>
+        <div className="flex items-center gap-3">
+          {!isAdmin && (
+            <Link href="/join">
+              <Button>Arena</Button>
+            </Link>
+          )}
+          <span className="app-stage__chip">{user.email}</span>
+        </div>
       </div>
 
       <ProfileForm
@@ -92,25 +103,14 @@ export default async function DashboardPage() {
 
       <section>
         <h2 className="mb-3 text-xl font-semibold">Join Arena</h2>
-        {activeSessions.length === 0 ? (
-          <Card><p className="text-text-secondary">No active sessions for your events yet.</p></Card>
-        ) : (
-          <div className="grid gap-3">
-            {activeSessions.map((session) => (
-              <Card key={session.id} className="app-stage__panel">
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div>
-                    <h3 className="font-semibold">{session.event.name}</h3>
-                    <p className="text-sm text-text-secondary">Session status: {session.status}</p>
-                  </div>
-                  <Link href={session.participants.length > 0 ? `/arena/${session.id}` : "/join"}>
-                    <Button>{session.participants.length > 0 ? "Enter Arena" : "Join Arena"}</Button>
-                  </Link>
-                </div>
-              </Card>
-            ))}
-          </div>
-        )}
+        <DashboardArenaList
+          initialSessions={arenaSessions.map((session) => ({
+            id: session.id,
+            status: session.status,
+            event: session.event,
+            hasParticipant: session.participants.length > 0,
+          }))}
+        />
       </section>
 
       <section>
@@ -215,15 +215,33 @@ export default async function DashboardPage() {
         {results.length === 0 ? (
           <Card><p className="text-text-secondary">No results yet.</p></Card>
         ) : (
-          <div className="grid gap-3">
-            {results.map((r) => (
-              <Card key={r.id}>
-                <p className="font-semibold">{r.session.event.name}</p>
-                <p className="text-sm text-text-secondary">
-                  Score: {r.totalScore} · Rank: {r.rank ?? "-"} · Status: {r.status}
-                </p>
-              </Card>
-            ))}
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b border-white/10 text-left text-text-secondary">
+                  <th className="px-3 py-2 font-medium">Event</th>
+                  <th className="px-3 py-2 font-medium">Score</th>
+                  <th className="px-3 py-2 font-medium">Rank</th>
+                  <th className="px-3 py-2 font-medium">Status</th>
+                  <th className="px-3 py-2 font-medium">Published</th>
+                  <th className="px-3 py-2 font-medium">Details</th>
+                </tr>
+              </thead>
+              <tbody>
+                {results.map((r) => (
+                  <tr key={r.id} className="border-b border-white/5">
+                    <td className="px-3 py-2 font-medium">{r.session.event.name}</td>
+                    <td className="px-3 py-2 font-mono">{r.totalScore}</td>
+                    <td className="px-3 py-2 font-mono">{r.rank ?? "-"}</td>
+                    <td className="px-3 py-2 text-text-secondary">{r.status}</td>
+                    <td className="px-3 py-2 text-text-secondary">{r.publishedAt ? new Date(r.publishedAt).toLocaleDateString() : "—"}</td>
+                    <td className="px-3 py-2">
+                      <Link className="text-sm text-accent underline" href={`/results/${r.id}`}>Details</Link>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         )}
       </section>

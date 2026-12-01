@@ -1,0 +1,42 @@
+{
+  "slug": "keyboard-ninjas",
+  "mode": "typing",
+  "scoring": {
+    "partialCreditMode": "ratio",
+    "penaltyPerFailure": 2,
+    "quizNegativeMarking": 0,
+    "leaderboardVisible": true
+  },
+  "passages": [
+    {
+      "id": "seed:keyboard-ninjas:passage:1",
+      "text": "Practice every day and your fingers will learn the rhythm of the keyboard.",
+      "order": 0
+    },
+    {
+      "id": "seed:keyboard-ninjas:passage:2",
+      "text": "Small steady improvements matter more than one burst of hurried typing.",
+      "order": 1
+    },
+    {
+      "id": "seed:keyboard-ninjas:passage:3",
+      "text": "Accuracy comes first and speed follows when you keep your eyes on the screen and your hands relaxed on the home row.",
+      "order": 1000
+    },
+    {
+      "id": "seed:keyboard-ninjas:passage:4",
+      "text": "A calm rhythm beats a fast start because corrections cost more time than a deliberate and steady pace.",
+      "order": 1001
+    },
+    {
+      "id": "seed:keyboard-ninjas:passage:5",
+      "text": "The best typists do not chase speed directly; they build accurate habits, keep a steady rhythm, and let confidence grow with each careful repetition until difficult passages feel natural.",
+      "order": 2000
+    },
+    {
+      "id": "seed:keyboard-ninjas:passage:6",
+      "text": "When a mistake appears, correct it calmly and continue without rushing, because a consistent flow of accurate keystrokes always finishes ahead of a burst of speed that keeps breaking down.",
+      "order": 2001
+    }
+  ]
+}

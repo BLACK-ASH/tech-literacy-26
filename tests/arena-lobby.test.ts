@@ -169,6 +169,8 @@ test("arena page renders the lobby for non-live participants and keeps the live 
   assert.ok(page.includes("initialRemainingSeconds={computeRemaining(session)}"), "lobby gets the server-synced countdown");
   assert.ok(page.includes("canParticipantAct(participant.status)"), "ended/terminated participants keep their screen");
   assert.ok(page.includes("You are not checked in to this session."), "access denied screen preserved");
-  assert.ok(page.includes("<SessionGuard sessionId={sessionId}><ArenaClient sessionId={sessionId}"), "live path unchanged");
+  assert.ok(page.includes("<SessionGuard sessionId={sessionId}>"), "live path still guarded");
+  assert.ok(page.includes("<ArenaClient"), "live path renders ArenaClient");
+  assert.ok(page.includes("rounds={rounds}"), "live path passes round-selected challenges");
   assert.ok(!page.includes("DIGITAL ARENA / STANDBY"), "static standby card replaced by the lobby");
 });

@@ -12,15 +12,17 @@ type NavOverlayProps = {
   authLabel: string;
   secondaryHref?: string;
   secondaryLabel?: string;
+  isAdmin?: boolean;
 };
 
-export function NavOverlay({ authHref, authLabel, secondaryHref, secondaryLabel }: NavOverlayProps) {
+export function NavOverlay({ authHref, authLabel, secondaryHref, secondaryLabel, isAdmin = false }: NavOverlayProps) {
   const [open, setOpen] = useState(false);
   const overlayRef = useRef<HTMLDivElement>(null);
   const linksRef = useRef<HTMLDivElement>(null);
   const controlsId = useId();
   const router = useRouter();
   const signedIn = authLabel !== "Login";
+  const showPlayerArena = signedIn && !isAdmin;
 
   async function handleSignOut() {
     await authClient.signOut();
@@ -70,6 +72,7 @@ export function NavOverlay({ authHref, authLabel, secondaryHref, secondaryLabel 
 
   const overlayLinks = [
     ...NAV_LINKS,
+    ...(showPlayerArena ? [{ label: "Arena", href: "/join" }] : []),
     { label: authLabel, href: authHref },
     ...(secondaryHref && secondaryLabel ? [{ label: secondaryLabel, href: secondaryHref }] : []),
   ];

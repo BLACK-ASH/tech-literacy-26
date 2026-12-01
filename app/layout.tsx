@@ -37,6 +37,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       <NavOverlay
         authHref={session?.user ? "/dashboard" : "/login"}
         authLabel={session?.user ? "Dashboard" : "Login"}
+        isAdmin={isAdmin}
         secondaryHref={isAdmin ? "/admin" : undefined}
         secondaryLabel={isAdmin ? "Admin" : undefined}
       />

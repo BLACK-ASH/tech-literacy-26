@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { CANONICAL_EVENT_SLUGS, isCanonicalEventSlug } from "../lib/event-seed-data";
@@ -12,7 +12,7 @@ function read(rel: string) {
   return readFileSync(join(ROOT, rel), "utf8");
 }
 
-const PAGE = read("app/admin/events/page.tsx");
+const PAGE = read("app/admin/registrations/page.tsx");
 const ACTIONS = read("app/admin/actions.ts");
 const ROUTE = read("app/api/admin/events/route.ts");
 const ID_ROUTE = read("app/api/admin/events/[id]/route.ts");
@@ -25,23 +25,28 @@ const CANONICAL_SLUGS = [
   "keyboard-ninjas",
   "ui-battle",
   "lackathon",
+  "codequest",
 ];
 
-const FIXED_ERROR = "Event creation and deletion are disabled; the six canonical events are fixed";
+const FIXED_ERROR = "Event creation and deletion are disabled; the seven canonical events are fixed";
 
-test("canonical event seed data contains all six fixed slugs", () => {
+test("canonical event seed data contains all seven fixed slugs", () => {
   for (const slug of CANONICAL_SLUGS) {
     assert.ok(SEED.includes(`slug: "${slug}"`), `seed data must contain canonical slug ${slug}`);
   }
-  assert.equal((SEED.match(/slug: "/g) ?? []).length, 6, "seed data must define exactly six slugs");
+  assert.equal((SEED.match(/slug: "/g) ?? []).length, 7, "seed data must define exactly seven slugs");
 });
 
-test("canonical slug guard exposes exactly the six fixed slugs", () => {
+test("canonical slug guard exposes exactly the seven fixed slugs", () => {
   assert.deepEqual(CANONICAL_EVENT_SLUGS, CANONICAL_SLUGS);
   for (const slug of CANONICAL_SLUGS) assert.equal(isCanonicalEventSlug(slug), true);
   for (const slug of ["legacy-event", "", null, undefined]) {
     assert.equal(isCanonicalEventSlug(slug), false, `non-canonical slug ${String(slug)} is rejected`);
   }
+});
+
+test("dedicated admin events page is removed", () => {
+  assert.equal(existsSync(join(ROOT, "app/admin/events/page.tsx")), false);
 });
 
 test("every admin event surface filters to canonical slugs", () => {
@@ -56,7 +61,7 @@ test("every admin event surface filters to canonical slugs", () => {
   );
 
   for (const [label, source] of [
-    ["admin events page", pageQuery],
+    ["registrations page event query", pageQuery],
     ["events API GET", apiQuery],
     ["events API PATCH", patch],
     ["events API DELETE", del],
@@ -66,7 +71,7 @@ test("every admin event surface filters to canonical slugs", () => {
   }
 });
 
-test("admin events page has no create-event form or controls", () => {
+test("registration page has no event create or delete controls", () => {
   assert.ok(!PAGE.includes("Create Event"), "page must not render a Create Event heading or button");
   assert.ok(!PAGE.includes("createEventAction"), "page must not import createEventAction");
   assert.ok(!PAGE.includes("deleteEventAction"), "page must not import deleteEventAction");
@@ -74,23 +79,15 @@ test("admin events page has no create-event form or controls", () => {
   assert.ok(!PAGE.includes("action={deleteEventAction}"), "page must not wire a delete form");
 });
 
-test("admin events page still lists events and safe update form", () => {
-  assert.ok(PAGE.includes("events.map"), "page must still list events from the database");
-  assert.ok(PAGE.includes('action={updateEventAction}'), "page must still wire the update action");
-  assert.ok(PAGE.includes('name="registrationOpen"'), "page must expose registrationOpen toggle");
-  assert.ok(PAGE.includes('name="venue"'), "page must expose venue input");
-  assert.ok(PAGE.includes('name="description"'), "page must expose description input");
-  assert.ok(PAGE.includes('name="scheduleStart"'), "page must expose scheduleStart input");
-  assert.ok(PAGE.includes('name="scheduleEnd"'), "page must expose scheduleEnd input");
-  assert.ok(!PAGE.includes('name="slug"'), "page must not expose slug input");
-  assert.ok(!PAGE.includes('name="name"'), "page must not expose name input");
-  assert.ok(!PAGE.includes('name="category"'), "page must not expose category input");
-  assert.ok(!PAGE.includes('name="mode"'), "page must not expose mode input");
-  assert.ok(!PAGE.includes('name="participationType"'), "page must not expose participationType input");
-  assert.ok(!PAGE.includes('name="durationMinutes"'), "page must not expose durationMinutes input");
-  assert.ok(!PAGE.includes('name="rules"'), "page must not expose rules input");
-  assert.ok(!PAGE.includes('name="instructions"'), "page must not expose instructions input");
-  assert.ok(!PAGE.includes('name="prepDescription"'), "page must not expose prepDescription input");
+test("registration page hosts registration-only event controls", () => {
+  assert.ok(PAGE.includes("events.map"), "page must still list canonical events");
+  assert.ok(PAGE.includes('action={updateEventAction}'), "page must wire the registration update action");
+  assert.ok(PAGE.includes('name="registrationOpen"'), "page must expose the registrationOpen toggle");
+  assert.ok(PAGE.includes("Save"), "page must expose an explicit save action");
+  assert.ok(PAGE.includes("CANONICAL_EVENT_SLUGS"), "page must filter events to canonical slugs");
+  for (const field of ["description", "venue", "scheduleStart", "scheduleEnd", "slug", "name", "category", "mode", "participationType", "durationMinutes", "rules", "instructions", "prepDescription"]) {
+    assert.ok(!PAGE.includes(`name="${field}"`), `page must not expose a ${field} input`);
+  }
 });
 
 test("server actions remove createEventAction and deleteEventAction", () => {
@@ -104,26 +101,25 @@ test("server actions remove createEventAction and deleteEventAction", () => {
   );
 });
 
-test("updateEventAction only writes safe fields", () => {
+test("updateEventAction writes only registrationOpen", () => {
   const start = ACTIONS.indexOf("export async function updateEventAction");
   const next = ACTIONS.indexOf("export async function", start + 1);
   const body = next === -1 ? ACTIONS.slice(start) : ACTIONS.slice(start, next);
 
   assert.ok(body.includes("registrationOpen"), "update action must handle registrationOpen");
-  assert.ok(body.includes("scheduleStart"), "update action must handle scheduleStart");
-  assert.ok(body.includes("scheduleEnd"), "update action must handle scheduleEnd");
-  assert.ok(body.includes("venue"), "update action must handle venue");
-  assert.ok(body.includes("description"), "update action must handle description");
-  assert.ok(!body.includes("data.slug"), "update action must not write slug");
-  assert.ok(!body.includes("data.name"), "update action must not write name");
-  assert.ok(!body.includes("data.category"), "update action must not write category");
-  assert.ok(!body.includes("data.mode"), "update action must not write mode");
-  assert.ok(!body.includes("data.participationType"), "update action must not write participationType");
-  assert.ok(!body.includes("data.durationMinutes"), "update action must not write durationMinutes");
-  assert.ok(!body.includes("data.rules"), "update action must not write rules");
-  assert.ok(!body.includes("data.instructions"), "update action must not write instructions");
-  assert.ok(!body.includes("data.prepDescription"), "update action must not write prepDescription");
-  assert.ok(!body.includes("data.published"), "update action must not write published");
+  assert.ok(body.includes("lockTeamsForEvent"), "update action must lock teams when closing");
+  assert.ok(body.includes('"event.update"'), "update action must audit event.update");
+  assert.ok(body.includes('revalidatePath("/admin/registrations")'), "update action must revalidate registrations");
+  assert.doesNotMatch(
+    body,
+    /str\(formData, "(description|venue|scheduleStart|scheduleEnd)"\)/,
+    "update action must not read event detail fields",
+  );
+  assert.doesNotMatch(
+    body,
+    /data\.(description|venue|scheduleStart|scheduleEnd|slug|name|category|mode|participationType|durationMinutes|rules|instructions|prepDescription|published)/,
+    "update action must not write event detail fields",
+  );
 });
 
 test("events API route rejects POST with 405 after auth check", () => {
@@ -160,27 +156,20 @@ test("event-by-id API route keeps 404 for unknown ids", () => {
   assert.ok(ID_ROUTE.includes("Event not found"), "route must still report event not found");
 });
 
-test("event-by-id API route PATCH only allows safe fields", () => {
+test("event-by-id API route PATCH writes only registrationOpen", () => {
   const patchIndex = ID_ROUTE.indexOf("export async function PATCH");
   assert.ok(patchIndex !== -1, "route must export PATCH");
   const next = ID_ROUTE.indexOf("export async function", patchIndex + 1);
   const body = next === -1 ? ID_ROUTE.slice(patchIndex) : ID_ROUTE.slice(patchIndex, next);
 
   assert.ok(body.includes("registrationOpen"), "PATCH must allow registrationOpen");
-  assert.ok(body.includes("scheduleStart"), "PATCH must allow scheduleStart");
-  assert.ok(body.includes("scheduleEnd"), "PATCH must allow scheduleEnd");
-  assert.ok(body.includes("venue"), "PATCH must allow venue");
-  assert.ok(body.includes("description"), "PATCH must allow description");
-  assert.ok(!body.includes("data.slug"), "PATCH must not write slug");
-  assert.ok(!body.includes("data.name"), "PATCH must not write name");
-  assert.ok(!body.includes("data.category"), "PATCH must not write category");
-  assert.ok(!body.includes("data.mode"), "PATCH must not write mode");
-  assert.ok(!body.includes("data.participationType"), "PATCH must not write participationType");
-  assert.ok(!body.includes("data.durationMinutes"), "PATCH must not write durationMinutes");
-  assert.ok(!body.includes("data.rules"), "PATCH must not write rules");
-  assert.ok(!body.includes("data.instructions"), "PATCH must not write instructions");
-  assert.ok(!body.includes("data.prepDescription"), "PATCH must not write prepDescription");
-  assert.ok(!body.includes("data.published"), "PATCH must not write published");
+  assert.ok(body.includes("Only registrationOpen may be updated"), "PATCH must reject empty updates");
+  assert.ok(body.includes("status: 400"), "PATCH must return 400 when no supported field is supplied");
+  assert.doesNotMatch(
+    body,
+    /data\.(description|venue|scheduleStart|scheduleEnd|slug|name|category|mode|participationType|durationMinutes|rules|instructions|prepDescription|published)/,
+    "PATCH must not write event detail fields",
+  );
 });
 
 test("event-by-id API route keeps audit and team-lock side effects", () => {

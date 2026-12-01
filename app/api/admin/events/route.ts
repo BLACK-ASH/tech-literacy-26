@@ -18,7 +18,7 @@ export async function POST() {
   const admin = await requireAdmin();
   if (!admin) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   return NextResponse.json(
-    { error: "Event creation and deletion are disabled; the six canonical events are fixed" },
+    { error: "Event creation and deletion are disabled; the seven canonical events are fixed" },
     { status: 405 },
   );
 }

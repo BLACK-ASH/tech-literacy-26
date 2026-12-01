@@ -4,6 +4,8 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Card, Button, Input } from "@/components/ui";
+import { arenaPathForEvent, isArenaEventSlug } from "@/lib/arena-routing";
+import { requestFullscreenThenNavigate } from "@/lib/arena-entry";
 
 export function joinFailure(status: number, apiError: unknown) {
   if (status === 401) {
@@ -40,7 +42,16 @@ export default function JoinPage() {
         return;
       }
       setNeedsAuth(false);
-      router.push(`/arena/${data.session.id}`);
+      if (!isArenaEventSlug(data.session.event.slug)) {
+        setError("This event has no arena session.");
+        return;
+      }
+      const arenaPath = arenaPathForEvent(data.session.event.slug, data.session.id);
+      if (arenaPath) {
+        await requestFullscreenThenNavigate(router, arenaPath);
+      } else {
+        await requestFullscreenThenNavigate(router, `/arena/${data.session.id}`);
+      }
     } catch {
       setNeedsAuth(false);
       setError("Could not join. Please try again.");

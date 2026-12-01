@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { requireAdmin, auditLog } from "@/lib/admin";
 import { createUniquePassCode } from "@/lib/sessions";
+import { isArenaEventSlug } from "@/lib/arena-routing";
 
 export async function GET(request: Request) {
   const admin = await requireAdmin();
@@ -30,6 +31,7 @@ export async function POST(request: Request) {
 
   const event = await prisma.event.findUnique({ where: { id: eventId } });
   if (!event) return NextResponse.json({ error: "Event not found" }, { status: 404 });
+  if (!isArenaEventSlug(event.slug)) return NextResponse.json({ error: "Sessions are only available for arena events" }, { status: 400 });
 
   const passCode = await createUniquePassCode();
   const session = await prisma.session.create({
