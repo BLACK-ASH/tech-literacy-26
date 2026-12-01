@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { getCurrentPlayer } from "@/lib/player";
-import { QUESTIONS_PER_ROUND, flattenRounds, selectSessionRounds } from "@/lib/arena-rounds";
+import { QUESTIONS_PER_ROUND, selectSessionRoundsFlat, ROUND_ORDER_SIZE } from "@/lib/arena-rounds";
 
 export async function GET(_request: Request, { params }: { params: Promise<{ sessionId: string }> }) {
   const current = await getCurrentPlayer();
@@ -23,7 +23,10 @@ export async function GET(_request: Request, { params }: { params: Promise<{ ses
     orderBy: { order: "asc" },
     select: { id: true, text: true, options: true, points: true, order: true },
   });
-  const selected = flattenRounds(selectSessionRounds(questions, sessionId, QUESTIONS_PER_ROUND));
+  const rounds = selectSessionRoundsFlat(questions, sessionId, QUESTIONS_PER_ROUND);
+  const selected = rounds.flatMap((round, roundIndex) =>
+    round.map((question, position) => ({ ...question, order: roundIndex * ROUND_ORDER_SIZE + position })),
+  );
 
   const attempt = await prisma.quizAttempt.findFirst({
     where: { sessionId, participantId: participant?.id },

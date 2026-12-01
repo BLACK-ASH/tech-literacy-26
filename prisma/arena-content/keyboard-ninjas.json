@@ -10,33 +10,123 @@
   "passages": [
     {
       "id": "seed:keyboard-ninjas:passage:1",
-      "text": "Practice every day and your fingers will learn the rhythm of the keyboard.",
+      "text": "Technology has changed the way people communicate, learn, work, and solve everyday problems. A simple computer can process thousands of instructions within seconds, but the quality of its output depends on the accuracy of the information provided. Developing good typing habits requires patience, concentration, and regular practice. Instead of trying to achieve maximum speed immediately, focus on maintaining a comfortable rhythm, avoiding unnecessary mistakes, and completing each sentence with confidence.",
       "order": 0
     },
     {
       "id": "seed:keyboard-ninjas:passage:2",
-      "text": "Small steady improvements matter more than one burst of hurried typing.",
+      "text": "The internet connects millions of devices across the world, allowing people to exchange information almost instantly. Websites, applications, cloud services, and online communication platforms depend on reliable networks to function correctly. However, convenience also introduces responsibility. Users should verify information before sharing it, protect their personal accounts with strong passwords, and avoid clicking suspicious links. Digital awareness is not just a technical skill; it is an essential part of responsible participation in modern society.",
       "order": 1
     },
     {
       "id": "seed:keyboard-ninjas:passage:3",
-      "text": "Accuracy comes first and speed follows when you keep your eyes on the screen and your hands relaxed on the home row.",
-      "order": 1000
+      "text": "A software developer rarely solves a complicated problem in a single attempt. The process usually involves understanding requirements, writing code, testing different approaches, identifying errors, and improving the implementation. Consider a program that processes 1,250 records but unexpectedly produces only 1,248 results. Rather than guessing, a developer investigates the input, checks the conditions, reviews the logs, and identifies the missing records. Logical thinking and attention to detail often matter more than writing hundreds of lines of code.",
+      "order": 2
     },
     {
       "id": "seed:keyboard-ninjas:passage:4",
-      "text": "A calm rhythm beats a fast start because corrections cost more time than a deliberate and steady pace.",
-      "order": 1001
+      "text": "Artificial intelligence is becoming part of everyday life, from navigation systems and recommendation engines to voice assistants and automated customer support. Modern machine learning models identify patterns by analysing large quantities of data, but their predictions are not always correct. A confident response does not necessarily represent a verified fact. People should understand the limitations of automated systems, evaluate important information independently, and use intelligent tools as assistants rather than unquestionable sources of truth.",
+      "order": 3
     },
     {
       "id": "seed:keyboard-ninjas:passage:5",
-      "text": "The best typists do not chase speed directly; they build accurate habits, keep a steady rhythm, and let confidence grow with each careful repetition until difficult passages feel natural.",
-      "order": 2000
+      "text": "Cybersecurity begins with small decisions that prevent larger problems. Reusing the same password across multiple websites may seem convenient, but a compromised account can create risks for other services. Two-factor authentication, regular software updates, encrypted connections, and careful handling of unexpected attachments can significantly improve security. If a message claims that an account will be permanently deleted within ten minutes, stop and verify the request through the official website instead of reacting immediately to the pressure.",
+      "order": 4
     },
     {
       "id": "seed:keyboard-ninjas:passage:6",
-      "text": "When a mistake appears, correct it calmly and continue without rushing, because a consistent flow of accurate keystrokes always finishes ahead of a burst of speed that keeps breaking down.",
-      "order": 2001
+      "text": "Inside a computer, different hardware components work together to complete complex tasks. The processor executes instructions, RAM temporarily stores active information, and storage devices preserve files even when power is disconnected. A graphics processing unit handles many visual and parallel computing operations, while the motherboard provides connections between components. Although these parts perform different functions, overall performance depends on how effectively the system coordinates them. Replacing one component does not automatically solve every performance problem.",
+      "order": 5
+    },
+    {
+      "id": "seed:keyboard-ninjas:passage:7",
+      "text": "Linux provides powerful tools for users who want greater control over their operating system. Commands such as ls, grep, find, chmod, and ps can help inspect files, search text, manage permissions, and monitor running processes. A command-line interface may appear unfamiliar at first, but understanding its structure makes repetitive tasks faster and more predictable. Before executing a command that modifies important files, carefully review its arguments, understand the expected result, and ensure that the operation is being performed in the correct directory.",
+      "order": 6
+    },
+    {
+      "id": "seed:keyboard-ninjas:passage:8",
+      "text": "Social media platforms allow information, opinions, photographs, and videos to reach thousands of people within minutes. A post that receives 850 likes, 126 comments, and 47 shares may appear successful, but engagement numbers do not always reflect the accuracy or usefulness of its content. Algorithms influence what users see by analysing their behaviour, interests, and interactions. Before publishing something publicly, consider its context, audience, long-term visibility, and potential consequences for the people involved.",
+      "order": 7
+    },
+    {
+      "id": "seed:keyboard-ninjas:passage:9",
+      "text": "Cloud computing allows organisations to access computing resources without purchasing and maintaining every physical machine themselves. Services may provide storage, databases, virtual machines, application hosting, or managed development platforms. During periods of heavy traffic, an application might require additional resources; when demand decreases, those resources can be reduced. This flexibility improves resource utilisation, but cloud architecture still requires careful planning, monitoring, access control, backups, and cost management to prevent unexpected failures or expenses.",
+      "order": 8
+    },
+    {
+      "id": "seed:keyboard-ninjas:passage:10",
+      "text": "Imagine a college laboratory where twenty-four students are working on different programming assignments simultaneously. One student is debugging a JavaScript function, another is configuring a Linux virtual machine, and a third is analysing a dataset containing 5,000 rows. The instructor notices that several computers are experiencing network delays. Instead of restarting every machine, the students inspect connectivity, compare configurations, and identify a common issue affecting the network switch. A systematic investigation saves time and prevents unnecessary changes to individual computers.",
+      "order": 9
+    },
+    {
+      "id": "seed:keyboard-ninjas:passage:11",
+      "text": "Good digital systems are designed with reliability, accessibility, privacy, and performance in mind. A website should not only look attractive but also respond consistently, display meaningful error messages, and protect sensitive information. Developers can improve quality through automated testing, code reviews, monitoring, and regular maintenance. When an application fails, useful logs and clear error descriptions make troubleshooting easier. Building dependable software is an ongoing process that requires thoughtful decisions, practical testing, and a willingness to improve existing solutions.",
+      "order": 10
+    },
+    {
+      "id": "seed:keyboard-ninjas:passage:12",
+      "text": "The final challenge is not simply to type faster than everyone else; it is to maintain precision when the pressure increases. Your hands may become tired, the countdown may approach zero, and an unfamiliar word may interrupt your rhythm. Stay relaxed, keep your eyes focused on the text, and avoid unnecessary corrections caused by careless typing. Every correctly entered character contributes to your progress. A consistent performance, supported by concentration and control, is often more valuable than a few seconds of uncontrolled speed.",
+      "order": 11
+    },
+    {
+      "id": "seed:keyboard-ninjas:passage:13",
+      "text": "Every successful technology project begins with a clearly defined problem. A development team must understand what users actually need before selecting programming languages, frameworks, databases, or deployment platforms. For example, an application designed for 10,000 daily visitors may require a different architecture from a small internal tool used by fifteen employees. Good engineering is not about choosing the most complicated technology; it is about selecting an appropriate solution, understanding its limitations, and building something reliable that solves the intended problem.",
+      "order": 12
+    },
+    {
+      "id": "seed:keyboard-ninjas:passage:14",
+      "text": "A computer network consists of connected devices that exchange information using established communication protocols. When someone opens a website, the browser performs several operations, including resolving a domain name, establishing a connection, requesting resources, and displaying the received content. An error such as 404 may indicate that a requested resource could not be found, while a 500 response generally represents a server-side problem. Understanding these differences helps developers investigate failures instead of assuming that every problem is caused by an internet connection.",
+      "order": 13
+    },
+    {
+      "id": "seed:keyboard-ninjas:passage:15",
+      "text": "Data is valuable only when it can be understood, interpreted, and used responsibly. Imagine a research dataset containing 12,500 entries, 18 attributes, and several thousand missing values. Before applying a machine learning algorithm, a researcher should examine the dataset, identify duplicate records, handle incomplete information, and check for unexpected values. A model trained on inaccurate or biased information may produce misleading predictions. Therefore, data preparation, documentation, and verification are essential stages of a dependable analytical workflow.",
+      "order": 14
+    },
+    {
+      "id": "seed:keyboard-ninjas:passage:16",
+      "text": "Modern applications frequently depend on external services through application programming interfaces, commonly known as APIs. A client sends a request to a server, and the server responds with information or an appropriate status code. Developers must consider authentication, validation, rate limits, error handling, and network failures while designing these integrations. For example, a request to /api/users?page=2 may return a JSON response containing user records and pagination details. Even a small implementation mistake can affect hundreds of connected operations.",
+      "order": 15
+    },
+    {
+      "id": "seed:keyboard-ninjas:passage:17",
+      "text": "A responsible internet user should understand that information shared online may remain accessible long after a post has been deleted. Photographs, comments, location details, personal conversations, and public profiles can reveal more information than expected. Before installing an unfamiliar application, review the permissions it requests and determine whether those permissions are necessary. A calculator does not normally require access to your contacts or microphone. Privacy is easier to maintain through careful decisions than through attempts to recover information after it has already been exposed.",
+      "order": 16
+    },
+    {
+      "id": "seed:keyboard-ninjas:passage:18",
+      "text": "The command line offers an efficient way to interact with a computer, especially when several operations must be performed repeatedly. A developer might execute `mkdir project`, navigate into the directory with `cd project`, create a file using `touch notes.txt`, and inspect its contents with another command. Linux also supports powerful combinations of commands, pipes, and redirection operators. However, commands involving deletion or administrative privileges deserve special attention because an incorrect argument can modify important system files or remove valuable information.",
+      "order": 17
+    },
+    {
+      "id": "seed:keyboard-ninjas:passage:19",
+      "text": "Artificial intelligence systems are increasingly used in healthcare research, education, transportation, customer service, and scientific discovery. A recommendation algorithm may analyse previous interactions to suggest relevant products, while an image recognition model can identify objects in thousands of photographs. However, the quality of an AI system depends on its training data, evaluation methods, and design assumptions. Developers must examine accuracy, fairness, privacy, and reliability before deploying automated decisions in situations where incorrect results could affect real people.",
+      "order": 18
+    },
+    {
+      "id": "seed:keyboard-ninjas:passage:20",
+      "text": "Version control is an important part of collaborative software development because it records changes and allows developers to work on separate features without constantly overwriting one another. A typical Git workflow might involve creating a feature branch, modifying application files, running tests, and committing the completed changes. Commands such as git status, git add, git commit, and git push are commonly used during this process. Before merging a branch, the team should review the changes, resolve conflicts, and verify that the application continues to work correctly.",
+      "order": 19
+    },
+    {
+      "id": "seed:keyboard-ninjas:passage:21",
+      "text": "A reliable backup strategy protects valuable information against accidental deletion, hardware failure, ransomware, and unexpected system problems. Important documents should not exist in only one location, because a damaged storage device may make every saved file inaccessible. Organisations often maintain multiple copies of critical data, store backups separately, and periodically test the recovery process. A backup that has never been tested may fail when it is needed most. Planning for recovery before an incident occurs is an important responsibility for both individuals and businesses.",
+      "order": 20
+    },
+    {
+      "id": "seed:keyboard-ninjas:passage:22",
+      "text": "Digital innovation also depends on the physical infrastructure that supports modern computing. Data centres contain servers, network equipment, storage systems, cooling mechanisms, and backup power supplies. Thousands of requests may arrive within a few seconds when a popular application releases a major update. Engineers monitor processor utilisation, memory consumption, network latency, and application errors to identify potential bottlenecks. Even a small configuration change should be evaluated carefully, documented properly, and tested before it is introduced into a production environment.",
+      "order": 21
+    },
+    {
+      "id": "seed:keyboard-ninjas:passage:23",
+      "text": "Precision becomes especially important when working with programming syntax because a single missing character can change the meaning of an instruction. Consider the following expression: total = (price * quantity) + tax; the semicolon, parentheses, and variable names all contribute to its correct structure. Similarly, JSON requires double quotes around property names and string values, while arrays use square brackets to contain ordered elements. Learning to recognise these details improves both typing accuracy and the ability to work confidently with technical documents.",
+      "order": 22
+    },
+    {
+      "id": "seed:keyboard-ninjas:passage:24",
+      "text": "The competition is approaching its final stage, and every participant has an opportunity to demonstrate concentration, accuracy, and consistency. The countdown displays 02:30, the keyboard is ready, and the passage appears clearly on the screen. Some participants begin rapidly, while others take a moment to understand the sentence before typing. Remember that accuracy, correct punctuation, spacing, and proper use of capital letters all matter. A successful typist controls their pace, avoids unnecessary mistakes, and maintains a steady rhythm until the final character is entered.",
+      "order": 23
     }
   ]
 }

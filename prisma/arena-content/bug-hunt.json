@@ -11,8 +11,8 @@
     {
       "id": "seed:bug-hunt:challenge:1",
       "type": "debug",
-      "title": "Fix the average",
-      "description": "Read three integers and print their integer average. The current solution prints the first number instead.",
+      "title": "The Incorrect Calculator",
+      "description": "Read two integers A and B. The program must print their sum. The current program uses the wrong arithmetic operation. Find and fix the bug.\n\nInput: Two space-separated integers A and B.\nOutput: A single integer, A + B.",
       "difficulty": "easy",
       "points": 100,
       "order": 0,
@@ -21,31 +21,52 @@
       ],
       "content": {
         "faultyCode": {
-          "python": "import sys\ntokens = sys.stdin.read().split()\n# BUG: this prints the first number instead of the average.\nprint(tokens[0])"
+          "python": "# IMPORTANT: Edit only the section marked YOUR DEBUGGING AREA.\n# DO NOT CHANGE: input parsing, output handling, or required variable names.\n\nimport sys\n\n# ============================================================\n# DO NOT CHANGE: input handling\n# ============================================================\na, b = map(int, sys.stdin.read().split())\n\n# ============================================================\n# YOUR DEBUGGING AREA: fix the incorrect calculation below\n# Edit only this section. Keep the variable name `result`.\n# ============================================================\nresult = a - b\n# ======================= END DEBUGGING AREA =================\n\n# ============================================================\n# DO NOT CHANGE: output handling\n# ============================================================\nprint(result)\n"
         }
       },
       "testCases": [
         {
           "kind": "public",
-          "input": "1 2 3\n",
-          "expectedOutput": "2",
+          "input": "10 5\n",
+          "expectedOutput": "15",
           "weight": 1,
           "order": 0
         },
         {
-          "kind": "hidden",
-          "input": "10 11 12\n",
-          "expectedOutput": "11",
+          "kind": "public",
+          "input": "7 8\n",
+          "expectedOutput": "15",
           "weight": 1,
           "order": 1
+        },
+        {
+          "kind": "hidden",
+          "input": "-4 5\n",
+          "expectedOutput": "1",
+          "weight": 1,
+          "order": 2
+        },
+        {
+          "kind": "hidden",
+          "input": "-8 -3\n",
+          "expectedOutput": "-11",
+          "weight": 1,
+          "order": 3
+        },
+        {
+          "kind": "hidden",
+          "input": "0 0\n",
+          "expectedOutput": "0",
+          "weight": 1,
+          "order": 4
         }
       ]
     },
     {
       "id": "seed:bug-hunt:challenge:2",
       "type": "debug",
-      "title": "Fix the palindrome check",
-      "description": "Read one word and print true when it is a palindrome, otherwise false. The current solution only checks the first and last characters.",
+      "title": "Count the Even Numbers",
+      "description": "Read N followed by N integers. Count how many values are even. The current condition counts the wrong type of numbers. Fix the condition.\n\nInput: An integer N, followed by N integers.\nOutput: The number of even values.",
       "difficulty": "easy",
       "points": 100,
       "order": 1,
@@ -54,31 +75,52 @@
       ],
       "content": {
         "faultyCode": {
-          "python": "word = input().strip()\n# BUG: only the first and last characters are compared.\nprint(\"true\" if word[0] == word[-1] else \"false\")"
+          "python": "# IMPORTANT: Edit only the section marked YOUR DEBUGGING AREA.\n# DO NOT CHANGE: input parsing, output handling, or required variable names.\n\nimport sys\n\ntokens = list(map(int, sys.stdin.read().split()))\nn = tokens[0]\nvalues = tokens[1:1 + n]\n\n# ============================================================\n# DO NOT CHANGE: input handling is complete above.\n# ============================================================\n\n# ============================================================\n# YOUR DEBUGGING AREA: fix the counting logic below\n# Edit only this section. Keep the variable name `count`.\n# ============================================================\ncount = 0\nfor value in values:\n    if value % 2 != 0:\n        count += 1\n# ======================= END DEBUGGING AREA =================\n\n# ============================================================\n# DO NOT CHANGE: output handling\n# ============================================================\nprint(count)\n"
         }
       },
       "testCases": [
         {
           "kind": "public",
-          "input": "level\n",
-          "expectedOutput": "true",
+          "input": "5\n1 2 3 4 5\n",
+          "expectedOutput": "2",
           "weight": 1,
           "order": 0
         },
         {
-          "kind": "hidden",
-          "input": "abca\n",
-          "expectedOutput": "false",
+          "kind": "public",
+          "input": "4\n10 20 30 40\n",
+          "expectedOutput": "4",
           "weight": 1,
           "order": 1
+        },
+        {
+          "kind": "hidden",
+          "input": "5\n-4 -3 0 7 8\n",
+          "expectedOutput": "3",
+          "weight": 1,
+          "order": 2
+        },
+        {
+          "kind": "hidden",
+          "input": "3\n-2 -6 -9\n",
+          "expectedOutput": "2",
+          "weight": 1,
+          "order": 3
+        },
+        {
+          "kind": "hidden",
+          "input": "1\n11\n",
+          "expectedOutput": "0",
+          "weight": 1,
+          "order": 4
         }
       ]
     },
     {
       "id": "seed:bug-hunt:challenge:3",
       "type": "debug",
-      "title": "Fix the vowel count",
-      "description": "Read a word and print how many vowels it contains. The current solution misses uppercase vowels.",
+      "title": "Find the Largest Number",
+      "description": "Read N integers and print the largest value. The current program selects the smallest value instead. Correct the selection logic.\n\nInput: An integer N (N >= 1), followed by N integers.\nOutput: The largest integer in the list.",
       "difficulty": "easy",
       "points": 100,
       "order": 2,
@@ -87,221 +129,854 @@
       ],
       "content": {
         "faultyCode": {
-          "python": "word = input().strip()\ncount = 0\nfor character in word:\n    # BUG: uppercase vowels are never counted.\n    if character in \"aeiou\":\n        count += 1\nprint(count)"
+          "python": "# IMPORTANT: Edit only the section marked YOUR DEBUGGING AREA.\n# DO NOT CHANGE: input parsing, output handling, or required variable names.\n\nimport sys\n\ntokens = list(map(int, sys.stdin.read().split()))\nn = tokens[0]\nvalues = tokens[1:1 + n]\n\n# ============================================================\n# YOUR DEBUGGING AREA: correct the selection operation below\n# Edit only this section. Keep the variable name `answer`.\n# ============================================================\nanswer = min(values)\n# ======================= END DEBUGGING AREA =================\n\n# ============================================================\n# DO NOT CHANGE: input and output handling\n# ============================================================\nprint(answer)\n"
         }
       },
       "testCases": [
         {
           "kind": "public",
-          "input": "hello\n",
-          "expectedOutput": "2",
+          "input": "5\n3 9 2 7 4\n",
+          "expectedOutput": "9",
           "weight": 1,
           "order": 0
         },
         {
-          "kind": "hidden",
-          "input": "AEIOU\n",
-          "expectedOutput": "5",
+          "kind": "public",
+          "input": "4\n-8 -2 -15 -4\n",
+          "expectedOutput": "-2",
           "weight": 1,
           "order": 1
+        },
+        {
+          "kind": "hidden",
+          "input": "1\n42\n",
+          "expectedOutput": "42",
+          "weight": 1,
+          "order": 2
+        },
+        {
+          "kind": "hidden",
+          "input": "6\n0 -1 8 8 3 2\n",
+          "expectedOutput": "8",
+          "weight": 1,
+          "order": 3
+        },
+        {
+          "kind": "hidden",
+          "input": "5\n-20 -7 -12 -3 -9\n",
+          "expectedOutput": "-3",
+          "weight": 1,
+          "order": 4
         }
       ]
     },
     {
       "id": "seed:bug-hunt:challenge:4",
       "type": "debug",
-      "title": "Fix the sum",
-      "description": "Read a list of integers and print their sum. The current solution skips the first value.",
-      "difficulty": "medium",
-      "points": 150,
-      "order": 1000,
+      "title": "Count the Vowels",
+      "description": "Read a line of text and count the vowels (a, e, i, o, u). The count must be case-insensitive, so uppercase vowels also count. Fix the program so it handles both cases.\n\nInput: One line of text.\nOutput: The total number of vowels.",
+      "difficulty": "easy",
+      "points": 100,
+      "order": 3,
       "languageConfig": [
         "python"
       ],
       "content": {
         "faultyCode": {
-          "python": "import sys\ntokens = sys.stdin.read().split()\ntotal = 0\n# BUG: the loop starts after the first value.\nfor token in tokens[1:]:\n    total += int(token)\nprint(total)"
+          "python": "# IMPORTANT: Edit only the section marked YOUR DEBUGGING AREA.\n# DO NOT CHANGE: input parsing, output handling, or required variable names.\n\nimport sys\n\ntext = sys.stdin.readline().rstrip(\"\\n\")\n\n# ============================================================\n# YOUR DEBUGGING AREA: fix the vowel-counting logic below\n# Edit only this section. Keep the variable name `count`.\n# ============================================================\ncount = 0\nfor character in text:\n    if character in \"aeiou\":\n        count += 1\n# ======================= END DEBUGGING AREA =================\n\n# ============================================================\n# DO NOT CHANGE: output handling\n# ============================================================\nprint(count)\n"
         }
       },
       "testCases": [
         {
           "kind": "public",
-          "input": "1 2 3\n",
-          "expectedOutput": "6",
+          "input": "Hello World\n",
+          "expectedOutput": "3",
           "weight": 1,
           "order": 0
         },
         {
-          "kind": "hidden",
-          "input": "10 20 30\n",
-          "expectedOutput": "60",
+          "kind": "public",
+          "input": "AEIOU\n",
+          "expectedOutput": "5",
           "weight": 1,
           "order": 1
+        },
+        {
+          "kind": "hidden",
+          "input": "AEIOU\n",
+          "expectedOutput": "5",
+          "weight": 1,
+          "order": 2
+        },
+        {
+          "kind": "hidden",
+          "input": "Python Programming\n",
+          "expectedOutput": "4",
+          "weight": 1,
+          "order": 3
+        },
+        {
+          "kind": "hidden",
+          "input": "rhythm\n",
+          "expectedOutput": "0",
+          "weight": 1,
+          "order": 4
         }
       ]
     },
     {
       "id": "seed:bug-hunt:challenge:5",
       "type": "debug",
-      "title": "Fix the maximum",
-      "description": "Read a list of integers and print the largest. The current solution fails when every value is negative.",
-      "difficulty": "medium",
-      "points": 150,
-      "order": 1001,
+      "title": "Reverse the Text",
+      "description": "Read a line of text and print its characters in reverse order. The current slicing operation keeps the original order. Correct it. Spaces and punctuation must also be preserved.\n\nInput: One line of text.\nOutput: The reversed line.",
+      "difficulty": "easy",
+      "points": 100,
+      "order": 4,
       "languageConfig": [
         "python"
       ],
       "content": {
         "faultyCode": {
-          "python": "import sys\ntokens = sys.stdin.read().split()\nmaximum = 0\n# BUG: starting at zero breaks all-negative input.\nfor token in tokens:\n    maximum = max(maximum, int(token))\nprint(maximum)"
+          "python": "# IMPORTANT: Edit only the section marked YOUR DEBUGGING AREA.\n# DO NOT CHANGE: input parsing, output handling, or required variable names.\n\nimport sys\n\ntext = sys.stdin.readline().rstrip(\"\\n\")\n\n# ============================================================\n# YOUR DEBUGGING AREA: fix the reversing operation below\n# Edit only this section. Keep the variable name `answer`.\n# ============================================================\nanswer = text[::1]\n# ======================= END DEBUGGING AREA =================\n\n# ============================================================\n# DO NOT CHANGE: output handling\n# ============================================================\nprint(answer)\n"
         }
       },
       "testCases": [
         {
           "kind": "public",
-          "input": "1 7 4\n",
-          "expectedOutput": "7",
+          "input": "hello\n",
+          "expectedOutput": "olleh",
           "weight": 1,
           "order": 0
         },
         {
-          "kind": "hidden",
-          "input": "-5 -2 -9\n",
-          "expectedOutput": "-2",
+          "kind": "public",
+          "input": "Code Rush\n",
+          "expectedOutput": "hsuR edoC",
           "weight": 1,
           "order": 1
+        },
+        {
+          "kind": "hidden",
+          "input": "a\n",
+          "expectedOutput": "a",
+          "weight": 1,
+          "order": 2
+        },
+        {
+          "kind": "hidden",
+          "input": "level\n",
+          "expectedOutput": "level",
+          "weight": 1,
+          "order": 3
+        },
+        {
+          "kind": "hidden",
+          "input": "Hello, World!\n",
+          "expectedOutput": "!dlroW ,olleH",
+          "weight": 1,
+          "order": 4
         }
       ]
     },
     {
       "id": "seed:bug-hunt:challenge:6",
       "type": "debug",
-      "title": "Fix the reversed words",
-      "description": "Read a sentence and print its words in reverse order. The current solution removes the spaces.",
-      "difficulty": "medium",
-      "points": 150,
-      "order": 1002,
+      "title": "Count Positive Numbers",
+      "description": "Read N integers and count only the positive numbers. Zero is neither positive nor negative and must not be included. Fix the comparison in the current program.\n\nInput: An integer N, followed by N integers.\nOutput: The count of values strictly greater than zero.",
+      "difficulty": "easy",
+      "points": 100,
+      "order": 5,
       "languageConfig": [
         "python"
       ],
       "content": {
         "faultyCode": {
-          "python": "sentence = input().strip()\n# BUG: joining with an empty string removes the spaces.\nprint(\"\".join(sentence.split()[::-1]))"
+          "python": "# IMPORTANT: Edit only the section marked YOUR DEBUGGING AREA.\n# DO NOT CHANGE: input parsing, output handling, or required variable names.\n\nimport sys\n\ntokens = list(map(int, sys.stdin.read().split()))\nn = tokens[0]\nvalues = tokens[1:1 + n]\n\n# ============================================================\n# YOUR DEBUGGING AREA: fix the positive-number condition\n# Edit only this section. Keep the variable name `count`.\n# ============================================================\ncount = 0\nfor value in values:\n    if value >= 0:\n        count += 1\n# ======================= END DEBUGGING AREA =================\n\n# ============================================================\n# DO NOT CHANGE: output handling\n# ============================================================\nprint(count)\n"
         }
       },
       "testCases": [
         {
           "kind": "public",
-          "input": "one two three\n",
-          "expectedOutput": "three two one",
+          "input": "5\n-2 0 3 7 -1\n",
+          "expectedOutput": "2",
           "weight": 1,
           "order": 0
         },
         {
-          "kind": "hidden",
-          "input": "a b\n",
-          "expectedOutput": "b a",
+          "kind": "public",
+          "input": "4\n1 2 3 4\n",
+          "expectedOutput": "4",
           "weight": 1,
           "order": 1
+        },
+        {
+          "kind": "hidden",
+          "input": "5\n0 0 -1 -2 0\n",
+          "expectedOutput": "0",
+          "weight": 1,
+          "order": 2
+        },
+        {
+          "kind": "hidden",
+          "input": "4\n-8 9 -3 10\n",
+          "expectedOutput": "2",
+          "weight": 1,
+          "order": 3
+        },
+        {
+          "kind": "hidden",
+          "input": "1\n5\n",
+          "expectedOutput": "1",
+          "weight": 1,
+          "order": 4
         }
       ]
     },
     {
       "id": "seed:bug-hunt:challenge:7",
       "type": "debug",
-      "title": "Fix the factorial",
-      "description": "Read a positive integer n and print n factorial. The current solution stops one multiplication early.",
-      "difficulty": "hard",
+      "title": "Find the Second Largest Distinct Number",
+      "description": "Read N integers and print the second largest distinct value. Repeated copies of the largest value must not count as the second largest. The current program returns the largest distinct value. Fix the indexing logic. It is guaranteed that at least two distinct values exist.\n\nInput: An integer N, followed by N integers.\nOutput: The second largest distinct integer.",
+      "difficulty": "medium",
       "points": 200,
-      "order": 2000,
+      "order": 6,
       "languageConfig": [
         "python"
       ],
       "content": {
         "faultyCode": {
-          "python": "n = int(input().strip())\nresult = 1\n# BUG: the loop never multiplies by n.\nfor value in range(1, n):\n    result *= value\nprint(result)"
+          "python": "# IMPORTANT: Edit only the section marked YOUR DEBUGGING AREA.\n# DO NOT CHANGE: input parsing, output handling, or required variable names.\n\nimport sys\n\n# DO NOT CHANGE: input handling\nvalues = list(map(int, sys.stdin.read().split()))\nn = values[0]\nvalues = values[1:1 + n]\n\n# ============================================================\n# YOUR DEBUGGING AREA: select the second largest distinct value\n# Edit only this section. Keep the variable name `answer`.\n# ============================================================\nunique_values = sorted(set(values))\nanswer = unique_values[-1]\n# ======================= END DEBUGGING AREA =================\n\n# DO NOT CHANGE: output handling\nprint(answer)\n"
         }
       },
       "testCases": [
         {
           "kind": "public",
-          "input": "5\n",
-          "expectedOutput": "120",
+          "input": "5\n1 5 3 4 2\n",
+          "expectedOutput": "4",
           "weight": 1,
           "order": 0
         },
         {
-          "kind": "hidden",
-          "input": "3\n",
-          "expectedOutput": "6",
+          "kind": "public",
+          "input": "6\n10 10 8 8 3 1\n",
+          "expectedOutput": "8",
           "weight": 1,
           "order": 1
+        },
+        {
+          "kind": "hidden",
+          "input": "4\n-5 -2 -9 -3\n",
+          "expectedOutput": "-3",
+          "weight": 1,
+          "order": 2
+        },
+        {
+          "kind": "hidden",
+          "input": "5\n7 7 7 2 2\n",
+          "expectedOutput": "2",
+          "weight": 1,
+          "order": 3
+        },
+        {
+          "kind": "hidden",
+          "input": "7\n0 -1 5 5 4 4 3\n",
+          "expectedOutput": "4",
+          "weight": 1,
+          "order": 4
         }
       ]
     },
     {
       "id": "seed:bug-hunt:challenge:8",
       "type": "debug",
-      "title": "Fix the dedupe",
-      "description": "Read sorted integers and print each distinct value once. The current solution always drops the last value.",
-      "difficulty": "hard",
+      "title": "Find the First Occurrence",
+      "description": "Read N integers and a target value X. Print the index of the first occurrence of X using zero-based indexing. Print -1 if X is not present. The current program keeps overwriting the answer when the target appears again. Fix it so the first index is preserved.\n\nInput: N, then N integers, then X.\nOutput: The first zero-based index of X, or -1.",
+      "difficulty": "medium",
       "points": 200,
-      "order": 2001,
+      "order": 7,
       "languageConfig": [
         "python"
       ],
       "content": {
         "faultyCode": {
-          "python": "import sys\ntokens = sys.stdin.read().split()\noutput = []\nfor index, token in enumerate(tokens):\n    if index == 0 or token != tokens[index - 1]:\n        output.append(token)\n# BUG: the last distinct value is always removed.\noutput.pop()\nprint(\" \".join(output))"
+          "python": "# IMPORTANT: Edit only the section marked YOUR DEBUGGING AREA.\n# DO NOT CHANGE: input parsing, output handling, or required variable names.\n\nimport sys\n\ntokens = list(map(int, sys.stdin.read().split()))\nn = tokens[0]\nvalues = tokens[1:1 + n]\ntarget = tokens[1 + n]\n\n# ============================================================\n# YOUR DEBUGGING AREA: preserve the first matching index\n# Edit only this section. Keep the variable name `answer`.\n# ============================================================\nanswer = -1\nfor index, value in enumerate(values):\n    if value == target:\n        answer = index\n# ======================= END DEBUGGING AREA =================\n\n# DO NOT CHANGE: output handling\nprint(answer)\n"
         }
       },
       "testCases": [
         {
           "kind": "public",
-          "input": "1 1 2 3 3\n",
-          "expectedOutput": "1 2 3",
+          "input": "6\n4 2 7 2 9 2\n2\n",
+          "expectedOutput": "1",
           "weight": 1,
           "order": 0
         },
         {
-          "kind": "hidden",
-          "input": "1 2 2 2 3\n",
-          "expectedOutput": "1 2 3",
+          "kind": "public",
+          "input": "5\n1 3 5 7 9\n9\n",
+          "expectedOutput": "4",
           "weight": 1,
           "order": 1
+        },
+        {
+          "kind": "hidden",
+          "input": "4\n8 8 8 8\n8\n",
+          "expectedOutput": "0",
+          "weight": 1,
+          "order": 2
+        },
+        {
+          "kind": "hidden",
+          "input": "3\n1 2 3\n5\n",
+          "expectedOutput": "-1",
+          "weight": 1,
+          "order": 3
+        },
+        {
+          "kind": "hidden",
+          "input": "5\n-2 0 -2 4 -2\n-2\n",
+          "expectedOutput": "0",
+          "weight": 1,
+          "order": 4
         }
       ]
     },
     {
       "id": "seed:bug-hunt:challenge:9",
       "type": "debug",
-      "title": "Fix the binary search",
-      "description": "Read a sorted list, then a target, and print the target index or -1. The current solution never checks the final remaining element.",
-      "difficulty": "hard",
+      "title": "Remove Duplicate Values",
+      "description": "Read N integers and print each distinct value once, preserving the order of its first appearance. The current program sorts the values, changing their original order. Fix the logic.\n\nInput: An integer N, followed by N integers.\nOutput: The distinct values in first-appearance order, separated by spaces.",
+      "difficulty": "medium",
       "points": 200,
-      "order": 2002,
+      "order": 8,
       "languageConfig": [
         "python"
       ],
       "content": {
         "faultyCode": {
-          "python": "import sys\nraw = sys.stdin.read().strip().splitlines()\nnumbers = list(map(int, raw[0].split()))\ntarget = int(raw[1].strip())\nlow = 0\nhigh = len(numbers) - 1\nanswer = -1\n# BUG: the loop stops before checking the last remaining element.\nwhile low < high:\n    middle = (low + high) // 2\n    if numbers[middle] == target:\n        answer = middle\n        break\n    if numbers[middle] < target:\n        low = middle + 1\n    else:\n        high = middle - 1\nprint(answer)"
+          "python": "# IMPORTANT: Edit only the section marked YOUR DEBUGGING AREA.\n# DO NOT CHANGE: input parsing, output handling, or required variable names.\n\nimport sys\n\ntokens = list(map(int, sys.stdin.read().split()))\nn = tokens[0]\nvalues = tokens[1:1 + n]\n\n# ============================================================\n# YOUR DEBUGGING AREA: remove duplicates without changing order\n# Edit only this section. Keep the variable name `unique_values`.\n# ============================================================\nunique_values = sorted(set(values))\n# ======================= END DEBUGGING AREA =================\n\n# DO NOT CHANGE: output handling\nprint(*unique_values)\n"
         }
       },
       "testCases": [
         {
           "kind": "public",
-          "input": "1 3 5 7\n5\n",
-          "expectedOutput": "2",
+          "input": "7\n3 1 3 2 1 4 2\n",
+          "expectedOutput": "3 1 2 4",
           "weight": 1,
           "order": 0
         },
         {
+          "kind": "public",
+          "input": "5\n5 4 3 2 1\n",
+          "expectedOutput": "5 4 3 2 1",
+          "weight": 1,
+          "order": 1
+        },
+        {
           "kind": "hidden",
-          "input": "1 3 5 7 9\n9\n",
+          "input": "6\n-1 -1 0 -1 0 2\n",
+          "expectedOutput": "-1 0 2",
+          "weight": 1,
+          "order": 2
+        },
+        {
+          "kind": "hidden",
+          "input": "4\n7 7 7 7\n",
+          "expectedOutput": "7",
+          "weight": 1,
+          "order": 3
+        },
+        {
+          "kind": "hidden",
+          "input": "5\n2 5 2 5 9\n",
+          "expectedOutput": "2 5 9",
+          "weight": 1,
+          "order": 4
+        }
+      ]
+    },
+    {
+      "id": "seed:bug-hunt:challenge:10",
+      "type": "debug",
+      "title": "Rotate an Array Right",
+      "description": "Read N integers and a non-negative integer K. Rotate the array K positions to the right. If K is larger than N, wrap around as needed. The current program rotates left instead. Correct the slicing logic.\n\nInput: N, then N integers, then K.\nOutput: The rotated array, separated by spaces.",
+      "difficulty": "medium",
+      "points": 200,
+      "order": 9,
+      "languageConfig": [
+        "python"
+      ],
+      "content": {
+        "faultyCode": {
+          "python": "# IMPORTANT: Edit only the section marked YOUR DEBUGGING AREA.\n# DO NOT CHANGE: input parsing, output handling, or required variable names.\n\nimport sys\n\ntokens = list(map(int, sys.stdin.read().split()))\nn = tokens[0]\nvalues = tokens[1:1 + n]\nk = tokens[1 + n]\n\n# ============================================================\n# YOUR DEBUGGING AREA: rotate right by K positions\n# Edit only this section. Keep the variable name `rotated`.\n# ============================================================\nk %= n\nrotated = values[k:] + values[:k]\n# ======================= END DEBUGGING AREA =================\n\n# DO NOT CHANGE: output handling\nprint(*rotated)\n"
+        }
+      },
+      "testCases": [
+        {
+          "kind": "public",
+          "input": "5\n1 2 3 4 5\n2\n",
+          "expectedOutput": "4 5 1 2 3",
+          "weight": 1,
+          "order": 0
+        },
+        {
+          "kind": "public",
+          "input": "4\n10 20 30 40\n1\n",
+          "expectedOutput": "40 10 20 30",
+          "weight": 1,
+          "order": 1
+        },
+        {
+          "kind": "hidden",
+          "input": "5\n1 2 3 4 5\n7\n",
+          "expectedOutput": "4 5 1 2 3",
+          "weight": 1,
+          "order": 2
+        },
+        {
+          "kind": "hidden",
+          "input": "3\n-1 0 2\n0\n",
+          "expectedOutput": "-1 0 2",
+          "weight": 1,
+          "order": 3
+        },
+        {
+          "kind": "hidden",
+          "input": "1\n99\n12\n",
+          "expectedOutput": "99",
+          "weight": 1,
+          "order": 4
+        }
+      ]
+    },
+    {
+      "id": "seed:bug-hunt:challenge:11",
+      "type": "debug",
+      "title": "Case-Insensitive Word Counter",
+      "description": "Read a line of text and a target word on the next line. Count how many times the target appears as a word, ignoring letter case. Punctuation is not part of this simplified input format. The current comparison is case-sensitive. Fix it.\n\nInput: A line of space-separated words, followed by the target word.\nOutput: The number of matching words, ignoring case.",
+      "difficulty": "medium",
+      "points": 200,
+      "order": 10,
+      "languageConfig": [
+        "python"
+      ],
+      "content": {
+        "faultyCode": {
+          "python": "# IMPORTANT: Edit only the section marked YOUR DEBUGGING AREA.\n# DO NOT CHANGE: input parsing, output handling, or required variable names.\n\nimport sys\n\nlines = sys.stdin.read().splitlines()\nwords = lines[0].split()\ntarget = lines[1].strip()\n\n# ============================================================\n# YOUR DEBUGGING AREA: compare words without case sensitivity\n# Edit only this section. Keep the variable name `count`.\n# ============================================================\ncount = 0\nfor word in words:\n    if word == target:\n        count += 1\n# ======================= END DEBUGGING AREA =================\n\n# DO NOT CHANGE: output handling\nprint(count)\n"
+        }
+      },
+      "testCases": [
+        {
+          "kind": "public",
+          "input": "Python python PYTHON Java\npython\n",
+          "expectedOutput": "3",
+          "weight": 1,
+          "order": 0
+        },
+        {
+          "kind": "public",
+          "input": "red blue red green red\nred\n",
+          "expectedOutput": "3",
+          "weight": 1,
+          "order": 1
+        },
+        {
+          "kind": "hidden",
+          "input": "A a a B b\nA\n",
+          "expectedOutput": "3",
+          "weight": 1,
+          "order": 2
+        },
+        {
+          "kind": "hidden",
+          "input": "cat dog bird\nfish\n",
+          "expectedOutput": "0",
+          "weight": 1,
+          "order": 3
+        },
+        {
+          "kind": "hidden",
+          "input": "Hello hello HELLO\nHeLLo\n",
+          "expectedOutput": "3",
+          "weight": 1,
+          "order": 4
+        }
+      ]
+    },
+    {
+      "id": "seed:bug-hunt:challenge:12",
+      "type": "debug",
+      "title": "Sum of the Main Diagonal",
+      "description": "Read an N x N square matrix and print the sum of its main diagonal (top-left to bottom-right). The current program adds the other diagonal. Correct the column index.\n\nInput: N, followed by N rows containing N integers each.\nOutput: The sum of the main diagonal.",
+      "difficulty": "medium",
+      "points": 200,
+      "order": 11,
+      "languageConfig": [
+        "python"
+      ],
+      "content": {
+        "faultyCode": {
+          "python": "# IMPORTANT: Edit only the section marked YOUR DEBUGGING AREA.\n# DO NOT CHANGE: input parsing, output handling, or required variable names.\n\nimport sys\n\ntokens = list(map(int, sys.stdin.read().split()))\nn = tokens[0]\nvalues = tokens[1:1 + n * n]\nmatrix = [values[i * n:(i + 1) * n] for i in range(n)]\n\n# ============================================================\n# YOUR DEBUGGING AREA: sum the main diagonal\n# Edit only this section. Keep the variable name `total`.\n# ============================================================\ntotal = 0\nfor i in range(n):\n    total += matrix[i][n - 1 - i]\n# ======================= END DEBUGGING AREA =================\n\n# DO NOT CHANGE: output handling\nprint(total)\n"
+        }
+      },
+      "testCases": [
+        {
+          "kind": "public",
+          "input": "3\n1 2 3\n4 5 6\n7 8 10\n",
+          "expectedOutput": "16",
+          "weight": 1,
+          "order": 0
+        },
+        {
+          "kind": "public",
+          "input": "2\n10 20\n30 55\n",
+          "expectedOutput": "65",
+          "weight": 1,
+          "order": 1
+        },
+        {
+          "kind": "hidden",
+          "input": "1\n-7\n",
+          "expectedOutput": "-7",
+          "weight": 1,
+          "order": 2
+        },
+        {
+          "kind": "hidden",
+          "input": "3\n0 1 2\n3 4 5\n6 7 8\n",
+          "expectedOutput": "12",
+          "weight": 1,
+          "order": 3
+        },
+        {
+          "kind": "hidden",
+          "input": "4\n1 0 0 0\n0 2 0 0\n0 0 3 0\n0 0 0 4\n",
+          "expectedOutput": "10",
+          "weight": 1,
+          "order": 4
+        }
+      ]
+    },
+    {
+      "id": "seed:bug-hunt:challenge:13",
+      "type": "debug",
+      "title": "Merge Two Sorted Arrays",
+      "description": "Read two arrays that are already sorted in non-decreasing order. Merge them into one sorted array. The current program skips an element from the second array when copying the remaining values. Fix the ending index.\n\nInput: N, N sorted integers, M, then M sorted integers.\nOutput: All N + M values in sorted order, separated by spaces.",
+      "difficulty": "hard",
+      "points": 300,
+      "order": 12,
+      "languageConfig": [
+        "python"
+      ],
+      "content": {
+        "faultyCode": {
+          "python": "# IMPORTANT: Edit only the section marked YOUR DEBUGGING AREA.\n# DO NOT CHANGE: input parsing, output handling, or required variable names.\n\nimport sys\n\ntokens = list(map(int, sys.stdin.read().split()))\npos = 0\nn = tokens[pos]\npos += 1\na = tokens[pos:pos + n]\npos += n\nm = tokens[pos]\npos += 1\nb = tokens[pos:pos + m]\n\n# ============================================================\n# YOUR DEBUGGING AREA: merge the two sorted arrays\n# Edit only this section. Keep the variable name `merged`.\n# ============================================================\ni = 0\nj = 0\nmerged = []\nwhile i < len(a) and j < len(b):\n    if a[i] <= b[j]:\n        merged.append(a[i])\n        i += 1\n    else:\n        merged.append(b[j])\n        j += 1\nmerged.extend(a[i:])\nmerged.extend(b[j + 1:])\n# ======================= END DEBUGGING AREA =================\n\n# DO NOT CHANGE: output handling\nprint(*merged)\n"
+        }
+      },
+      "testCases": [
+        {
+          "kind": "public",
+          "input": "3\n1 3 5\n3\n2 4 6\n",
+          "expectedOutput": "1 2 3 4 5 6",
+          "weight": 1,
+          "order": 0
+        },
+        {
+          "kind": "public",
+          "input": "4\n1 2 2 8\n3\n2 3 9\n",
+          "expectedOutput": "1 2 2 2 3 8 9",
+          "weight": 1,
+          "order": 1
+        },
+        {
+          "kind": "hidden",
+          "input": "3\n5 7 9\n0\n",
+          "expectedOutput": "5 7 9",
+          "weight": 1,
+          "order": 2
+        },
+        {
+          "kind": "hidden",
+          "input": "0\n3\n1 2 4\n",
+          "expectedOutput": "1 2 4",
+          "weight": 1,
+          "order": 3
+        },
+        {
+          "kind": "hidden",
+          "input": "2\n-5 10\n4\n-8 -2 0 12\n",
+          "expectedOutput": "-8 -5 -2 0 10 12",
+          "weight": 1,
+          "order": 4
+        }
+      ]
+    },
+    {
+      "id": "seed:bug-hunt:challenge:14",
+      "type": "debug",
+      "title": "Find the Missing Number",
+      "description": "An array contains N-1 distinct integers from the range 1 through N. Exactly one number is missing. Print the missing number. The current program calculates the expected total for only 1 through N-1. Correct the range used in the formula.\n\nInput: N, followed by N-1 distinct integers from 1 to N.\nOutput: The missing integer.",
+      "difficulty": "hard",
+      "points": 300,
+      "order": 13,
+      "languageConfig": [
+        "python"
+      ],
+      "content": {
+        "faultyCode": {
+          "python": "# IMPORTANT: Edit only the section marked YOUR DEBUGGING AREA.\n# DO NOT CHANGE: input parsing, output handling, or required variable names.\n\nimport sys\n\ntokens = list(map(int, sys.stdin.read().split()))\nn = tokens[0]\nvalues = tokens[1:]\n\n# ============================================================\n# YOUR DEBUGGING AREA: calculate the missing number\n# Edit only this section. Keep the variable name `answer`.\n# ============================================================\nexpected_sum = sum(range(1, n))\nanswer = expected_sum - sum(values)\n# ======================= END DEBUGGING AREA =================\n\n# DO NOT CHANGE: output handling\nprint(answer)\n"
+        }
+      },
+      "testCases": [
+        {
+          "kind": "public",
+          "input": "5\n1 2 4 5\n",
+          "expectedOutput": "3",
+          "weight": 1,
+          "order": 0
+        },
+        {
+          "kind": "public",
+          "input": "4\n1 2 3\n",
           "expectedOutput": "4",
           "weight": 1,
           "order": 1
+        },
+        {
+          "kind": "hidden",
+          "input": "2\n2\n",
+          "expectedOutput": "1",
+          "weight": 1,
+          "order": 2
+        },
+        {
+          "kind": "hidden",
+          "input": "7\n1 2 3 4 5 6\n",
+          "expectedOutput": "7",
+          "weight": 1,
+          "order": 3
+        },
+        {
+          "kind": "hidden",
+          "input": "6\n1 2 3 5 6\n",
+          "expectedOutput": "4",
+          "weight": 1,
+          "order": 4
+        }
+      ]
+    },
+    {
+      "id": "seed:bug-hunt:challenge:15",
+      "type": "debug",
+      "title": "Check for a Pair with the Target Sum",
+      "description": "Read an array and a target value. Determine whether any two different array elements add up to the target. Print YES if such a pair exists, otherwise print NO. The current two-pointer logic moves in the wrong direction. Fix the pointer updates.\n\nInput: N, followed by N integers, then target T.\nOutput: YES or NO.",
+      "difficulty": "hard",
+      "points": 300,
+      "order": 14,
+      "languageConfig": [
+        "python"
+      ],
+      "content": {
+        "faultyCode": {
+          "python": "# IMPORTANT: Edit only the section marked YOUR DEBUGGING AREA.\n# DO NOT CHANGE: input parsing, output handling, or required variable names.\n\nimport sys\n\ntokens = list(map(int, sys.stdin.read().split()))\nn = tokens[0]\nvalues = sorted(tokens[1:1 + n])\ntarget = tokens[1 + n]\n\n# ============================================================\n# YOUR DEBUGGING AREA: check whether a pair adds to target\n# Edit only this section. Keep the variable name `found`.\n# ============================================================\nleft = 0\nright = n - 1\nfound = False\nwhile left < right:\n    current_sum = values[left] + values[right]\n    if current_sum == target:\n        found = True\n        break\n    elif current_sum < target:\n        right -= 1\n    else:\n        left += 1\n# ======================= END DEBUGGING AREA =================\n\n# DO NOT CHANGE: output handling\nprint(\"YES\" if found else \"NO\")\n"
+        }
+      },
+      "testCases": [
+        {
+          "kind": "public",
+          "input": "5\n2 7 11 15 1\n9\n",
+          "expectedOutput": "YES",
+          "weight": 1,
+          "order": 0
+        },
+        {
+          "kind": "public",
+          "input": "4\n1 2 3 4\n20\n",
+          "expectedOutput": "NO",
+          "weight": 1,
+          "order": 1
+        },
+        {
+          "kind": "hidden",
+          "input": "4\n-3 0 4 8\n1\n",
+          "expectedOutput": "YES",
+          "weight": 1,
+          "order": 2
+        },
+        {
+          "kind": "hidden",
+          "input": "3\n5 5 5\n10\n",
+          "expectedOutput": "YES",
+          "weight": 1,
+          "order": 3
+        },
+        {
+          "kind": "hidden",
+          "input": "1\n6\n12\n",
+          "expectedOutput": "NO",
+          "weight": 1,
+          "order": 4
+        }
+      ]
+    },
+    {
+      "id": "seed:bug-hunt:challenge:16",
+      "type": "debug",
+      "title": "Maximum Sum of a Contiguous Subarray",
+      "description": "Read N integers and find the maximum sum of any non-empty contiguous subarray. The current program allows an empty subarray with sum zero, which gives the wrong answer when every element is negative. Fix the running-sum update.\n\nInput: An integer N (N >= 1), followed by N integers.\nOutput: The maximum non-empty contiguous subarray sum.",
+      "difficulty": "hard",
+      "points": 300,
+      "order": 15,
+      "languageConfig": [
+        "python"
+      ],
+      "content": {
+        "faultyCode": {
+          "python": "# IMPORTANT: Edit only the section marked YOUR DEBUGGING AREA.\n# DO NOT CHANGE: input parsing, output handling, or required variable names.\n\nimport sys\n\ntokens = list(map(int, sys.stdin.read().split()))\nn = tokens[0]\nvalues = tokens[1:1 + n]\n\n# ============================================================\n# YOUR DEBUGGING AREA: implement the maximum subarray calculation\n# Edit only this section. Keep the variable name `best`.\n# ============================================================\ncurrent = 0\nbest = values[0]\nfor value in values:\n    current = max(0, current + value)\n    best = max(best, current)\n# ======================= END DEBUGGING AREA =================\n\n# DO NOT CHANGE: output handling\nprint(best)\n"
+        }
+      },
+      "testCases": [
+        {
+          "kind": "public",
+          "input": "4\n-2 -3 -1 -5\n",
+          "expectedOutput": "-1",
+          "weight": 1,
+          "order": 0
+        },
+        {
+          "kind": "public",
+          "input": "5\n-2 1 -3 4 -1\n",
+          "expectedOutput": "4",
+          "weight": 1,
+          "order": 1
+        },
+        {
+          "kind": "hidden",
+          "input": "3\n-8 -3 -6\n",
+          "expectedOutput": "-3",
+          "weight": 1,
+          "order": 2
+        },
+        {
+          "kind": "hidden",
+          "input": "1\n-10\n",
+          "expectedOutput": "-10",
+          "weight": 1,
+          "order": 3
+        },
+        {
+          "kind": "hidden",
+          "input": "5\n2 -1 2 3 -9\n",
+          "expectedOutput": "6",
+          "weight": 1,
+          "order": 4
+        }
+      ]
+    },
+    {
+      "id": "seed:bug-hunt:challenge:17",
+      "type": "debug",
+      "title": "Find a Contiguous Subarray with the Target Sum",
+      "description": "The array contains only non-negative integers. Determine whether any non-empty contiguous subarray has sum exactly equal to target T. Print YES or NO. The current program removes a value even when the window sum is already equal to the target. Correct the sliding-window condition so exact matches are preserved.\n\nInput: N, followed by N non-negative integers, then target T.\nOutput: YES if a contiguous subarray has sum T, otherwise NO.",
+      "difficulty": "hard",
+      "points": 300,
+      "order": 16,
+      "languageConfig": [
+        "python"
+      ],
+      "content": {
+        "faultyCode": {
+          "python": "# IMPORTANT: Edit only the section marked YOUR DEBUGGING AREA.\n# DO NOT CHANGE: input parsing, output handling, or required variable names.\n\nimport sys\n\ntokens = list(map(int, sys.stdin.read().split()))\nn = tokens[0]\nvalues = tokens[1:1 + n]\ntarget = tokens[1 + n]\n\n# ============================================================\n# YOUR DEBUGGING AREA: use a sliding window to find target sum\n# Edit only this section. Keep the variable name `found`.\n# ============================================================\nleft = 0\ncurrent_sum = 0\nfound = False\nfor right in range(n):\n    current_sum += values[right]\n    while current_sum >= target and left <= right:\n        current_sum -= values[left]\n        left += 1\n    if current_sum == target:\n        found = True\n        break\n# ======================= END DEBUGGING AREA =================\n\n# DO NOT CHANGE: output handling\nprint(\"YES\" if found else \"NO\")\n"
+        }
+      },
+      "testCases": [
+        {
+          "kind": "public",
+          "input": "5\n1 2 3 7 5\n12\n",
+          "expectedOutput": "YES",
+          "weight": 1,
+          "order": 0
+        },
+        {
+          "kind": "public",
+          "input": "5\n1 2 3 4 5\n20\n",
+          "expectedOutput": "NO",
+          "weight": 1,
+          "order": 1
+        },
+        {
+          "kind": "hidden",
+          "input": "4\n0 0 5 0\n5\n",
+          "expectedOutput": "YES",
+          "weight": 1,
+          "order": 2
+        },
+        {
+          "kind": "hidden",
+          "input": "3\n2 2 2\n1\n",
+          "expectedOutput": "NO",
+          "weight": 1,
+          "order": 3
+        },
+        {
+          "kind": "hidden",
+          "input": "6\n1 1 1 1 1 1\n3\n",
+          "expectedOutput": "YES",
+          "weight": 1,
+          "order": 4
+        }
+      ]
+    },
+    {
+      "id": "seed:bug-hunt:challenge:18",
+      "type": "debug",
+      "title": "Validate Balanced Parentheses",
+      "description": "Read a string containing only '(' and ')'. Determine whether the parentheses are balanced. Every opening parenthesis must be closed, and a closing parenthesis must never appear before its matching opening parenthesis. The current program checks only whether the final counts match. Fix the logic to reject invalid prefixes.\n\nInput: A string containing '(' and ')'.\nOutput: YES if balanced, otherwise NO.",
+      "difficulty": "hard",
+      "points": 300,
+      "order": 17,
+      "languageConfig": [
+        "python"
+      ],
+      "content": {
+        "faultyCode": {
+          "python": "# IMPORTANT: Edit only the section marked YOUR DEBUGGING AREA.\n# DO NOT CHANGE: input parsing, output handling, or required variable names.\n\nimport sys\n\ntext = sys.stdin.readline().strip()\n\n# ============================================================\n# YOUR DEBUGGING AREA: validate the order of parentheses\n# Edit only this section. Keep the variable name `balanced`.\n# ============================================================\nbalance = 0\nfor character in text:\n    if character == \"(\":\n        balance += 1\n    else:\n        balance -= 1\nbalanced = (balance == 0)\n# ======================= END DEBUGGING AREA =================\n\n# DO NOT CHANGE: output handling\nprint(\"YES\" if balanced else \"NO\")\n"
+        }
+      },
+      "testCases": [
+        {
+          "kind": "public",
+          "input": "(())()\n",
+          "expectedOutput": "YES",
+          "weight": 1,
+          "order": 0
+        },
+        {
+          "kind": "public",
+          "input": ")(\n",
+          "expectedOutput": "NO",
+          "weight": 1,
+          "order": 1
+        },
+        {
+          "kind": "hidden",
+          "input": ")()(\n",
+          "expectedOutput": "NO",
+          "weight": 1,
+          "order": 2
+        },
+        {
+          "kind": "hidden",
+          "input": "()()()\n",
+          "expectedOutput": "YES",
+          "weight": 1,
+          "order": 3
+        },
+        {
+          "kind": "hidden",
+          "input": "((()))))\n",
+          "expectedOutput": "NO",
+          "weight": 1,
+          "order": 4
         }
       ]
     }

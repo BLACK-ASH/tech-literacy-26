@@ -10,705 +10,848 @@
   "questions": [
     {
       "id": "seed:tech-quiz-arena:question:1",
-      "text": "Which data structure follows last-in, first-out ordering?",
+      "text": "What does CPU stand for?",
       "options": [
-        "Queue",
-        "Stack",
-        "Linked list",
-        "Binary tree"
+        "Central Processing Unit",
+        "Computer Processing Utility",
+        "Central Program Unit",
+        "Control Processing Unit"
       ],
-      "correctOption": "Stack",
-      "points": 10,
+      "correctOption": "Central Processing Unit",
+      "points": 5,
       "order": 0
     },
     {
       "id": "seed:tech-quiz-arena:question:2",
-      "text": "Which HTTP status code means a request succeeded with no response body?",
+      "text": "Which of the following translates a domain name into an IP address?",
       "options": [
-        "200",
-        "201",
-        "204",
-        "404"
+        "HTTP",
+        "DNS",
+        "FTP",
+        "HTML"
       ],
-      "correctOption": "204",
+      "correctOption": "DNS",
       "points": 10,
       "order": 1
     },
     {
       "id": "seed:tech-quiz-arena:question:3",
-      "text": "Which SQL clause filters rows before grouping?",
+      "text": "Which Linux command changes file permissions?",
       "options": [
-        "HAVING",
-        "WHERE",
-        "ORDER BY",
-        "GROUP BY"
+        "chown",
+        "chmod",
+        "chgrp",
+        "chperm"
       ],
-      "correctOption": "WHERE",
-      "points": 10,
+      "correctOption": "chmod",
+      "points": 15,
       "order": 2
     },
     {
-      "id": "seed:tech-quiz-arena:question:4",
-      "text": "Which two digits are used in binary?",
-      "options": [
-        "0 and 1",
-        "1 and 2",
-        "0 and 9",
-        "2 and 8"
-      ],
-      "correctOption": "0 and 1",
-      "points": 10,
-      "order": 3
-    },
-    {
       "id": "seed:tech-quiz-arena:question:5",
-      "text": "Which HTML element creates a hyperlink?",
+      "text": "Which type of memory loses its stored data when the computer is switched off?",
       "options": [
-        "<p>",
-        "<a>",
-        "<img>",
-        "<div>"
+        "ROM",
+        "SSD",
+        "RAM",
+        "Hard Disk"
       ],
-      "correctOption": "<a>",
+      "correctOption": "RAM",
       "points": 10,
       "order": 4
     },
     {
       "id": "seed:tech-quiz-arena:question:6",
-      "text": "Which CSS property sets the text colour?",
+      "text": "Which machine learning approach trains a model using labelled examples?",
       "options": [
-        "color",
-        "background",
-        "font",
-        "border"
+        "Unsupervised Learning",
+        "Reinforcement Learning",
+        "Supervised Learning",
+        "Random Learning"
       ],
-      "correctOption": "color",
-      "points": 10,
+      "correctOption": "Supervised Learning",
+      "points": 15,
       "order": 5
     },
     {
       "id": "seed:tech-quiz-arena:question:7",
-      "text": "Which file extension is commonly used for JSON data?",
+      "text": "What is the main purpose of a QR code?",
       "options": [
-        ".json",
-        ".java",
-        ".html",
-        ".sql"
+        "To increase internet speed",
+        "To store information that can be scanned",
+        "To protect a computer from viruses",
+        "To improve screen resolution"
       ],
-      "correctOption": ".json",
-      "points": 10,
+      "correctOption": "To store information that can be scanned",
+      "points": 5,
       "order": 6
     },
     {
       "id": "seed:tech-quiz-arena:question:8",
-      "text": "What happens to data stored in RAM when power is lost?",
+      "text": "What is phishing?",
       "options": [
-        "It is deleted",
-        "It is archived",
-        "It is compressed",
-        "It is encrypted"
+        "A method of compressing files",
+        "A technique for stealing information through deceptive messages or websites",
+        "A way to improve network speed",
+        "A type of computer hardware"
       ],
-      "correctOption": "It is deleted",
+      "correctOption": "A technique for stealing information through deceptive messages or websites",
       "points": 10,
       "order": 7
     },
     {
       "id": "seed:tech-quiz-arena:question:9",
-      "text": "How many bits are in one byte?",
+      "text": "Which technology is commonly used to encrypt communication between a browser and a website over HTTPS?",
       "options": [
-        "4",
-        "8",
-        "16",
-        "32"
+        "TLS",
+        "FTP",
+        "SMTP",
+        "DHCP"
       ],
-      "correctOption": "8",
-      "points": 10,
+      "correctOption": "TLS",
+      "points": 15,
       "order": 8
     },
     {
       "id": "seed:tech-quiz-arena:question:10",
-      "text": "What does a Git commit record?",
+      "text": "Which of these is an input device?",
       "options": [
-        "A snapshot of staged changes",
-        "A new remote server",
-        "A database backup",
-        "A deleted branch"
+        "Monitor",
+        "Printer",
+        "Keyboard",
+        "Speaker"
       ],
-      "correctOption": "A snapshot of staged changes",
-      "points": 10,
+      "correctOption": "Keyboard",
+      "points": 5,
       "order": 9
     },
     {
       "id": "seed:tech-quiz-arena:question:11",
-      "text": "What does URL stand for?",
+      "text": "What does API allow different software applications to do?",
       "options": [
-        "Uniform Resource Locator",
-        "Universal Reading Link",
-        "Unified Routing Layer",
-        "User Request List"
+        "Communicate and exchange data",
+        "Increase processor speed",
+        "Replace operating systems",
+        "Physically connect hardware"
       ],
-      "correctOption": "Uniform Resource Locator",
+      "correctOption": "Communicate and exchange data",
       "points": 10,
       "order": 10
     },
     {
       "id": "seed:tech-quiz-arena:question:12",
-      "text": "Which of these is an operating system?",
+      "text": "Which programming practice helps prevent SQL injection attacks?",
       "options": [
-        "Linux",
-        "MySQL",
-        "React",
-        "Nginx"
+        "Using longer variable names",
+        "Using parameterized queries",
+        "Disabling database backups",
+        "Storing passwords in plain text"
       ],
-      "correctOption": "Linux",
-      "points": 10,
+      "correctOption": "Using parameterized queries",
+      "points": 15,
       "order": 11
     },
     {
       "id": "seed:tech-quiz-arena:question:13",
-      "text": "Which keyboard shortcut usually copies selected text?",
+      "text": "What does AI stand for?",
       "options": [
-        "Ctrl+C",
-        "Ctrl+V",
-        "Ctrl+X",
-        "Ctrl+Z"
+        "Automated Internet",
+        "Artificial Intelligence",
+        "Advanced Integration",
+        "Automatic Information"
       ],
-      "correctOption": "Ctrl+C",
-      "points": 10,
+      "correctOption": "Artificial Intelligence",
+      "points": 5,
       "order": 12
     },
     {
       "id": "seed:tech-quiz-arena:question:14",
-      "text": "What is the purpose of a database primary key?",
+      "text": "Which command is commonly used in Linux to list files and directories?",
       "options": [
-        "It uniquely identifies each row",
-        "It encrypts every column",
-        "It sorts the table",
-        "It deletes duplicate tables"
+        "pwd",
+        "mkdir",
+        "ls",
+        "cd"
       ],
-      "correctOption": "It uniquely identifies each row",
+      "correctOption": "ls",
       "points": 10,
       "order": 13
     },
     {
       "id": "seed:tech-quiz-arena:question:15",
-      "text": "Which values can a Boolean hold?",
+      "text": "Which learning approach trains an AI agent through rewards and penalties?",
       "options": [
-        "true or false",
-        "any integer",
-        "only text",
-        "a list of numbers"
+        "Supervised Learning",
+        "Reinforcement Learning",
+        "Unsupervised Learning",
+        "Transfer Learning"
       ],
-      "correctOption": "true or false",
-      "points": 10,
+      "correctOption": "Reinforcement Learning",
+      "points": 15,
       "order": 14
     },
     {
       "id": "seed:tech-quiz-arena:question:16",
-      "text": "Which of these is a markup language rather than a programming language?",
+      "text": "Which of these is an example of system software?",
       "options": [
-        "HTML",
-        "Python",
-        "JavaScript",
-        "Java"
+        "Microsoft Word",
+        "Google Chrome",
+        "Operating System",
+        "Adobe Photoshop"
       ],
-      "correctOption": "HTML",
-      "points": 10,
+      "correctOption": "Operating System",
+      "points": 5,
       "order": 15
     },
     {
       "id": "seed:tech-quiz-arena:question:17",
-      "text": "How many bits are in an IPv4 address?",
+      "text": "What is the main purpose of two-factor authentication?",
       "options": [
-        "16",
-        "32",
-        "64",
-        "128"
+        "To increase download speed",
+        "To add an extra layer of account security",
+        "To remove advertisements",
+        "To automatically back up files"
       ],
-      "correctOption": "32",
+      "correctOption": "To add an extra layer of account security",
       "points": 10,
       "order": 16
     },
     {
       "id": "seed:tech-quiz-arena:question:18",
-      "text": "Which loop repeats while a condition remains true?",
+      "text": "What is the main advantage of an SSD over a traditional HDD?",
       "options": [
-        "for loop",
-        "while loop",
-        "switch statement",
-        "try block"
+        "It always has a larger storage capacity",
+        "It has no moving mechanical parts and generally provides faster access",
+        "It does not require electricity",
+        "It can only store operating systems"
       ],
-      "correctOption": "while loop",
-      "points": 10,
+      "correctOption": "It has no moving mechanical parts and generally provides faster access",
+      "points": 15,
       "order": 17
     },
     {
-      "id": "seed:tech-quiz-arena:question:1001",
-      "text": "What is the average time complexity of binary search on a sorted array?",
+      "id": "seed:tech-quiz-arena:question:20",
+      "text": "What does the sudo command do in Linux?",
       "options": [
-        "O(1)",
-        "O(log n)",
-        "O(n)",
-        "O(n log n)"
+        "Deletes all files",
+        "Runs a command with elevated privileges when permitted",
+        "Displays network speed",
+        "Installs a new operating system"
       ],
-      "correctOption": "O(log n)",
+      "correctOption": "Runs a command with elevated privileges when permitted",
+      "points": 10,
+      "order": 19
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:21",
+      "text": "Which cloud computing characteristic allows resources to scale up or down according to demand?",
+      "options": [
+        "Elasticity",
+        "Portability",
+        "Virtualization",
+        "Encryption"
+      ],
+      "correctOption": "Elasticity",
       "points": 15,
-      "order": 1000
+      "order": 20
     },
     {
-      "id": "seed:tech-quiz-arena:question:1002",
-      "text": "Which HTTP method is idempotent?",
+      "id": "seed:tech-quiz-arena:question:22",
+      "text": "Which of these is a common web browser?",
       "options": [
-        "POST",
-        "PUT",
-        "PATCH",
-        "CONNECT"
+        "Google Chrome",
+        "Microsoft Excel",
+        "Ubuntu",
+        "PostgreSQL"
       ],
-      "correctOption": "PUT",
+      "correctOption": "Google Chrome",
+      "points": 5,
+      "order": 21
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:23",
+      "text": "Which method is generally safest when creating a password for an online account?",
+      "options": [
+        "Using your birth date",
+        "Using the same password everywhere",
+        "Using a long, unique password or passphrase",
+        "Using your first name"
+      ],
+      "correctOption": "Using a long, unique password or passphrase",
+      "points": 10,
+      "order": 22
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:24",
+      "text": "In the Linux file system, which directory commonly contains user-specific home directories?",
+      "options": [
+        "/etc",
+        "/var",
+        "/home",
+        "/boot"
+      ],
+      "correctOption": "/home",
       "points": 15,
-      "order": 1001
+      "order": 23
     },
     {
-      "id": "seed:tech-quiz-arena:question:1003",
-      "text": "Which SQL join returns only rows with matching values in both tables?",
+      "id": "seed:tech-quiz-arena:question:25",
+      "text": "Which number system uses only 0 and 1?",
       "options": [
-        "LEFT JOIN",
-        "RIGHT JOIN",
-        "INNER JOIN",
-        "FULL JOIN"
+        "Decimal",
+        "Binary",
+        "Octal",
+        "Hexadecimal"
       ],
-      "correctOption": "INNER JOIN",
+      "correctOption": "Binary",
+      "points": 5,
+      "order": 24
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:26",
+      "text": "What does the HTTP status code 404 indicate?",
+      "options": [
+        "Successful request",
+        "Server error",
+        "Page not found",
+        "Access forbidden"
+      ],
+      "correctOption": "Page not found",
+      "points": 10,
+      "order": 25
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:27",
+      "text": "Which Linux command displays the current working directory?",
+      "options": [
+        "ls",
+        "pwd",
+        "cd",
+        "mkdir"
+      ],
+      "correctOption": "pwd",
+      "points": 5,
+      "order": 26
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:28",
+      "text": "What does GPU stand for?",
+      "options": [
+        "General Processing Unit",
+        "Graphics Processing Unit",
+        "Graphical Performance Utility",
+        "Global Processing Unit"
+      ],
+      "correctOption": "Graphics Processing Unit",
+      "points": 5,
+      "order": 27
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:29",
+      "text": "What is ransomware?",
+      "options": [
+        "Software that improves computer speed",
+        "Malware that locks or encrypts data and demands payment",
+        "A tool for recovering deleted files",
+        "Software used for network monitoring"
+      ],
+      "correctOption": "Malware that locks or encrypts data and demands payment",
+      "points": 10,
+      "order": 28
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:30",
+      "text": "What does NLP stand for in artificial intelligence?",
+      "options": [
+        "Natural Language Processing",
+        "Network Learning Program",
+        "Neural Logic Programming",
+        "Numeric Language Processing"
+      ],
+      "correctOption": "Natural Language Processing",
+      "points": 5,
+      "order": 29
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:31",
+      "text": "Which technology enables contactless payments by bringing a device close to a payment terminal?",
+      "options": [
+        "Bluetooth",
+        "NFC",
+        "FTP",
+        "VGA"
+      ],
+      "correctOption": "NFC",
+      "points": 10,
+      "order": 30
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:32",
+      "text": "What is the main purpose of cookies in web browsers?",
+      "options": [
+        "To increase processor speed",
+        "To store website-related information",
+        "To block all advertisements",
+        "To install browser extensions"
+      ],
+      "correctOption": "To store website-related information",
+      "points": 10,
+      "order": 31
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:33",
+      "text": "Which Linux command searches for specific text patterns in files?",
+      "options": [
+        "grep",
+        "touch",
+        "clear",
+        "whoami"
+      ],
+      "correctOption": "grep",
+      "points": 10,
+      "order": 32
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:34",
+      "text": "What is the term for an AI model generating incorrect information that sounds convincing?",
+      "options": [
+        "Overclocking",
+        "Hallucination",
+        "Compilation",
+        "Encryption"
+      ],
+      "correctOption": "Hallucination",
+      "points": 10,
+      "order": 33
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:36",
+      "text": "Which cryptographic technique is commonly used to store passwords securely?",
+      "options": [
+        "Plain-text encoding",
+        "Password hashing with a unique salt",
+        "Base64 encoding",
+        "File compression"
+      ],
+      "correctOption": "Password hashing with a unique salt",
       "points": 15,
-      "order": 1002
+      "order": 35
     },
     {
-      "id": "seed:tech-quiz-arena:question:1004",
-      "text": "Which Git command creates a new branch without switching to it?",
+      "id": "seed:tech-quiz-arena:question:37",
+      "text": "Which component temporarily stores frequently accessed data to help the CPU retrieve it faster?",
       "options": [
-        "git branch",
-        "git switch",
-        "git merge",
-        "git clone"
+        "Power Supply",
+        "Cache Memory",
+        "Optical Drive",
+        "Sound Card"
       ],
-      "correctOption": "git branch",
+      "correctOption": "Cache Memory",
+      "points": 10,
+      "order": 36
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:38",
+      "text": "What is the main purpose of a firewall?",
+      "options": [
+        "To cool down the processor",
+        "To monitor and control network traffic",
+        "To increase storage capacity",
+        "To repair damaged hardware"
+      ],
+      "correctOption": "To monitor and control network traffic",
+      "points": 5,
+      "order": 37
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:39",
+      "text": "How many bits are used in an IPv6 address?",
+      "options": [
+        "32 bits",
+        "64 bits",
+        "128 bits",
+        "256 bits"
+      ],
+      "correctOption": "128 bits",
       "points": 15,
-      "order": 1003
+      "order": 38
     },
     {
-      "id": "seed:tech-quiz-arena:question:1005",
-      "text": "Which order lists CSS box-model layers from inside to outside?",
+      "id": "seed:tech-quiz-arena:question:40",
+      "text": "What is firmware?",
       "options": [
-        "content, padding, border, margin",
-        "margin, border, padding, content",
-        "border, content, margin, padding",
-        "padding, content, border, margin"
+        "A social media application",
+        "Software embedded in hardware to control its functions",
+        "A type of computer virus",
+        "A cloud storage service"
       ],
-      "correctOption": "content, padding, border, margin",
+      "correctOption": "Software embedded in hardware to control its functions",
+      "points": 10,
+      "order": 39
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:41",
+      "text": "What is the main purpose of a blockchain?",
+      "options": [
+        "To edit images",
+        "To maintain a distributed and tamper-resistant digital ledger",
+        "To increase internet bandwidth",
+        "To compress large files"
+      ],
+      "correctOption": "To maintain a distributed and tamper-resistant digital ledger",
       "points": 15,
-      "order": 1004
+      "order": 40
     },
     {
-      "id": "seed:tech-quiz-arena:question:1006",
-      "text": "What does the JavaScript === operator check?",
+      "id": "seed:tech-quiz-arena:question:42",
+      "text": "Which of the following is an example of an Internet of Things (IoT) device?",
       "options": [
-        "Equal value and type",
-        "Equal value after coercion",
-        "Reference identity only",
-        "Assignment"
+        "A traditional notebook",
+        "A smart thermostat connected to the internet",
+        "A basic mechanical clock",
+        "A printed newspaper"
       ],
-      "correctOption": "Equal value and type",
+      "correctOption": "A smart thermostat connected to the internet",
+      "points": 5,
+      "order": 41
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:43",
+      "text": "What is overfitting in machine learning?",
+      "options": [
+        "A model performs equally well on all datasets",
+        "A model learns training data too closely and performs poorly on unseen data",
+        "A model refuses to process data",
+        "A model uses no training data"
+      ],
+      "correctOption": "A model learns training data too closely and performs poorly on unseen data",
       "points": 15,
-      "order": 1005
+      "order": 42
     },
     {
-      "id": "seed:tech-quiz-arena:question:1007",
-      "text": "Which React hook runs side effects after rendering?",
+      "id": "seed:tech-quiz-arena:question:45",
+      "text": "What is the purpose of the Linux pipe (|) operator?",
       "options": [
-        "useState",
-        "useEffect",
-        "useMemo",
-        "useRef"
+        "To delete a directory",
+        "To pass the output of one command as input to another",
+        "To shut down the computer",
+        "To change file ownership"
       ],
-      "correctOption": "useEffect",
+      "correctOption": "To pass the output of one command as input to another",
       "points": 15,
-      "order": 1006
+      "order": 44
     },
     {
-      "id": "seed:tech-quiz-arena:question:1008",
-      "text": "Which HTTP status code means the request is unauthenticated?",
+      "id": "seed:tech-quiz-arena:question:46",
+      "text": "What does virtual memory allow an operating system to do?",
       "options": [
-        "400",
-        "401",
-        "403",
-        "404"
+        "Use storage space as an extension of RAM",
+        "Replace the CPU with a hard disk",
+        "Increase monitor resolution",
+        "Remove the need for physical memory"
       ],
-      "correctOption": "401",
+      "correctOption": "Use storage space as an extension of RAM",
       "points": 15,
-      "order": 1007
+      "order": 45
     },
     {
-      "id": "seed:tech-quiz-arena:question:1009",
-      "text": "What is the main trade-off of adding a database index?",
+      "id": "seed:tech-quiz-arena:question:47",
+      "text": "What does the Linux command whoami display?",
       "options": [
-        "Faster reads, slower writes",
-        "Faster writes, slower reads",
-        "Less storage, slower reads",
-        "No effect on writes"
+        "The current date",
+        "The current logged-in username",
+        "The computer's IP address",
+        "The list of installed applications"
       ],
-      "correctOption": "Faster reads, slower writes",
+      "correctOption": "The current logged-in username",
+      "points": 5,
+      "order": 46
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:48",
+      "text": "What does end-to-end encryption ensure in a messaging application?",
+      "options": [
+        "Messages are visible to everyone",
+        "Only the communicating endpoints can read the message content",
+        "Messages are automatically deleted",
+        "Internet speed is increased"
+      ],
+      "correctOption": "Only the communicating endpoints can read the message content",
       "points": 15,
-      "order": 1008
+      "order": 47
     },
     {
-      "id": "seed:tech-quiz-arena:question:1010",
-      "text": "What does DNS translate domain names into?",
+      "id": "seed:tech-quiz-arena:question:49",
+      "text": "Which keyboard shortcut is commonly used to undo an action?",
       "options": [
-        "IP addresses",
-        "HTML pages",
-        "Database rows",
-        "SSL certificates"
+        "Ctrl + C",
+        "Ctrl + V",
+        "Ctrl + Z",
+        "Ctrl + X"
       ],
-      "correctOption": "IP addresses",
+      "correctOption": "Ctrl + Z",
+      "points": 5,
+      "order": 48
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:50",
+      "text": "What does the HTTP status code 301 indicate?",
+      "options": [
+        "Page not found",
+        "Permanent redirect",
+        "Server error",
+        "Successful request"
+      ],
+      "correctOption": "Permanent redirect",
+      "points": 10,
+      "order": 49
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:52",
+      "text": "Which Linux command provides a real-time view of running processes?",
+      "options": [
+        "mkdir",
+        "top",
+        "touch",
+        "find"
+      ],
+      "correctOption": "top",
+      "points": 10,
+      "order": 51
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:53",
+      "text": "Which field of AI enables computers to identify objects in images?",
+      "options": [
+        "Natural Language Processing",
+        "Computer Vision",
+        "Data Encryption",
+        "Cloud Computing"
+      ],
+      "correctOption": "Computer Vision",
+      "points": 5,
+      "order": 52
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:54",
+      "text": "What is DNS spoofing?",
+      "options": [
+        "Increasing internet bandwidth",
+        "Manipulating DNS responses to redirect users to incorrect or malicious destinations",
+        "Encrypting website traffic",
+        "Blocking unwanted emails"
+      ],
+      "correctOption": "Manipulating DNS responses to redirect users to incorrect or malicious destinations",
       "points": 15,
-      "order": 1009
+      "order": 53
     },
     {
-      "id": "seed:tech-quiz-arena:question:1011",
-      "text": "What does a fast-forward Git merge do?",
+      "id": "seed:tech-quiz-arena:question:55",
+      "text": "What does USB stand for?",
       "options": [
-        "Moves the branch pointer without a merge commit",
-        "Creates two merge commits",
-        "Deletes the source branch",
-        "Rewrites every commit"
+        "Universal Serial Bus",
+        "Unified System Board",
+        "Universal Storage Backup",
+        "United Software Base"
       ],
-      "correctOption": "Moves the branch pointer without a merge commit",
+      "correctOption": "Universal Serial Bus",
+      "points": 5,
+      "order": 54
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:56",
+      "text": "What does SaaS stand for in cloud computing?",
+      "options": [
+        "Storage as a System",
+        "Software as a Service",
+        "Security as a Software",
+        "System as a Service"
+      ],
+      "correctOption": "Software as a Service",
+      "points": 10,
+      "order": 55
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:57",
+      "text": "Which key is used to verify a digital signature created using a sender's private key?",
+      "options": [
+        "Sender's public key",
+        "Receiver's private key",
+        "Sender's password",
+        "Receiver's public key"
+      ],
+      "correctOption": "Sender's public key",
       "points": 15,
-      "order": 1010
+      "order": 56
     },
     {
-      "id": "seed:tech-quiz-arena:question:1012",
-      "text": "What is the result of [x * 2 for x in range(3)] in Python?",
+      "id": "seed:tech-quiz-arena:question:58",
+      "text": "Which Linux command creates a new directory?",
       "options": [
-        "[0, 2, 4]",
-        "[1, 2, 3]",
-        "[0, 1, 2]",
-        "[2, 4, 6]"
+        "rmdir",
+        "mkdir",
+        "ls",
+        "pwd"
       ],
-      "correctOption": "[0, 2, 4]",
+      "correctOption": "mkdir",
+      "points": 5,
+      "order": 57
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:59",
+      "text": "Which file extension is commonly associated with comma-separated data?",
+      "options": [
+        ".exe",
+        ".csv",
+        ".jpg",
+        ".mp3"
+      ],
+      "correctOption": ".csv",
+      "points": 5,
+      "order": 58
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:60",
+      "text": "What does URL stand for?",
+      "options": [
+        "Universal Resource Link",
+        "Uniform Resource Locator",
+        "Unified Reference Location",
+        "Universal Routing Language"
+      ],
+      "correctOption": "Uniform Resource Locator",
+      "points": 10,
+      "order": 59
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:61",
+      "text": "In machine learning, what does precision measure?",
+      "options": [
+        "The percentage of all actual positives detected",
+        "The proportion of predicted positives that are actually positive",
+        "The total number of training samples",
+        "The speed at which a model learns"
+      ],
+      "correctOption": "The proportion of predicted positives that are actually positive",
       "points": 15,
-      "order": 1011
+      "order": 60
     },
     {
-      "id": "seed:tech-quiz-arena:question:1013",
-      "text": "Which HTTP status code means a resource was created?",
+      "id": "seed:tech-quiz-arena:question:63",
+      "text": "What is a zero-day vulnerability?",
       "options": [
-        "200",
-        "201",
-        "204",
-        "301"
+        "A vulnerability that has already been permanently fixed",
+        "A security flaw exploited before a patch is available",
+        "A virus that activates after 30 days",
+        "A vulnerability found only in outdated hardware"
       ],
-      "correctOption": "201",
+      "correctOption": "A security flaw exploited before a patch is available",
       "points": 15,
-      "order": 1012
+      "order": 62
     },
     {
-      "id": "seed:tech-quiz-arena:question:1014",
-      "text": "Which of these is a NoSQL database?",
+      "id": "seed:tech-quiz-arena:question:64",
+      "text": "Which interface is commonly used to transmit digital video and audio to a display?",
       "options": [
-        "PostgreSQL",
-        "MongoDB",
-        "MySQL",
-        "SQLite"
+        "VGA",
+        "PS/2",
+        "HDMI",
+        "RJ45"
       ],
-      "correctOption": "MongoDB",
+      "correctOption": "HDMI",
+      "points": 10,
+      "order": 63
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:65",
+      "text": "What does GUI stand for?",
+      "options": [
+        "General User Internet",
+        "Graphical User Interface",
+        "Global Utility Integration",
+        "Graphical Universal Input"
+      ],
+      "correctOption": "Graphical User Interface",
+      "points": 5,
+      "order": 64
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:66",
+      "text": "What is the primary purpose of a Content Delivery Network (CDN)?",
+      "options": [
+        "To create programming languages",
+        "To distribute content through geographically distributed servers for faster delivery",
+        "To replace a computer's operating system",
+        "To generate encryption keys"
+      ],
+      "correctOption": "To distribute content through geographically distributed servers for faster delivery",
       "points": 15,
-      "order": 1013
+      "order": 65
     },
     {
-      "id": "seed:tech-quiz-arena:question:1015",
-      "text": "What language feature does async/await build on in JavaScript?",
+      "id": "seed:tech-quiz-arena:question:67",
+      "text": "Which Linux command displays the first lines of a text file?",
       "options": [
-        "Promises",
-        "Prototypes",
-        "Generators only",
-        "Web workers"
+        "tail",
+        "head",
+        "less",
+        "sort"
       ],
-      "correctOption": "Promises",
+      "correctOption": "head",
+      "points": 10,
+      "order": 66
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:68",
+      "text": "What is the primary purpose of Generative AI?",
+      "options": [
+        "To generate new content such as text, images or audio",
+        "To physically repair computers",
+        "To increase internet connection speed",
+        "To replace computer memory"
+      ],
+      "correctOption": "To generate new content such as text, images or audio",
+      "points": 5,
+      "order": 67
+    },
+    {
+      "id": "seed:tech-quiz-arena:question:69",
+      "text": "What happens in a Cross-Site Scripting (XSS) attack?",
+      "options": [
+        "An attacker physically damages a server",
+        "Malicious scripts are injected into web content and executed in a victim's browser",
+        "A network cable is disconnected remotely",
+        "A database automatically encrypts its records"
+      ],
+      "correctOption": "Malicious scripts are injected into web content and executed in a victim's browser",
       "points": 15,
-      "order": 1014
+      "order": 68
     },
     {
-      "id": "seed:tech-quiz-arena:question:1016",
-      "text": "What is the main benefit of TypeScript?",
+      "id": "seed:tech-quiz-arena:question:71",
+      "text": "What does POST stand for during the computer startup process?",
       "options": [
-        "Static typing",
-        "Smaller bundle size",
-        "Built-in database",
-        "Automatic deployment"
+        "Power-On Self-Test",
+        "Program Operating System Transfer",
+        "Primary Output System Test",
+        "Power Operating Software Tool"
       ],
-      "correctOption": "Static typing",
+      "correctOption": "Power-On Self-Test",
       "points": 15,
-      "order": 1015
+      "order": 70
     },
     {
-      "id": "seed:tech-quiz-arena:question:1017",
-      "text": "In Git, what does HEAD usually point to?",
+      "id": "seed:tech-quiz-arena:question:72",
+      "text": "In computer networking, what does bandwidth represent?",
       "options": [
-        "The current branch tip",
-        "The remote server",
-        "The first commit",
-        "The stash"
+        "The physical length of a network cable",
+        "The maximum data transfer capacity of a connection per unit of time",
+        "The number of websites stored on a server",
+        "The distance between two routers"
       ],
-      "correctOption": "The current branch tip",
+      "correctOption": "The maximum data transfer capacity of a connection per unit of time",
       "points": 15,
-      "order": 1016
-    },
-    {
-      "id": "seed:tech-quiz-arena:question:1018",
-      "text": "Which SQL keyword filters grouped rows?",
-      "options": [
-        "WHERE",
-        "HAVING",
-        "ORDER BY",
-        "LIMIT"
-      ],
-      "correctOption": "HAVING",
-      "points": 15,
-      "order": 1017
-    },
-    {
-      "id": "seed:tech-quiz-arena:question:2001",
-      "text": "What is the average lookup complexity of a hash map?",
-      "options": [
-        "O(1)",
-        "O(log n)",
-        "O(n)",
-        "O(n²)"
-      ],
-      "correctOption": "O(1)",
-      "points": 20,
-      "order": 2000
-    },
-    {
-      "id": "seed:tech-quiz-arena:question:2002",
-      "text": "Which normal form removes partial dependencies on a composite key?",
-      "options": [
-        "1NF",
-        "2NF",
-        "3NF",
-        "BCNF"
-      ],
-      "correctOption": "2NF",
-      "points": 20,
-      "order": 2001
-    },
-    {
-      "id": "seed:tech-quiz-arena:question:2003",
-      "text": "According to the CAP theorem, what must a distributed system trade off during a network partition?",
-      "options": [
-        "Consistency or availability",
-        "Storage or memory",
-        "Encryption or compression",
-        "Reads or writes"
-      ],
-      "correctOption": "Consistency or availability",
-      "points": 20,
-      "order": 2002
-    },
-    {
-      "id": "seed:tech-quiz-arena:question:2004",
-      "text": "What is the main purpose of a JWT signature?",
-      "options": [
-        "Verify integrity and authenticity",
-        "Compress the payload",
-        "Encrypt the header",
-        "Store the user password"
-      ],
-      "correctOption": "Verify integrity and authenticity",
-      "points": 20,
-      "order": 2003
-    },
-    {
-      "id": "seed:tech-quiz-arena:question:2005",
-      "text": "Which ACID property prevents transactions from observing each other's partial work?",
-      "options": [
-        "Atomicity",
-        "Consistency",
-        "Isolation",
-        "Durability"
-      ],
-      "correctOption": "Isolation",
-      "points": 20,
-      "order": 2004
-    },
-    {
-      "id": "seed:tech-quiz-arena:question:2006",
-      "text": "What is the main benefit of HTTP/2 multiplexing?",
-      "options": [
-        "Multiple streams over one connection",
-        "Smaller IP addresses",
-        "Password-free login",
-        "Automatic caching"
-      ],
-      "correctOption": "Multiple streams over one connection",
-      "points": 20,
-      "order": 2005
-    },
-    {
-      "id": "seed:tech-quiz-arena:question:2007",
-      "text": "What is a race condition?",
-      "options": [
-        "An outcome that depends on timing and interleaving",
-        "A compile-time type error",
-        "A database backup",
-        "A network protocol"
-      ],
-      "correctOption": "An outcome that depends on timing and interleaving",
-      "points": 20,
-      "order": 2006
-    },
-    {
-      "id": "seed:tech-quiz-arena:question:2008",
-      "text": "Which condition is required for a deadlock?",
-      "options": [
-        "Circular wait",
-        "Read-only access",
-        "Single-threaded execution",
-        "Stateless services"
-      ],
-      "correctOption": "Circular wait",
-      "points": 20,
-      "order": 2007
-    },
-    {
-      "id": "seed:tech-quiz-arena:question:2009",
-      "text": "What is the difference between a Docker image and a container?",
-      "options": [
-        "An image is a template; a container is a running instance",
-        "A container is a template; an image is a running instance",
-        "They are identical",
-        "An image only stores logs"
-      ],
-      "correctOption": "An image is a template; a container is a running instance",
-      "points": 20,
-      "order": 2008
-    },
-    {
-      "id": "seed:tech-quiz-arena:question:2010",
-      "text": "What does git rebase do?",
-      "options": [
-        "Replays commits onto a new base",
-        "Merges without changing history",
-        "Deletes the remote branch",
-        "Creates a database index"
-      ],
-      "correctOption": "Replays commits onto a new base",
-      "points": 20,
-      "order": 2009
-    },
-    {
-      "id": "seed:tech-quiz-arena:question:2011",
-      "text": "How does HTTP PATCH differ from PUT?",
-      "options": [
-        "PATCH applies a partial update",
-        "PUT replaces the whole resource",
-        "PUT is never idempotent",
-        "PUT only updates headers"
-      ],
-      "correctOption": "PATCH applies a partial update",
-      "points": 20,
-      "order": 2010
-    },
-    {
-      "id": "seed:tech-quiz-arena:question:2012",
-      "text": "Why encrypt with the recipient's public key?",
-      "options": [
-        "To keep the message confidential to the recipient",
-        "To let anyone decrypt it",
-        "To speed up delivery",
-        "To avoid signing"
-      ],
-      "correctOption": "To keep the message confidential to the recipient",
-      "points": 20,
-      "order": 2011
-    },
-    {
-      "id": "seed:tech-quiz-arena:question:2013",
-      "text": "What is the lookup complexity of a balanced B-tree index?",
-      "options": [
-        "O(1)",
-        "O(log n)",
-        "O(n)",
-        "O(n log n)"
-      ],
-      "correctOption": "O(log n)",
-      "points": 20,
-      "order": 2012
-    },
-    {
-      "id": "seed:tech-quiz-arena:question:2014",
-      "text": "What is an OAuth 2.0 access token used for?",
-      "options": [
-        "Authorizing API access",
-        "Storing passwords",
-        "Encrypting disks",
-        "Naming database tables"
-      ],
-      "correctOption": "Authorizing API access",
-      "points": 20,
-      "order": 2013
-    },
-    {
-      "id": "seed:tech-quiz-arena:question:2015",
-      "text": "Which practice best prevents SQL injection?",
-      "options": [
-        "Parameterized queries",
-        "String concatenation",
-        "Hiding error messages",
-        "Using shorter table names"
-      ],
-      "correctOption": "Parameterized queries",
-      "points": 20,
-      "order": 2014
-    },
-    {
-      "id": "seed:tech-quiz-arena:question:2016",
-      "text": "What does eventual consistency mean?",
-      "options": [
-        "Replicas converge over time",
-        "Writes are never replicated",
-        "Every read is always latest",
-        "The database never changes"
-      ],
-      "correctOption": "Replicas converge over time",
-      "points": 20,
-      "order": 2015
-    },
-    {
-      "id": "seed:tech-quiz-arena:question:2017",
-      "text": "Why does a load balancer run health checks?",
-      "options": [
-        "To route traffic only to healthy instances",
-        "To encrypt traffic",
-        "To resize the database",
-        "To create backups"
-      ],
-      "correctOption": "To route traffic only to healthy instances",
-      "points": 20,
-      "order": 2016
-    },
-    {
-      "id": "seed:tech-quiz-arena:question:2018",
-      "text": "Which is a characteristic of a good unit test?",
-      "options": [
-        "It isolates a small unit and runs fast",
-        "It requires the production database",
-        "It tests the entire system at once",
-        "It depends on the current time"
-      ],
-      "correctOption": "It isolates a small unit and runs fast",
-      "points": 20,
-      "order": 2017
+      "order": 71
     }
   ]
 }
