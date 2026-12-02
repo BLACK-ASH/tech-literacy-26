@@ -247,7 +247,7 @@ export function TypingClient({ sessionId }: { sessionId: string }) {
           </ul>
         </Card>
       )}
-      <FinishArena sessionId={sessionId} ready={finished} remaining={rounds.length - roundResults.length} />
+      <FinishArena sessionId={sessionId} ready={finished} remaining={rounds.length - roundResults.length} autoFinish />
     </div>
   );
 }

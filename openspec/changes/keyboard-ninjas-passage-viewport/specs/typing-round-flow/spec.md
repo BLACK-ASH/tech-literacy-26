@@ -23,7 +23,21 @@ The typing arena SHALL submit the active round and advance to the next round as 
 #### Scenario: Final round ends
 
 - **WHEN** the player completes the last round
-- **THEN** the arena shows the final summary instead of another round
+- **THEN** the round is submitted and the arena sends its final submission automatically
+
+### Requirement: Arena finalizes after the last round
+
+The typing arena SHALL send the arena's final submission automatically once the last round's attempt is recorded, without requiring the player to click a separate control.
+
+#### Scenario: Final submission succeeds
+
+- **WHEN** the last round is submitted successfully and the arena completion check passes
+- **THEN** the final submission is sent and the participant leaves the arena
+
+#### Scenario: Arena work is still missing
+
+- **WHEN** the automatic final submission is attempted before all required arena work is recorded
+- **THEN** the arena reports the missing work and leaves participation unchanged
 
 ### Requirement: Errors affect accuracy, not progression
 

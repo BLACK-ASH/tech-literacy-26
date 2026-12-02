@@ -13,6 +13,7 @@
 - Reveal later text automatically as earlier text is completed.
 - Preserve the full passage text for assistive technology and exact-match scoring.
 - Advance automatically when the player reaches the end of the passage, including imperfect typing.
+- Finalize the arena automatically after the last round is recorded, without a separate click.
 
 **Non-Goals:**
 
@@ -46,6 +47,18 @@ Alternative considered: keep exact-match submission and add a visible "Submit ro
 
 Alternative considered: submit only when the caret reaches the final rendered character. Rejected because the rendered text is the same passage and the length check is simpler and testable without layout.
 
+### Auto-finish in the shared control, opt-in for typing
+
+After the last round submits, set the summary to finished. Pass `autoFinish` to the shared `FinishArena` control so it invokes the existing final-submit action once when `ready` becomes true; the effect is guarded by a ref so it runs once and a manual click still works if the automatic attempt fails. Only the typing client opts in, because code and quiz clients keep their explicit final action.
+
+Alternative considered: call `/finish` directly from `TypingClient`. Rejected because `FinishArena` already owns draft flushing, error display, and navigation; duplicating that logic would let the two paths drift.
+
+Alternative considered: auto-finish every arena. Rejected because code and quiz have a deliberate review-before-submit step; the typing arena has nothing left to review after the last passage.
+
+### Keep the final summary in the flow
+
+The typing client still renders the per-round summary when the last round completes; the automatic final submission uses the same `FinishArena` control, so the summary may be visible briefly before navigation. No new summary screen or timer is added.
+
 ## Risks / Trade-offs
 
 - [Initial render has no measured caret] → The effect is keyed on `typed`/`index`; a fresh round is already at scroll `0`, and a restored draft changes `typed`, which triggers the follow.
@@ -54,13 +67,16 @@ Alternative considered: submit only when the caret reaches the final rendered ch
 - [Measuring uses layout] → Run the follow in an effect after paint; no server-side layout dependency.
 - [Length-based advancement submits a typo the player meant to fix] → The player can backspace before reaching the end; after the end, the error is recorded in accuracy rather than trapping the round.
 - [Extra keystrokes at the end could leak into the next round] → Submission resets `typed` and advances the index; input is a controlled value.
+- [Automatic final submission could navigate before the summary is read] → The summary is rendered as soon as the last round resolves and the finish request runs in the same flow; the participant's recorded attempt is never lost. A manual Final Submit remains as the fallback if the automatic request fails.
+- [Automatic final submission could race the last attempt write] → The round submit awaits the `201` response before the client sets `finished`; the finish effect runs only after that state renders.
 
 ## Migration Plan
 
 1. Add the pure viewport helper and its tests.
 2. Wrap the passage and wire the follow effect.
 3. Change completion to a length check and update its tests.
-4. Run focused tests, the full suite, lint, typecheck, and build.
+4. Auto-finish the typing arena after the last round and update the source tests.
+5. Run focused tests, the full suite, lint, typecheck, and build.
 
 No schema or data migration. Rollback is reverting the component, helpers, and tests.
 

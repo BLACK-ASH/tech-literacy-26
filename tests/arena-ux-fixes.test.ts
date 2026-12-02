@@ -29,6 +29,15 @@ test("final submit is the shared finish label", () => {
   assert.doesNotMatch(finish, /Finish Arena/);
 });
 
+test("typing arena auto-finishes after the final round", () => {
+  const client = source("components/typing-client.tsx");
+  const finish = source("components/finish-arena.tsx");
+  assert.match(client, /autoFinish/);
+  assert.match(finish, /autoFinish/);
+  assert.match(finish, /autoStartedRef/);
+  assert.match(finish, /void finish\(\)/);
+});
+
 test("arena pages pass an initial timer value to their clients", () => {
   for (const page of [
     "app/arena/[sessionId]/page.tsx",
