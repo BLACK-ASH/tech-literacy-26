@@ -89,4 +89,6 @@ test("typing client advances, summarizes, and keeps per-passage drafts", () => {
   assert.match(client, /roundResults\.map\(/);
   assert.match(client, /scope: `typing:\$\{passageId\}`/);
   assert.match(client, /draft\?scope=\$\{encodeURIComponent\(`typing:\$\{passageId\}`\)\}/);
+  assert.match(client, /const target = rounds\[index\]\?\.text \?\? ""/);
+  assert.match(client, /data\.data\.typedText\.length < target\.length/);
 });

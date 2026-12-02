@@ -89,12 +89,15 @@ export function TypingClient({ sessionId }: { sessionId: string }) {
     restored.current = "";
     userEditedRef.current = false;
     const passageId = rounds[index]?.id;
+    const target = rounds[index]?.text ?? "";
     if (!passageId || rounds.length !== 3) return;
     fetch(`/api/arena/${sessionId}/draft?scope=${encodeURIComponent(`typing:${passageId}`)}`)
       .then((r) => r.json())
       .then((data) => {
         if (cancelled || userEditedRef.current) return;
-        if (typeof data.data?.typedText === "string") setTyped(data.data.typedText);
+        if (typeof data.data?.typedText === "string" && data.data.typedText.length < target.length) {
+          setTyped(data.data.typedText);
+        }
       })
       .catch(() => undefined)
       .finally(() => { if (!cancelled) restored.current = passageId; });

@@ -44,6 +44,14 @@ test("event details content covers every canonical slug with ordered sections", 
   }
 });
 
+test("keyboard ninjas rules state the implemented tie-break", async () => {
+  const { eventDetailsContent } = await import("../lib/event-details-content");
+  const text = JSON.stringify(eventDetailsContent["keyboard-ninjas"]);
+
+  assert.match(text, /earlier completion/i);
+  assert.doesNotMatch(text, /higher accuracy used as a tie-breaker/i);
+});
+
 test("event details content has no placeholders or invented fixed scoring values", async () => {
   const { eventDetailsContent } = await import("../lib/event-details-content");
   const text = JSON.stringify(eventDetailsContent);

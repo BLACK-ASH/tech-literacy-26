@@ -224,7 +224,7 @@ export const eventDetailsContent: Record<string, EventDetailContentSection[]> = 
         "The event records Words per minute (WPM), typing accuracy, the number of incorrect characters, and passage completion and progress.",
         "The effective typing score is calculated as: Effective WPM = WPM × (Accuracy ÷ 100).",
         "The displayed result is rounded to the nearest whole number.",
-        "Participants are ranked by effective WPM, with higher accuracy used as a tie-breaker if required.",
+        "Participants are ranked by effective WPM, with earlier completion used as a tie-breaker if required.",
       ],
     },
     {

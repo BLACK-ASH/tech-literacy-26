@@ -130,7 +130,7 @@ test("quiz progress counts every finalized attempt against the QuizQuestion deno
   assert.deepEqual(out.progress, { completed: 2, total: 3 });
 });
 
-test("typing progress uses passages and never adds to the provisional score", () => {
+test("typing progress counts submitted passages and never adds to the provisional score", () => {
   const out = computeParticipantAggregate({
     eventSlug: "keyboard-ninjas",
     sessionStatus: "live",
@@ -147,7 +147,7 @@ test("typing progress uses passages and never adds to the provisional score", ()
     results: [],
   });
   assert.equal(out.score, 0);
-  assert.deepEqual(out.progress, { completed: 1, total: 4 }, "distinct completed passages, one denominator");
+  assert.deepEqual(out.progress, { completed: 2, total: 4 }, "distinct submitted passages, one denominator");
 });
 
 test("offline events report zero progress", () => {

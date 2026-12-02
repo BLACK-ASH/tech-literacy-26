@@ -273,9 +273,7 @@ export function computeParticipantAggregate(inputs: AggregateInputs): AggregateR
       submissions.filter((s) => s.completedAt !== null).map((s) => s.challengeId),
     ).size,
     quizAttempts: finalized.length,
-    completedPassages: new Set(
-      typingAttempts.filter((t) => t.passageCompleted).map((t) => t.passageId),
-    ).size,
+    completedPassages: new Set(typingAttempts.map((t) => t.passageId)).size,
     challengeIds,
     quizQuestionCount,
     typingPassageCount,
