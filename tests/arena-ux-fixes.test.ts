@@ -47,11 +47,13 @@ test("arena client memoizes challenges and guards late draft restores", () => {
   assert.doesNotMatch(client, /\[sessionId, selectedId, challenges\]/);
 });
 
-test("typing completion helper requires an exact match", async () => {
+test("typing completion helper advances after the full passage length is typed", async () => {
   const loaded = await import("../lib/typing-complete").catch(() => null);
   assert.ok(loaded);
   assert.equal(loaded.isTypingComplete("abc", "abc"), true);
   assert.equal(loaded.isTypingComplete("ab", "abc"), false);
+  assert.equal(loaded.isTypingComplete("abx", "abc"), true);
+  assert.equal(loaded.isTypingComplete("abcd", "abc"), true);
 });
 
 test("result detail pages show a derived score breakdown", async () => {
@@ -103,7 +105,7 @@ test("quiz client shows one question at a time with a numbered sidebar", () => {
   assert.doesNotMatch(client, /currentRound\.map/);
 });
 
-test("typing client is keyboard-only, centered, and auto-submits an exact passage", () => {
+test("typing client is keyboard-only, centered, and auto-submits at full passage length", () => {
   const client = source("components/typing-client.tsx");
   assert.doesNotMatch(client, /<textarea/);
   assert.match(client, /<input/);
@@ -114,6 +116,7 @@ test("typing client is keyboard-only, centered, and auto-submits an exact passag
   assert.match(client, /text-2xl/);
   assert.doesNotMatch(client, /Submit Round/);
   assert.match(client, /isTypingComplete\(value, target\)/);
+  assert.match(client, /passageCompleted: typedText === passage\.text/);
 });
 
 test("control room combines all participant buckets sorted by score", async () => {
