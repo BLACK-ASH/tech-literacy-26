@@ -6,6 +6,7 @@ import { registerDraftFlush } from "./session-guard";
 import { computeTypingMetrics } from "@/lib/typing";
 import { firstTypingRounds, typingStates, type TypingCharState } from "@/lib/typing-rounds";
 import { isTypingComplete } from "@/lib/typing-complete";
+import { nextPassageScrollTop } from "@/lib/typing-viewport";
 import { FinishArena } from "./finish-arena";
 
 type Passage = { id: string; text: string; order: number };
@@ -40,8 +41,23 @@ export function TypingClient({ sessionId }: { sessionId: string }) {
   const userEditedRef = useRef(false);
   const live = useRef({ typed, index });
   const restored = useRef("");
+  const passageRef = useRef<HTMLDivElement>(null);
+  const currentCharRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => { live.current = { typed, index }; }, [typed, index]);
+
+  useEffect(() => {
+    const container = passageRef.current;
+    const caret = currentCharRef.current;
+    if (!container || !caret || !container.clientHeight) return;
+    const containerRect = container.getBoundingClientRect();
+    const caretRect = caret.getBoundingClientRect();
+    container.scrollTop = nextPassageScrollTop(
+      caretRect.top - containerRect.top,
+      container.clientHeight,
+      container.scrollTop,
+    );
+  }, [typed, index, rounds]);
 
   useEffect(() => {
     let cancelled = false;
@@ -183,16 +199,22 @@ export function TypingClient({ sessionId }: { sessionId: string }) {
       <h1 className="app-stage__title">Keyboard Ninjas</h1>
       <Card className="app-stage__panel mt-8 select-none overflow-hidden pointer-events-none">
         <p className="app-stage__eyebrow">Round {index + 1} of {rounds.length}</p>
-        <p
-          className="mt-6 break-words whitespace-normal text-center font-mono text-2xl leading-relaxed md:text-4xl"
-          aria-label="Passage to type"
-        >
-          {passage.text.split("").map((character, position) => (
-            <span key={`${passage.id}-${position}`} className={stateClass(states[position])}>
-              {character}
-            </span>
-          ))}
-        </p>
+        <div ref={passageRef} className="relative mt-6 max-h-[45vh] overflow-hidden">
+          <p
+            className="break-words whitespace-normal text-center font-mono text-2xl leading-relaxed md:text-4xl"
+            aria-label="Passage to type"
+          >
+            {passage.text.split("").map((character, position) => (
+              <span
+                key={`${passage.id}-${position}`}
+                ref={position === Math.min(typed.length, passage.text.length - 1) ? currentCharRef : undefined}
+                className={stateClass(states[position])}
+              >
+                {character}
+              </span>
+            ))}
+          </p>
+        </div>
         <p className="app-stage__eyebrow mt-8 text-center" aria-live="polite">
           {(elapsedMs / 1000).toFixed(1)}s · WPM {metrics.wpm.toFixed(1)} · Accuracy {metrics.accuracy.toFixed(1)}%
         </p>
