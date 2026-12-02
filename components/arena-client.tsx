@@ -109,6 +109,15 @@ export function ArenaClient({
     if (!code.trim()) setCode(initialCode(challenge, nextLanguage));
   }
 
+  function resetCode() {
+    if (!challenge) return;
+    if (!window.confirm("Reset to the challenge template? Your current code will be replaced.")) return;
+    userEditedRef.current = true;
+    setCode(initialCode(challenge, language));
+    setOutput("");
+    setResult(null);
+  }
+
   const activeRound = challenge ? roundOf(challenge.order) : 1;
   const roundChallenges = rounds[activeRound - 1] ?? [];
   const completedInRound = roundChallenges.filter((item) => completed.has(item.id)).length;
@@ -211,6 +220,9 @@ export function ArenaClient({
         </Button>
         <Button onClick={submitCode} disabled={running || submitting}>
           {submitting ? "Submitting..." : "Submit"}
+        </Button>
+        <Button onClick={resetCode} disabled={running || submitting || !challenge} title="Restore the challenge template">
+          Reset
         </Button>
       </div>
 
