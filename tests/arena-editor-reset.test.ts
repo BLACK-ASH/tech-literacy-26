@@ -9,7 +9,12 @@ function source(rel: string) {
 test("code arena editor resets to the selected challenge template", () => {
   const client = source("components/arena-client.tsx");
   assert.match(client, /function resetCode\(\)/);
-  assert.match(client, /window\.confirm/);
+  assert.doesNotMatch(client, /window\.confirm/);
+  assert.match(client, /<dialog/);
+  assert.match(client, /ref=\{resetDialogRef\}/);
+  assert.match(client, /resetDialogRef\.current\?\.showModal\(\)/);
+  assert.match(client, /function confirmReset\(\)/);
+  assert.match(client, /onClick=\{confirmReset\}/);
   assert.match(client, /setCode\(initialCode\(challenge, language\)\)/);
   assert.match(client, /setOutput\(""\)/);
   assert.match(client, /setResult\(null\)/);

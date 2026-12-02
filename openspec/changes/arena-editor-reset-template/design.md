@@ -27,11 +27,11 @@ Add a `Reset` button beside Run and Submit. The shared component already owns th
 
 Alternative considered: a separate reset button per event page. Rejected because both events render the same `ArenaClient`; duplicating it would drift.
 
-### Restore the current language's template, with confirmation
+### Restore the current language's template, with an in-app dialog
 
-Use the existing `initialCode(challenge, language)` helper, so Code Rush gets `starterCode` and Bug Hunt gets `faultyCode` for whichever language is selected. Ask for confirmation before replacing the code because the reset overwrites the saved draft through the existing autosave.
+Use the existing `initialCode(challenge, language)` helper, so Code Rush gets `starterCode` and Bug Hunt gets `faultyCode` for whichever language is selected. Ask for confirmation in a native `<dialog>` opened with `showModal()` before replacing the code because the reset overwrites the saved draft through the existing autosave. The native element gives modal focus handling, Escape-to-dismiss, and a backdrop without adding a dependency.
 
-Alternative considered: reset to an empty editor. Rejected because the feature exists to recover the template, and the template is the intended starting point.
+Alternatives considered: `window.confirm` was rejected because the browser-native prompt blocks and interferes with the arena UI. Reset to an empty editor was rejected because the feature exists to recover the template, and the template is the intended starting point.
 
 ### Clear output and result
 

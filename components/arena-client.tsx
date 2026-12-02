@@ -57,6 +57,7 @@ export function ArenaClient({
   const [completed, setCompleted] = useState<Set<string>>(() => new Set(completedChallengeIds));
   const live = useRef({ code, language, selectedId });
   const restored = useRef("");
+  const resetDialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => { live.current = { code, language, selectedId }; }, [code, language, selectedId]);
 
@@ -111,11 +112,16 @@ export function ArenaClient({
 
   function resetCode() {
     if (!challenge) return;
-    if (!window.confirm("Reset to the challenge template? Your current code will be replaced.")) return;
+    resetDialogRef.current?.showModal();
+  }
+
+  function confirmReset() {
+    if (!challenge) return;
     userEditedRef.current = true;
     setCode(initialCode(challenge, language));
     setOutput("");
     setResult(null);
+    resetDialogRef.current?.close();
   }
 
   const activeRound = challenge ? roundOf(challenge.order) : 1;
@@ -263,6 +269,30 @@ export function ArenaClient({
       </div>
 
       <FinishArena sessionId={sessionId} ready={remaining === 0} remaining={remaining} />
+
+      <dialog
+        ref={resetDialogRef}
+        aria-labelledby="reset-dialog-title"
+        aria-describedby="reset-dialog-description"
+        className="m-auto w-[min(90vw,28rem)] rounded-lg border border-white/10 bg-background-secondary p-6 text-text-primary shadow-2xl backdrop:bg-black/70"
+      >
+        <h2 id="reset-dialog-title" className="text-lg font-semibold">Reset to template?</h2>
+        <p id="reset-dialog-description" className="mt-2 text-sm text-text-secondary">
+          Your current code will be replaced with the challenge template for the selected language.
+        </p>
+        <div className="mt-5 flex justify-end gap-3">
+          <button
+            type="button"
+            onClick={() => resetDialogRef.current?.close()}
+            className="rounded-md border border-white/15 px-4 py-2 text-sm font-medium text-text-secondary transition hover:text-text-primary"
+          >
+            Cancel
+          </button>
+          <Button type="button" onClick={confirmReset}>
+            Reset
+          </Button>
+        </div>
+      </dialog>
     </div>
   );
 }
