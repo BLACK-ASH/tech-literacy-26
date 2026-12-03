@@ -19,7 +19,7 @@ test("home content uses the approved copy and navigation destinations", () => {
   assert.equal(TAGLINE, "EXPLORE. BUILD. COMPETE.");
   assert.deepEqual(
     NAV_LINKS.map((link) => link.href),
-    ["/", "/events", "/schedule", "/results"],
+    ["/", "/events", "/schedule", "/results", "/about", "/contact"],
   );
 });
 

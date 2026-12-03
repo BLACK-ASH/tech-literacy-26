@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useRef } from "react";
 import gsap from "gsap";
 import { BugHuntArt } from "@/components/public/event-art/bug-hunt-art";
-import { EventRegistration } from "@/components/event-registration";
 import { useScopedMotion } from "@/components/public/motion/use-scoped-motion";
 import { eventAccentStyle, getEventDesign } from "@/lib/event-design";
 import { formatDuration } from "@/lib/home-content";
@@ -12,11 +11,12 @@ import type { EventDetailData } from "@/lib/event-page-data";
 import { EventFact } from "./event-fact";
 import { EventDetailSections } from "./event-detail-sections";
 import { EventRoster } from "./event-roster";
+import { ArchiveNotice } from "./archive-notice";
 import { eventDetailsContent } from "@/lib/event-details-content";
 
 export function BugHuntDetail({ data }: { data: EventDetailData }) {
   const rootRef = useRef<HTMLElement>(null);
-  const { event, authenticated, registered, announcements, registeredPlayers } = data;
+  const { event, announcements, registeredPlayers } = data;
   const design = getEventDesign("bug-hunt")!;
 
   useScopedMotion(rootRef, (media, root) => {
@@ -58,15 +58,7 @@ export function BugHuntDetail({ data }: { data: EventDetailData }) {
           <EventFact label="Mode" value={event.mode} />
         </div>
         <EventDetailSections sections={eventDetailsContent[event.slug] ?? []} />
-        <section className="detail-panel detail-panel--actions">
-          <h2>Join the investigation</h2>
-          <p className="detail-state">{event.registrationOpen ? "CASE OPEN" : "CASE CLOSED"}</p>
-          {authenticated ? (
-            <EventRegistration eventId={event.id} registered={registered} />
-          ) : (
-            <Link href="/login" className="detail-action">Login to register</Link>
-          )}
-        </section>
+        <ArchiveNotice />
         <EventRoster players={registeredPlayers} />
       </div>
 

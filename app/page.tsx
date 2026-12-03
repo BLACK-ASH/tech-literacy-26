@@ -1,4 +1,4 @@
-import { prisma } from "@/lib/db";
+import { ARCHIVED_EVENTS } from "@/data";
 import { HomeHero } from "@/components/public/home-hero";
 import { HomeIntro } from "@/components/public/home-intro";
 import { CodeRushSection } from "@/components/public/home-sections/code-rush-section";
@@ -13,13 +13,8 @@ import { HomeSchedule } from "@/components/public/home-schedule";
 import { HomeFinalCta } from "@/components/public/home-final-cta";
 import { HomeFooter } from "@/components/public/home-footer";
 
-export const dynamic = "force-dynamic";
-
-export default async function HomePage() {
-  const events = await prisma.event
-    .findMany({ where: { published: true }, orderBy: { createdAt: "asc" } })
-    .catch(() => []);
-
+export default function HomePage() {
+  const events = ARCHIVED_EVENTS.filter((event) => event.published);
   const bySlug = new Map(events.map((event) => [event.slug, event]));
 
   return (

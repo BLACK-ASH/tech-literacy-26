@@ -1,35 +1,21 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import gsap from "gsap";
-import { authClient } from "@/lib/auth-client";
 import { NAV_LINKS } from "@/lib/home-content";
 
-type NavOverlayProps = {
-  authHref: string;
-  authLabel: string;
-  secondaryHref?: string;
-  secondaryLabel?: string;
-  isAdmin?: boolean;
-};
+const ARCHIVE_LINKS = [
+  { label: "Dashboard snapshot", href: "/dashboard" },
+  { label: "Admin snapshot", href: "/admin" },
+  { label: "Login design", href: "/login" },
+];
 
-export function NavOverlay({ authHref, authLabel, secondaryHref, secondaryLabel, isAdmin = false }: NavOverlayProps) {
+export function NavOverlay() {
   const [open, setOpen] = useState(false);
   const overlayRef = useRef<HTMLDivElement>(null);
   const linksRef = useRef<HTMLDivElement>(null);
   const controlsId = useId();
-  const router = useRouter();
-  const signedIn = authLabel !== "Login";
-  const showPlayerArena = signedIn && !isAdmin;
-
-  async function handleSignOut() {
-    await authClient.signOut();
-    setOpen(false);
-    router.push("/");
-    router.refresh();
-  }
 
   useEffect(() => {
     const overlay = overlayRef.current;
@@ -70,12 +56,7 @@ export function NavOverlay({ authHref, authLabel, secondaryHref, secondaryLabel,
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [open]);
 
-  const overlayLinks = [
-    ...NAV_LINKS,
-    ...(showPlayerArena ? [{ label: "Arena", href: "/join" }] : []),
-    { label: authLabel, href: authHref },
-    ...(secondaryHref && secondaryLabel ? [{ label: secondaryLabel, href: secondaryHref }] : []),
-  ];
+  const overlayLinks = [...NAV_LINKS, ...ARCHIVE_LINKS];
 
   return (
     <>
@@ -84,26 +65,15 @@ export function NavOverlay({ authHref, authLabel, secondaryHref, secondaryLabel,
           <Link href="/" className="text-sm font-bold tracking-[0.18em] text-text-primary">
             TECH LITERACY DAY
           </Link>
-          <div className="flex items-center gap-3">
-            {signedIn && (
-              <button
-                type="button"
-                onClick={handleSignOut}
-                className="rounded-full border border-white/20 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-text-primary hover:border-accent-highlight hover:text-accent-highlight"
-              >
-                SIGN OUT
-              </button>
-            )}
-            <button
-              type="button"
-              aria-expanded={open}
-              aria-controls={controlsId}
-              onClick={() => setOpen(true)}
-              className="rounded-full border border-white/20 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-text-primary hover:border-accent-highlight hover:text-accent-highlight"
-            >
-              Menu
-            </button>
-          </div>
+          <button
+            type="button"
+            aria-expanded={open}
+            aria-controls={controlsId}
+            onClick={() => setOpen(true)}
+            className="rounded-full border border-white/20 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-text-primary hover:border-accent-highlight hover:text-accent-highlight"
+          >
+            Menu
+          </button>
         </nav>
       </header>
 

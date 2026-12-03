@@ -1,20 +1,38 @@
 # TECH LITERACY DAY
 
-Next.js platform for TECH LITERACY DAY events and Digital Arena.
+A permanent, read-only proof-of-work archive of TECH LITERACY DAY, built with Next.js and
+exported as a static site for Vercel.
 
-## Development
+The seven event pages, cinematic homepage, SVG artwork, GSAP motion, player dashboard snapshots,
+admin snapshots and the archived login/signup designs are preserved. Registration, authentication,
+live arena sessions, code execution and all database access have been removed.
 
-1. Copy `.env.example` to `.env` and fill values (`chmod 600 .env`).
-2. Install dependencies: `npm ci`
-3. Apply migrations: `npx prisma migrate deploy`
-4. Run dev server: `npm run dev`
-5. Build: `npm run build`
-6. Lint: `npm run lint`
+## Commands
 
-## Health
+```bash
+npm ci
+npm run dev      # development
+npm run lint
+npm test
+npm run build    # static export in out/
+npm start        # serve out/ locally
+```
 
-`GET /api/health` reports app, database and Judge0 status (503 only when the database is down).
+No runtime environment variables are required. The site is generated at build time from the typed
+constants in `data/`.
+
+## Data
+
+`data/` contains real production records converted once by `scripts/export-static-data.py`.
+The exporter reads the production PostgreSQL database without modifying it, excludes private
+fields and staff-only participation, validates relationships and counts, and writes
+`docs/static-migration-data-report.md`.
+
+The encrypted database backup stays in the gitignored `backups/` directory and is never part of the
+build or deployment.
 
 ## Deployment
 
-Self-hosted Linux with systemd, native PostgreSQL and Judge0 in Docker. See `docs/runbook.md` for install, backups, restore, session operations and the pre-event checklist. Unit and Judge0 compose templates are in `deploy/`.
+Vercel detects the Next.js app and runs `npm run build`; `next.config.ts` sets
+`output: "export"`, so the deployable artifact is the static `out/` directory. See
+`docs/static-migration-report.md` for the migration verification record.

@@ -1,12 +1,6 @@
-import { prisma } from "@/lib/db";
+import { ARCHIVED_EVENTS } from "@/data";
 import { EventsIndex } from "@/components/public/events-index";
 
-export const dynamic = "force-dynamic";
-
-export default async function EventsPage() {
-  const events = await prisma.event
-    .findMany({ where: { published: true }, orderBy: { createdAt: "asc" } })
-    .catch(() => []);
-
-  return <EventsIndex events={events} />;
+export default function EventsPage() {
+  return <EventsIndex events={ARCHIVED_EVENTS.filter((event) => event.published)} />;
 }

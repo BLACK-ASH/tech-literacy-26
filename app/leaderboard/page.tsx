@@ -1,81 +1,56 @@
 import Link from "next/link";
-import { prisma } from "@/lib/db";
-import { Card } from "@/components/ui";
+import { ARCHIVED_EVENTS, RESULTS_BY_EVENT } from "@/data";
 
-export const dynamic = "force-dynamic";
-
-export default async function LeaderboardPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ eventId?: string }>;
-}) {
-  const { eventId } = await searchParams;
-  const events = await prisma.event.findMany({
-    where: { scoringConfig: { leaderboardVisible: true } },
-    select: { id: true, name: true },
-    orderBy: { name: "asc" },
-  });
-
-  const selected = events.find((event) => event.id === eventId) || events[0];
-  let rows: { rank: number | null; playerName: string; totalScore: number; timeTakenMs: number }[] = [];
-
-  if (selected) {
-    const session = await prisma.session.findFirst({
-      where: { eventId: selected.id, status: "ended" },
-      orderBy: { endedAt: "desc" },
-      select: { id: true },
-    });
-    if (session) {
-      const results = await prisma.result.findMany({
-        where: { sessionId: session.id, status: "published" },
-        include: { participant: { include: { player: true } } },
-        orderBy: [{ rank: "asc" }, { totalScore: "desc" }],
-      });
-      rows = results.map((r) => ({
-        rank: r.rank,
-        playerName: r.participant.player.playerName,
-        totalScore: r.totalScore,
-        timeTakenMs: r.timeTakenMs,
-      }));
-    }
-  }
+export default function LeaderboardPage() {
+  const events = ARCHIVED_EVENTS.filter(
+    (event) => event.published && (RESULTS_BY_EVENT[event.id]?.length ?? 0) > 0,
+  );
 
   return (
-    <main className="mx-auto max-w-4xl px-6 py-12 space-y-6">
-      <h1 className="text-3xl font-bold">Leaderboards</h1>
-      {events.length === 0 ? (
-        <Card><p className="text-text-secondary">No leaderboards are currently visible.</p></Card>
-      ) : (
-        <>
-          <div className="flex flex-wrap gap-2">
-            {events.map((event) => (
-              <Link
-                key={event.id}
-                href={`/leaderboard?eventId=${event.id}`}
-                className={`rounded-md border px-3 py-2 text-sm ${
-                  selected?.id === event.id ? "border-accent text-text-primary" : "border-white/10 text-text-secondary"
-                }`}
-              >
+    <main className="landing-page min-h-screen">
+      <section className="landing-section">
+        <div className="mx-auto max-w-4xl">
+          <p className="text-xs font-bold uppercase tracking-[0.28em] text-accent-highlight">Archive</p>
+          <h1 className="mt-3 text-4xl font-black tracking-[-0.05em] md:text-6xl">LEADERBOARDS</h1>
+          <p className="mt-4 text-text-secondary">
+            Published final standings for every event recorded in the archive.
+          </p>
+        </div>
+      </section>
+
+      {events.map((event) => {
+        const rows = RESULTS_BY_EVENT[event.id] ?? [];
+        return (
+          <section key={event.id} className="landing-section" aria-labelledby={`lb-${event.slug}`}>
+            <div className="mx-auto max-w-4xl">
+              <h2 id={`lb-${event.slug}`} className="text-2xl font-black tracking-[-0.03em] md:text-3xl">
                 {event.name}
-              </Link>
-            ))}
-          </div>
-          {rows.length === 0 ? (
-            <Card><p className="text-text-secondary">No results for this event yet.</p></Card>
-          ) : (
-            <Card>
-              <div className="space-y-2">
-                {rows.map((row, index) => (
-                  <div key={`${row.playerName}-${index}`} className="flex items-center justify-between border-b border-white/10 py-2 text-sm last:border-0">
-                    <span className="font-medium">#{row.rank ?? "-"} {row.playerName}</span>
-                    <span className="text-text-secondary">{row.totalScore} pts · {row.timeTakenMs} ms</span>
+              </h2>
+              <div className="mt-6 divide-y divide-white/10 border-y border-white/10">
+                {rows.map((row) => (
+                  <div
+                    key={row.id}
+                    className="flex flex-wrap items-center justify-between gap-2 py-3 text-sm"
+                  >
+                    <span className="font-medium">
+                      #{row.rank} {row.playerName}
+                    </span>
+                    <span className="text-text-secondary">
+                      {row.totalScore} pts · {row.timeTakenMs === null ? "—" : `${row.timeTakenMs} ms`}
+                    </span>
                   </div>
                 ))}
               </div>
-            </Card>
-          )}
-        </>
-      )}
+              <Link
+                href={`/events/${event.slug}`}
+                className="mt-4 inline-block text-sm font-semibold text-accent-highlight"
+              >
+                Event details →
+              </Link>
+            </div>
+          </section>
+        );
+      })}
     </main>
   );
 }

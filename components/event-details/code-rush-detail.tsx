@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useRef } from "react";
 import gsap from "gsap";
 import { CodeRushArt } from "@/components/public/event-art/code-rush-art";
-import { EventRegistration } from "@/components/event-registration";
 import { useScopedMotion } from "@/components/public/motion/use-scoped-motion";
 import { eventAccentStyle, getEventDesign } from "@/lib/event-design";
 import { formatDuration } from "@/lib/home-content";
@@ -12,11 +11,12 @@ import type { EventDetailData } from "@/lib/event-page-data";
 import { EventFact } from "./event-fact";
 import { EventDetailSections } from "./event-detail-sections";
 import { EventRoster } from "./event-roster";
+import { ArchiveNotice } from "./archive-notice";
 import { eventDetailsContent } from "@/lib/event-details-content";
 
 export function CodeRushDetail({ data }: { data: EventDetailData }) {
   const rootRef = useRef<HTMLElement>(null);
-  const { event, authenticated, registered, announcements, registeredPlayers } = data;
+  const { event, announcements, registeredPlayers } = data;
   const design = getEventDesign("code-rush")!;
 
   useScopedMotion(rootRef, (media, root) => {
@@ -70,14 +70,7 @@ export function CodeRushDetail({ data }: { data: EventDetailData }) {
 
       <div className="detail-content">
         <EventDetailSections sections={eventDetailsContent[event.slug] ?? []} />
-        <section className="detail-panel detail-panel--actions">
-          <h2>Enter the arena</h2>
-          {authenticated ? (
-            <EventRegistration eventId={event.id} registered={registered} />
-          ) : (
-            <Link href="/login" className="detail-action">Login to register</Link>
-          )}
-        </section>
+        <ArchiveNotice />
         <EventRoster players={registeredPlayers} />
       </div>
 

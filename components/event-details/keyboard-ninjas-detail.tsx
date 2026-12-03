@@ -3,19 +3,19 @@
 import Link from "next/link";
 import { useRef } from "react";
 import gsap from "gsap";
-import { EventRegistration } from "@/components/event-registration";
 import { KeyboardNinjasArt } from "@/components/public/event-art/keyboard-ninjas-art";
 import { useScopedMotion } from "@/components/public/motion/use-scoped-motion";
 import { EventFact } from "@/components/event-details/event-fact";
 import { EventDetailSections } from "./event-detail-sections";
 import { EventRoster } from "./event-roster";
+import { ArchiveNotice } from "./archive-notice";
 import { eventDetailsContent } from "@/lib/event-details-content";
 import { eventAccentStyle, getEventDesign } from "@/lib/event-design";
 import { formatDuration } from "@/lib/home-content";
 import type { EventDetailData } from "@/lib/event-page-data";
 
 export function KeyboardNinjasDetail({ data }: { data: EventDetailData }) {
-  const { event, authenticated, registered, announcements, registeredPlayers } = data;
+  const { event, announcements, registeredPlayers } = data;
   const design = getEventDesign("keyboard-ninjas")!;
   const rootRef = useRef<HTMLElement>(null);
 
@@ -63,15 +63,7 @@ export function KeyboardNinjasDetail({ data }: { data: EventDetailData }) {
 
       <div className="detail-content">
         <EventDetailSections sections={eventDetailsContent[event.slug] ?? []} />
-        <section className="detail-panel detail-panel--actions">
-          <p className="detail-section-label">Registration</p>
-          <p>{event.registrationOpen ? "Registration open" : "Registration closed"}</p>
-          {authenticated ? (
-            <EventRegistration eventId={event.id} registered={registered} />
-          ) : (
-            <Link href="/login" className="detail-register-link">Login to register</Link>
-          )}
-        </section>
+        <ArchiveNotice />
         <EventRoster players={registeredPlayers} />
       </div>
 

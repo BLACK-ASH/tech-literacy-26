@@ -1,16 +1,14 @@
 import Link from "next/link";
 import { Card } from "@/components/ui";
-import { EventRegistration } from "@/components/event-registration";
-import { TeamEventPanel } from "@/components/team-event-panel";
 import { formatDuration } from "@/lib/home-content";
 import { eventDetailsContent } from "@/lib/event-details-content";
+import { ArchiveNotice } from "./archive-notice";
 import { EventDetailSections } from "./event-detail-sections";
 import { EventRoster } from "./event-roster";
 import type { EventDetailData } from "@/lib/event-page-data";
 
 export function EventDetailFallback({ data }: { data: EventDetailData }) {
-  const { event, authenticated, registered, announcements, registeredPlayers, teamSummary, teamManagement, playerId } = data;
-  const teamEvent = event.participationType.toLowerCase().includes("team");
+  const { event, announcements, registeredPlayers } = data;
 
   return (
     <main className="mx-auto max-w-4xl px-6 py-12" data-detail={event.slug}>
@@ -22,30 +20,7 @@ export function EventDetailFallback({ data }: { data: EventDetailData }) {
           {formatDuration(event.durationMinutes)} · {event.mode} · {event.participationType}
         </p>
         <EventDetailSections sections={eventDetailsContent[event.slug] ?? []} />
-        {teamEvent ? (
-          <TeamEventPanel
-            eventId={event.id}
-            authenticated={authenticated}
-            registered={registered}
-            registrationOpen={event.registrationOpen}
-            playerId={playerId}
-            teamSummary={teamSummary}
-            teamManagement={teamManagement}
-          />
-        ) : (
-          <Card>
-            <p className="text-sm">{event.registrationOpen ? "Registration is open." : "Registration Closed"}</p>
-            <div className="mt-3">
-              {authenticated ? (
-                <EventRegistration eventId={event.id} registered={registered} />
-              ) : (
-                <Link href="/login" className="text-sm font-semibold text-accent-highlight">
-                  Login to register
-                </Link>
-              )}
-            </div>
-          </Card>
-        )}
+        <ArchiveNotice />
         <Card>
           <h2 className="font-semibold">Announcements</h2>
           {announcements.length === 0 ? (

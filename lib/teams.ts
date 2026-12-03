@@ -1,5 +1,3 @@
-import { prisma } from "./db";
-
 export const TEAM_MIN_SIZE = 2;
 export const TEAM_MAX_SIZE = 4;
 
@@ -41,15 +39,6 @@ export function teamParticipationError(participationType: string, playerId: stri
   const isMember = members.some((member) => member.playerId === playerId);
   if (!isMember || members.length < TEAM_MIN_SIZE) return "Team has not reached the minimum size";
   return null;
-}
-
-export async function teamParticipationErrorForPlayer(eventId: string, participationType: string, playerId: string) {
-  if (!isTeamEvent(participationType)) return null;
-  const membership = await prisma.teamMember.findFirst({
-    where: { playerId, team: { eventId } },
-    include: { team: { include: { members: true } } },
-  });
-  return teamParticipationError(participationType, playerId, membership?.team.members ?? []);
 }
 
 export type TeamSummaryInput = {
@@ -107,15 +96,4 @@ export function eventRosterLabels(
   });
 }
 
-export async function lockTeamsForEvent(eventId: string) {
-  const teams = await prisma.team.findMany({
-    where: { eventId, status: "open" },
-    include: { members: true },
-  });
-  for (const team of teams) {
-    await prisma.team.update({
-      where: { id: team.id },
-      data: { status: team.members.length >= TEAM_MIN_SIZE ? "locked" : "invalid" },
-    });
-  }
-}
+

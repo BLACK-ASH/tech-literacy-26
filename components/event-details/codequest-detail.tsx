@@ -6,7 +6,7 @@ import gsap from "gsap";
 import { CodequestArt } from "@/components/public/event-art/codequest-art";
 import { useScopedMotion } from "@/components/public/motion/use-scoped-motion";
 import { EventFact } from "@/components/event-details/event-fact";
-import { TeamEventPanel } from "@/components/team-event-panel";
+import { ArchiveNotice } from "./archive-notice";
 import { EventDetailSections } from "./event-detail-sections";
 import { EventRoster } from "./event-roster";
 import { eventDetailsContent } from "@/lib/event-details-content";
@@ -17,7 +17,7 @@ import { formatEventDuration } from "@/lib/home-content";
 export function CodequestDetail({ data }: { data: EventDetailData }) {
   const rootRef = useRef<HTMLElement>(null);
   const design = getEventDesign("codequest")!;
-  const { event, authenticated, registered, announcements, registeredPlayers, teamSummary, teamManagement, playerId } = data;
+  const { event, announcements, registeredPlayers } = data;
   const teamEvent = event.participationType.toLowerCase().includes("team");
 
   useScopedMotion(rootRef, (media, root) => {
@@ -65,15 +65,7 @@ export function CodequestDetail({ data }: { data: EventDetailData }) {
 
       <div className="detail-content">
         <EventDetailSections sections={eventDetailsContent[event.slug] ?? []} />
-        <TeamEventPanel
-          eventId={event.id}
-          authenticated={authenticated}
-          registered={registered}
-          registrationOpen={event.registrationOpen}
-          playerId={playerId}
-          teamSummary={teamSummary}
-          teamManagement={teamManagement}
-        />
+        <ArchiveNotice />
         <EventRoster players={registeredPlayers} heading={teamEvent ? "Registered teams" : undefined} />
       </div>
 

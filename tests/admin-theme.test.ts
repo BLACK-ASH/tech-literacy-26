@@ -5,11 +5,9 @@ import test from "node:test";
 const ADMIN_PAGES = [
   "app/admin/page.tsx",
   "app/admin/announcements/page.tsx",
-  "app/admin/audit/page.tsx",
   "app/admin/players/page.tsx",
   "app/admin/registrations/page.tsx",
   "app/admin/results/page.tsx",
-  "app/admin/sessions/page.tsx",
   "app/admin/teams/page.tsx",
 ];
 

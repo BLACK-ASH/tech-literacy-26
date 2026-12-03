@@ -7,9 +7,13 @@ import { KeyboardNinjasDetail } from "@/components/event-details/keyboard-ninjas
 import { LackathonDetail } from "@/components/event-details/lackathon-detail";
 import { QuizArenaDetail } from "@/components/event-details/quiz-arena-detail";
 import { UiBattleDetail } from "@/components/event-details/ui-battle-detail";
-import { getEventDetailData } from "@/lib/event-page-data";
+import { getEventDetailData, getEventSlugs } from "@/lib/event-page-data";
 
-export const dynamic = "force-dynamic";
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return getEventSlugs();
+}
 
 export default async function EventDetailPage({
   params,
@@ -17,7 +21,7 @@ export default async function EventDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const data = await getEventDetailData(slug);
+  const data = getEventDetailData(slug);
   if (!data) notFound();
 
   switch (slug) {

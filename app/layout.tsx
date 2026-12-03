@@ -5,8 +5,6 @@ import "@/styles/event-worlds.css";
 import "@/styles/event-details.css";
 import "@/styles/events-index.css";
 import "@/styles/app-stage.css";
-import { getSession } from "@/lib/session";
-import { isAdminEmail } from "@/lib/admin-env";
 import { NavOverlay } from "@/components/public/nav-overlay";
 import { ScrollToTop } from "@/components/public/scroll-to-top";
 
@@ -22,13 +20,10 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "TECH LITERACY DAY",
-  description: "Official platform for TECH LITERACY DAY events and Digital Arena.",
+  description: "A permanent, read-only archive of TECH LITERACY DAY events, results and dashboards.",
 };
 
-export default async function RootLayout({ children }: LayoutProps<"/">) {
-  const session = await getSession().catch(() => null);
-  const sessionUser = session?.user as { role?: string; email?: string } | undefined;
-  const isAdmin = sessionUser?.role === "admin" || isAdminEmail(sessionUser?.email);
+export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
@@ -36,13 +31,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
       <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-accent focus:px-3 focus:py-2 focus:text-background">Skip to content</a>
-      <NavOverlay
-        authHref={session?.user ? "/dashboard" : "/login"}
-        authLabel={session?.user ? "Dashboard" : "Login"}
-        isAdmin={isAdmin}
-        secondaryHref={isAdmin ? "/admin" : undefined}
-        secondaryLabel={isAdmin ? "Admin" : undefined}
-      />
+      <NavOverlay />
       <div id="main-content" className="flex-1">{children}</div>
       <ScrollToTop />
     </body>
