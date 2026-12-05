@@ -18,7 +18,7 @@ export default async function ResultDetailsPage({ params }: { params: Promise<{ 
     <main className="mx-auto max-w-4xl space-y-8 px-6 py-12">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="app-stage__eyebrow">ARCHIVE / PUBLISHED RESULT</p>
+          <p className="app-stage__eyebrow">PUBLISHED RESULT</p>
           <h1 className="text-3xl font-bold">{result.playerName}</h1>
         </div>
         <Link className="text-sm text-accent underline" href="/results">
@@ -49,11 +49,7 @@ export default async function ResultDetailsPage({ params }: { params: Promise<{ 
       </Card>
 
       <Card>
-        <p className="text-sm text-text-secondary">
-          This page preserves the published result summary. Submissions, answers and reviewer notes are
-          not part of the public archive.
-        </p>
-        <Link href={`/events/${result.eventSlug}`} className="mt-4 inline-block text-sm font-semibold text-accent-highlight">
+        <Link href={`/events/${result.eventSlug}`} className="text-sm font-semibold text-accent-highlight">
           View event page →
         </Link>
       </Card>

@@ -13,7 +13,7 @@ export function HomeSchedule({ events }: { events: HomeEvent[] }) {
           Event schedule
         </h2>
         <p data-home-reveal-item className="mt-4 text-text-secondary">
-          Exact session times and venues were not recorded in the production data.
+          The seven-event lineup and durations for TECH LITERACY DAY.
         </p>
         <ol className="landing-timeline mt-10">
           {scheduleRows(events).map((row) => (

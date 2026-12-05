@@ -12,11 +12,11 @@ export default function ResultsPage() {
       <section className="landing-section">
         <div className="mx-auto max-w-6xl">
           <p className="text-xs font-bold uppercase tracking-[0.28em] text-accent-highlight">
-            Published archive
+            Final standings
           </p>
           <h1 className="mt-3 text-4xl font-black tracking-[-0.05em] md:text-6xl">RESULTS</h1>
           <p className="mt-4 text-text-secondary">
-            Final published standings recorded after each event. Top ranks are highlighted.
+            Final standings recorded after each event. Top ranks are highlighted.
           </p>
         </div>
       </section>

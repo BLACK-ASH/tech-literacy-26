@@ -13,8 +13,8 @@ export function HomeFinalCta() {
           {FINAL_CTA_HEADLINE}
         </h2>
         <div data-home-reveal-item className="mt-10 flex flex-wrap justify-center gap-4">
-          <Link href="/results" className="hero-cta">
-            View Results
+          <Link href="/register" className="hero-cta">
+            Register Now
           </Link>
           <Link href="/events" className="hero-cta hero-cta--ghost">
             Explore Events

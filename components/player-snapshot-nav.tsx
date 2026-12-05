@@ -13,7 +13,7 @@ export function PlayerSnapshotNav({
 
   return (
     <label className="flex flex-wrap items-center gap-2 text-sm text-text-secondary">
-      View player snapshot
+      View player
       <select
         value={currentId}
         onChange={(event) => router.push(`/dashboard/${event.target.value}`)}

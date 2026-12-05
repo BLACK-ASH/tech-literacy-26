@@ -14,10 +14,11 @@ The source database was read-only; no rows were created, updated or deleted.
 | announcements | 4 |
 | sessions | 4 |
 | results | 85 |
+| auditLogs | 236 |
 
 ## Source table counts
 
-`User=62 | PlayerProfile=62 | Event=7 | EventRegistration=173 | Team=15 | TeamMember=38 | TeamInvitation=29 | Session=4 | Result=85 | Announcement=4 | AuditLog=236 | Account=62 | AuthSession=138 | Verification=0 | SessionParticipant=85`
+`User=62 | PlayerProfile=62 | Event=7 | EventRegistration=173 | Team=15 | TeamMember=38 | TeamInvitation=29 | Session=4 | Result=85 | Announcement=4 | AuditLog=236 | Account=62 | AuthSession=140 | Verification=0 | SessionParticipant=85`
 
 ## Excluded records
 
@@ -33,7 +34,7 @@ The source database was read-only; no rows were created, updated or deleted.
 - Users: `email`, `rollNumber`, `fullName`, `image`, password hashes, sessions and verification tokens.
 - Teams: `phone` and the leader's contact details; only the leader player id is kept.
 - Sessions: `passCode`, `createdBy`, remaining/paused internals.
-- Announcements: the 8-character session pass-code suffix is replaced with `pass code withheld`.
+- Announcements: the 8-character session pass-code suffix is removed from the title.
 - Results: participant internals, submissions, answers, reviewer fields, remarks and unpublished rows.
 
 ## Validation

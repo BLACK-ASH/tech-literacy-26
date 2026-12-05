@@ -65,6 +65,14 @@ export type ArchivedSession = {
   createdAt: string;
 };
 
+export type ArchivedAuditLog = {
+  id: string;
+  action: string;
+  entityType: string;
+  entityId: string | null;
+  createdAt: string;
+};
+
 export type ArchivedResult = {
   id: string;
   sessionId: string;

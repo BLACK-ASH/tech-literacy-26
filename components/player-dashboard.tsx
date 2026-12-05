@@ -38,14 +38,9 @@ export function PlayerDashboard({ playerId }: { playerId: string }) {
     <main className="mx-auto max-w-6xl space-y-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="app-stage__eyebrow">PLAYER / DASHBOARD SNAPSHOT</p>
+          <p className="app-stage__eyebrow">PLAYER / DASHBOARD</p>
           <h1 className="app-stage__title">Player Dashboard</h1>
-          <p className="mt-2 max-w-2xl text-sm text-text-secondary">
-            Read-only historical snapshot. Authentication, profile editing, team management and arena
-            entry are disabled.
-          </p>
         </div>
-        <span className="app-stage__chip">READ-ONLY</span>
       </div>
 
       <PlayerSnapshotNav
@@ -64,9 +59,6 @@ export function PlayerDashboard({ playerId }: { playerId: string }) {
               {player.year ? `Year: ${player.year}` : "Year not recorded"} ·{" "}
               {player.walkIn ? "Walk-in participant" : "Registered participant"}
             </p>
-            <p className="mt-2 text-xs text-text-secondary">
-              Email address and roll number are withheld from the public archive.
-            </p>
           </div>
           <div className="grid grid-cols-3 gap-4 text-center">
             {[
@@ -84,7 +76,7 @@ export function PlayerDashboard({ playerId }: { playerId: string }) {
       </Card>
 
       <section>
-        <h2 className="mb-3 text-xl font-semibold">Event Registrations</h2>
+        <h2 className="mb-3 text-xl font-semibold">My Registrations</h2>
         {registrations.length === 0 ? (
           <Card><p className="text-text-secondary">No registrations recorded.</p></Card>
         ) : (
@@ -126,7 +118,7 @@ export function PlayerDashboard({ playerId }: { playerId: string }) {
       </section>
 
       <section id="teams">
-        <h2 className="mb-3 text-xl font-semibold">Teams</h2>
+        <h2 className="mb-3 text-xl font-semibold">My Teams</h2>
         {teams.length === 0 ? (
           <Card><p className="text-text-secondary">No team memberships recorded.</p></Card>
         ) : (
@@ -142,18 +134,18 @@ export function PlayerDashboard({ playerId }: { playerId: string }) {
                   </p>
                   <p className="mt-2 text-sm">
                     <span className="text-text-secondary">Leader: </span>
-                    {leader?.playerName ?? "Archived player"}
+                    {leader?.playerName ?? "Player"}
                   </p>
                   <p className="mt-1 text-sm">
                     <span className="text-text-secondary">Members: </span>
                     {team.memberPlayerIds
-                      .map((id) => PLAYER_BY_ID[id]?.playerName ?? "Archived player")
+                      .map((id) => PLAYER_BY_ID[id]?.playerName ?? "Player")
                       .join(", ") || "None"}
                   </p>
                   <p className="mt-1 text-sm">
                     <span className="text-text-secondary">Pending invites: </span>
                     {team.pendingInvitePlayerIds
-                      .map((id) => PLAYER_BY_ID[id]?.playerName ?? "Archived player")
+                      .map((id) => PLAYER_BY_ID[id]?.playerName ?? "Player")
                       .join(", ") || "None"}
                   </p>
                   {event && (
@@ -210,7 +202,7 @@ export function PlayerDashboard({ playerId }: { playerId: string }) {
 
       <section>
         <div className="mb-3 flex items-center justify-between">
-          <h2 className="text-xl font-semibold">Published Results</h2>
+          <h2 className="text-xl font-semibold">My Results</h2>
           <Link href="/leaderboard" className="text-sm text-text-secondary hover:text-text-primary">
             Leaderboards →
           </Link>
@@ -252,7 +244,7 @@ export function PlayerDashboard({ playerId }: { playerId: string }) {
       <div className="flex flex-wrap gap-3">
         <Link href="/events" className="hero-cta">Browse Events</Link>
         <Link href="/results" className="hero-cta hero-cta--ghost">All Results</Link>
-        <Link href="/admin" className="hero-cta hero-cta--ghost">Admin Snapshot</Link>
+        <Link href="/admin" className="hero-cta hero-cta--ghost">Admin Panel</Link>
       </div>
     </main>
   );

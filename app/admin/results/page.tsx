@@ -12,7 +12,7 @@ export default function AdminResultsPage() {
       <div>
         <h1 className="text-3xl font-bold">Results</h1>
         <p className="mt-1 text-sm text-text-secondary">
-          {results.length} published results. Pending, reviewed and unpublished results are excluded.
+          {results.length} published results.
         </p>
       </div>
 

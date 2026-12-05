@@ -17,8 +17,7 @@ export default function AdminRegistrationsPage() {
       <div>
         <h1 className="text-3xl font-bold">Registrations</h1>
         <p className="mt-1 text-sm text-text-secondary">
-          {registrations.length} public registration records, including cancelled entries. Staff
-          registrations are excluded.
+          {registrations.length} registration records, including cancelled entries.
         </p>
       </div>
 
@@ -49,7 +48,7 @@ export default function AdminRegistrationsPage() {
                         href={`/dashboard/${registration.playerId}`}
                         className="hover:text-accent-highlight"
                       >
-                        {PLAYER_BY_ID[registration.playerId]?.playerName ?? "Archived player"}
+                        {PLAYER_BY_ID[registration.playerId]?.playerName ?? "Player"}
                       </Link>
                     </td>
                     <td className="px-4 py-3">
@@ -58,7 +57,7 @@ export default function AdminRegistrationsPage() {
                           {event.name}
                         </Link>
                       ) : (
-                        "Archived event"
+                        "Event"
                       )}
                     </td>
                     <td className="px-4 py-3">{team?.name ?? "—"}</td>

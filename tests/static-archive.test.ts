@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   ARCHIVED_ANNOUNCEMENTS,
+  ARCHIVED_AUDIT_LOGS,
   ARCHIVED_EVENTS,
   ARCHIVED_PLAYERS,
   ARCHIVED_REGISTRATIONS,
@@ -46,6 +47,7 @@ test("archive record counts match the production export", () => {
   assert.equal(ARCHIVED_ANNOUNCEMENTS.length, 4);
   assert.equal(ARCHIVED_SESSIONS.length, 4);
   assert.equal(ARCHIVED_RESULTS.length, 85);
+  assert.equal(ARCHIVED_AUDIT_LOGS.length, 236);
 });
 
 test("every exported identifier and relationship resolves", () => {
@@ -80,6 +82,7 @@ test("public constants contain no private fields or credentials", () => {
     ...ARCHIVED_ANNOUNCEMENTS,
     ...ARCHIVED_SESSIONS,
     ...ARCHIVED_RESULTS,
+    ...ARCHIVED_AUDIT_LOGS,
   ];
   const serialized = JSON.stringify(archive);
 
@@ -95,6 +98,9 @@ test("public constants contain no private fields or credentials", () => {
     "token",
     "secret",
     "auditLog",
+    "payload",
+    "actorId",
+    "actorEmail",
   ]);
   const keys = new Set<string>();
   const collect = (value: unknown) => {

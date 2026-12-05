@@ -8,9 +8,6 @@ export function HomeFooter() {
         <div>
           <p className="text-lg font-black tracking-[0.18em]">TECH LITERACY DAY</p>
           <p className="mt-2 text-sm text-text-secondary">{EVENT_DATE}</p>
-          <p className="mt-1 text-xs uppercase tracking-[0.18em] text-text-secondary">
-            Read-only archive
-          </p>
         </div>
         <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-text-secondary">
           {NAV_LINKS.map((link) => (
@@ -18,7 +15,9 @@ export function HomeFooter() {
               {link.label}
             </Link>
           ))}
-          <Link href="/dashboard" className="hover:text-accent-highlight">Dashboard snapshot</Link>
+          <Link href="/about" className="hover:text-accent-highlight">About</Link>
+          <Link href="/contact" className="hover:text-accent-highlight">Contact</Link>
+          <Link href="/register" className="hover:text-accent-highlight">Register</Link>
         </nav>
       </div>
     </footer>

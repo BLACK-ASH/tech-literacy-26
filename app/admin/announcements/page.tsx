@@ -11,7 +11,7 @@ export default function AdminAnnouncementsPage() {
       <div>
         <h1 className="text-3xl font-bold">Announcements</h1>
         <p className="mt-1 text-sm text-text-secondary">
-          {announcements.length} archived announcements. Session pass codes are withheld.
+          {announcements.length} announcements.
         </p>
       </div>
 

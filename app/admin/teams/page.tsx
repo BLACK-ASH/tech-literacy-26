@@ -10,7 +10,7 @@ export default function AdminTeamsPage() {
       <div>
         <h1 className="text-3xl font-bold">Teams</h1>
         <p className="mt-1 text-sm text-text-secondary">
-          {teams.length} recorded teams. Phone numbers and leader contact details are excluded.
+          {teams.length} recorded teams.
         </p>
       </div>
 
@@ -29,18 +29,18 @@ export default function AdminTeamsPage() {
                   </p>
                   <p className="mt-2 text-sm">
                     <span className="text-text-secondary">Leader: </span>
-                    {leader?.playerName ?? "Archived player"}
+                    {leader?.playerName ?? "Player"}
                   </p>
                   <p className="mt-1 text-sm">
                     <span className="text-text-secondary">Members: </span>
                     {team.memberPlayerIds
-                      .map((id) => PLAYER_BY_ID[id]?.playerName ?? "Archived player")
+                      .map((id) => PLAYER_BY_ID[id]?.playerName ?? "Player")
                       .join(", ") || "None"}
                   </p>
                   <p className="mt-1 text-sm">
                     <span className="text-text-secondary">Pending invitations: </span>
                     {team.pendingInvitePlayerIds
-                      .map((id) => PLAYER_BY_ID[id]?.playerName ?? "Archived player")
+                      .map((id) => PLAYER_BY_ID[id]?.playerName ?? "Player")
                       .join(", ") || "None"}
                   </p>
                 </div>

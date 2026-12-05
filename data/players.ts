@@ -362,7 +362,7 @@ export const ARCHIVED_PLAYERS = [
   },
   {
     "id": "cmx738nlx00orle1terqb3uzn",
-    "playerName": "habiba",
+    "playerName": "Ashif",
     "year": "TYCS",
     "walkIn": false,
     "createdAt": "2026-12-03T05:02:13.039"

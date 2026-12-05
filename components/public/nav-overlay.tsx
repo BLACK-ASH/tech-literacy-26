@@ -5,10 +5,10 @@ import { useEffect, useId, useRef, useState } from "react";
 import gsap from "gsap";
 import { NAV_LINKS } from "@/lib/home-content";
 
-const ARCHIVE_LINKS = [
-  { label: "Dashboard snapshot", href: "/dashboard" },
-  { label: "Admin snapshot", href: "/admin" },
-  { label: "Login design", href: "/login" },
+const EXTRA_LINKS = [
+  { label: "Dashboard", href: "/dashboard" },
+  { label: "Admin", href: "/admin" },
+  { label: "Login", href: "/login" },
 ];
 
 export function NavOverlay() {
@@ -56,7 +56,7 @@ export function NavOverlay() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [open]);
 
-  const overlayLinks = [...NAV_LINKS, ...ARCHIVE_LINKS];
+  const overlayLinks = [...NAV_LINKS, ...EXTRA_LINKS];
 
   return (
     <>

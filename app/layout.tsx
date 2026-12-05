@@ -20,7 +20,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "TECH LITERACY DAY",
-  description: "A permanent, read-only archive of TECH LITERACY DAY events, results and dashboards.",
+  description: "TECH LITERACY DAY events, results and dashboards.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

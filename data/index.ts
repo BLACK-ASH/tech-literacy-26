@@ -1,6 +1,7 @@
 // Generated from the production database by scripts/export-static-data.py.
 export * from "./types";
 import { ARCHIVED_ANNOUNCEMENTS } from "./announcements";
+import { ARCHIVED_AUDIT_LOGS } from "./audit-logs";
 import { ARCHIVED_EVENTS } from "./events";
 import { ARCHIVED_PLAYERS } from "./players";
 import { ARCHIVED_REGISTRATIONS } from "./registrations";
@@ -19,6 +20,7 @@ import type {
 
 export {
   ARCHIVED_ANNOUNCEMENTS,
+  ARCHIVED_AUDIT_LOGS,
   ARCHIVED_EVENTS,
   ARCHIVED_PLAYERS,
   ARCHIVED_REGISTRATIONS,
@@ -34,7 +36,8 @@ export const ARCHIVE_COUNTS = {
   "teams": 15,
   "announcements": 4,
   "sessions": 4,
-  "results": 85
+  "results": 85,
+  "auditLogs": 236
 } as const;
 
 export const EVENT_BY_SLUG: Record<string, ArchivedEvent> = Object.fromEntries(

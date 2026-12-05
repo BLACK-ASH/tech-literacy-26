@@ -45,7 +45,7 @@ def query(sql: str):
 
 
 def dump(name: str, value) -> None:
-    (DATA / f"{name}.ts").write_text(
+    (DATA / f"{FILE_NAMES.get(name, name)}.ts").write_text(
         "// Generated from the production database by scripts/export-static-data.py.\n"
         "// Do not edit by hand; re-run the exporter to refresh.\n"
         f'import type {{ {TYPE_NAMES[name]} }} from "./types";\n\n'
@@ -64,16 +64,18 @@ TYPE_NAMES = {
     "announcements": "ArchivedAnnouncement",
     "sessions": "ArchivedSession",
     "results": "ArchivedResult",
+    "auditLogs": "ArchivedAuditLog",
 }
 CONST_NAMES = {
-    "events": "ARCHIVED_EVENTS",
-    "players": "ARCHIVED_PLAYERS",
+    "events": "ARCHIVED_EVENTS",    "players": "ARCHIVED_PLAYERS",
     "registrations": "ARCHIVED_REGISTRATIONS",
     "teams": "ARCHIVED_TEAMS",
     "announcements": "ARCHIVED_ANNOUNCEMENTS",
     "sessions": "ARCHIVED_SESSIONS",
     "results": "ARCHIVED_RESULTS",
+    "auditLogs": "ARCHIVED_AUDIT_LOGS",
 }
+FILE_NAMES = {"auditLogs": "audit-logs"}
 
 
 def main() -> int:
@@ -189,10 +191,17 @@ def main() -> int:
     announcements = []
     redacted_titles = []
     for item in raw_announcements:
-        title = PASS_CODE_SUFFIX.sub(": pass code withheld", item["title"])
+        title = PASS_CODE_SUFFIX.sub("", item["title"])
         if title != item["title"]:
             redacted_titles.append(item["id"])
         announcements.append({**item, "title": title})
+
+    audit_logs = query(
+        """select json_agg(row_to_json(t)) from (
+             select id,action,"entityType","entityId","createdAt"
+             from "AuditLog" order by "createdAt" desc
+           ) t"""
+    )
 
     source_counts = query(
         """select json_build_object(
@@ -255,6 +264,7 @@ def main() -> int:
         "announcements": announcements,
         "sessions": sessions,
         "results": results,
+        "auditLogs": audit_logs,
     }
     public_json = json.dumps(exported, ensure_ascii=False)
 
@@ -289,6 +299,7 @@ def main() -> int:
         "// Generated from the production database by scripts/export-static-data.py.\n"
         'export * from "./types";\n'
         'import { ARCHIVED_ANNOUNCEMENTS } from "./announcements";\n'
+        'import { ARCHIVED_AUDIT_LOGS } from "./audit-logs";\n'
         'import { ARCHIVED_EVENTS } from "./events";\n'
         'import { ARCHIVED_PLAYERS } from "./players";\n'
         'import { ARCHIVED_REGISTRATIONS } from "./registrations";\n'
@@ -298,7 +309,7 @@ def main() -> int:
         'import type {\n'
         "  ArchivedAnnouncement,\n  ArchivedEvent,\n  ArchivedPlayer,\n  ArchivedRegistration,\n"
         "  ArchivedResult,\n  ArchivedSession,\n  ArchivedTeam,\n} from \"./types\";\n\n"
-        "export {\n  ARCHIVED_ANNOUNCEMENTS,\n  ARCHIVED_EVENTS,\n  ARCHIVED_PLAYERS,\n"
+        "export {\n  ARCHIVED_ANNOUNCEMENTS,\n  ARCHIVED_AUDIT_LOGS,\n  ARCHIVED_EVENTS,\n  ARCHIVED_PLAYERS,\n"
         "  ARCHIVED_REGISTRATIONS,\n  ARCHIVED_RESULTS,\n  ARCHIVED_SESSIONS,\n  ARCHIVED_TEAMS,\n};\n\n"
         "export const ARCHIVE_COUNTS = "
         + json.dumps({k: len(v) for k, v in exported.items()}, indent=2)
@@ -366,7 +377,7 @@ def main() -> int:
         "- Users: `email`, `rollNumber`, `fullName`, `image`, password hashes, sessions and verification tokens.\n"
         "- Teams: `phone` and the leader's contact details; only the leader player id is kept.\n"
         "- Sessions: `passCode`, `createdBy`, remaining/paused internals.\n"
-        "- Announcements: the 8-character session pass-code suffix is replaced with `pass code withheld`.\n"
+        "- Announcements: the 8-character session pass-code suffix is removed from the title.\n"
         "- Results: participant internals, submissions, answers, reviewer fields, remarks and unpublished rows.\n\n"
         "## Validation\n\n"
         f"- Events: {len(events)} (expected 7).\n"

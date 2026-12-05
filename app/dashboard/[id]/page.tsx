@@ -7,7 +7,7 @@ export function generateStaticParams() {
   return ARCHIVED_PLAYERS.map((player) => ({ id: player.id }));
 }
 
-export default async function DashboardSnapshotPage({
+export default async function PlayerPage({
   params,
 }: {
   params: Promise<{ id: string }>;

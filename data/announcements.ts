@@ -15,7 +15,7 @@ export const ARCHIVED_ANNOUNCEMENTS = [
     "id": "cmx73boiq00ozle1tbtgdll83",
     "scope": "event",
     "eventId": "cmx2nw4o60003o637iv1rubvk",
-    "title": "Keyboard Ninjas: pass code withheld",
+    "title": "Keyboard Ninjas",
     "body": ".",
     "publishedAt": "2026-12-03T05:04:34.275"
   },
@@ -23,7 +23,7 @@ export const ARCHIVED_ANNOUNCEMENTS = [
     "id": "cmx753j9d0hi3le1to3wf5960",
     "scope": "event",
     "eventId": "cmx2nw4nn0000o63746wk70se",
-    "title": "Code Rush: pass code withheld",
+    "title": "Code Rush",
     "body": ".",
     "publishedAt": "2026-12-03T05:54:13.441"
   },
@@ -31,7 +31,7 @@ export const ARCHIVED_ANNOUNCEMENTS = [
     "id": "cmx784pzz0mqzle1ts47gl2ai",
     "scope": "event",
     "eventId": "cmx2nw4nz0001o637quo25y6r",
-    "title": "Bug Hunt: pass code withheld",
+    "title": "Bug Hunt",
     "body": ".",
     "publishedAt": "2026-12-03T07:19:07.679"
   }

@@ -8,11 +8,10 @@ export default function SchedulePage() {
     <main className="landing-page min-h-screen">
       <section className="landing-section">
         <div className="mx-auto max-w-5xl">
-          <p className="text-xs font-bold uppercase tracking-[0.28em] text-accent-highlight">Archive</p>
+          <p className="text-xs font-bold uppercase tracking-[0.28em] text-accent-highlight">Lineup</p>
           <h1 className="mt-3 text-4xl font-black tracking-[-0.05em] md:text-6xl">SCHEDULE</h1>
           <p className="mt-4 text-text-secondary">
-            The seven-event lineup and published durations. Exact session times and venues were not
-            recorded in the production data and are not invented here.
+            The seven-event lineup and durations for TECH LITERACY DAY.
           </p>
         </div>
       </section>

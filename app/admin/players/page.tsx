@@ -15,7 +15,7 @@ export default function AdminPlayersPage() {
       <div>
         <h1 className="text-3xl font-bold">Players</h1>
         <p className="mt-1 text-sm text-text-secondary">
-          {players.length} public player records. Contact details and roll numbers are withheld.
+          {players.length} player records.
         </p>
       </div>
 
@@ -30,7 +30,7 @@ export default function AdminPlayersPage() {
                 <th className="px-4 py-3">Registrations</th>
                 <th className="px-4 py-3">Teams</th>
                 <th className="px-4 py-3">Results</th>
-                <th className="px-4 py-3">Snapshot</th>
+                <th className="px-4 py-3">Dashboard</th>
               </tr>
             </thead>
             <tbody>

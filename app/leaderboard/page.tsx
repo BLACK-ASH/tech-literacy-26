@@ -10,10 +10,10 @@ export default function LeaderboardPage() {
     <main className="landing-page min-h-screen">
       <section className="landing-section">
         <div className="mx-auto max-w-4xl">
-          <p className="text-xs font-bold uppercase tracking-[0.28em] text-accent-highlight">Archive</p>
+          <p className="text-xs font-bold uppercase tracking-[0.28em] text-accent-highlight">Standings</p>
           <h1 className="mt-3 text-4xl font-black tracking-[-0.05em] md:text-6xl">LEADERBOARDS</h1>
           <p className="mt-4 text-text-secondary">
-            Published final standings for every event recorded in the archive.
+            Final standings for every event.
           </p>
         </div>
       </section>

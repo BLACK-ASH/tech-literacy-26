@@ -51,7 +51,7 @@ export function getEventDetailData(slug: string): EventDetailData | null {
   let registeredPlayers = registrations
     .map((registration) => ({
       id: registration.id,
-      playerName: PLAYER_BY_ID[registration.playerId]?.playerName ?? "Archived player",
+      playerName: PLAYER_BY_ID[registration.playerId]?.playerName ?? "Player",
     }))
     .sort((a, b) => a.playerName.localeCompare(b.playerName));
 
@@ -60,7 +60,7 @@ export function getEventDetailData(slug: string): EventDetailData | null {
     const seen = new Set<string>();
     registeredPlayers = registrations.flatMap((registration) => {
       const team = teams.find((entry) => entry.memberPlayerIds.includes(registration.playerId));
-      const name = team?.name ?? PLAYER_BY_ID[registration.playerId]?.playerName ?? "Archived player";
+      const name = team?.name ?? PLAYER_BY_ID[registration.playerId]?.playerName ?? "Player";
       const key = team ? `team:${team.id}` : `player:${registration.playerId}`;
       if (seen.has(key)) return [];
       seen.add(key);

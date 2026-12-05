@@ -7,26 +7,24 @@ export default function AboutPage() {
       <section className="landing-section">
         <div className="mx-auto max-w-3xl">
           <p className="text-xs font-bold uppercase tracking-[0.28em] text-accent-highlight">{EVENT_DATE}</p>
-          <h1 className="mt-3 text-4xl font-black tracking-[-0.05em] md:text-6xl">ABOUT THE ARCHIVE</h1>
+          <h1 className="mt-3 text-4xl font-black tracking-[-0.05em] md:text-6xl">ABOUT</h1>
           <div className="mt-8 space-y-4 text-text-secondary">
             <p>
               TECH LITERACY DAY brought together seven events: Code Rush, Bug Hunt, Tech Quiz Arena,
               Keyboard Ninjas, UI Battle, Lackathon and CODEQUEST.
             </p>
             <p>
-              This website is a permanent, read-only proof of work. It preserves the original event
-              pages, artwork and motion design, along with historical snapshots of the player and admin
-              dashboards built for the day.
+              The day combined individual challenges with team competitions, covering programming,
+              debugging, technical trivia, typing, design, innovation and puzzle solving.
             </p>
             <p>
-              Registration, sign-in, live arena sessions and code execution are no longer running. The
-              archived data shown here comes from the original production records; private fields such
-              as email addresses, roll numbers, credentials and unpublished results are not published.
+              This website presents the event lineup, published standings and the participant and
+              administration dashboards built for the day.
             </p>
           </div>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/events" className="hero-cta">Explore Events</Link>
-            <Link href="/results" className="hero-cta hero-cta--ghost">Published Results</Link>
+            <Link href="/results" className="hero-cta hero-cta--ghost">Results</Link>
             <Link href="/contact" className="hero-cta hero-cta--ghost">Contact</Link>
           </div>
         </div>
